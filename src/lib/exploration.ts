@@ -31,6 +31,7 @@ export interface ExplorationSnapshot {
 export type ExplorationAction =
   | { type: 'restore'; saved: ExplorationSnapshot }
   | { type: 'clearAdded' }
+  | { type: 'addCourses'; courseIds: readonly string[]; context: AddCourseContext }
   | { type: 'toggleAdded' | 'addCourse' | 'removeCourse'; courseId: string; context: AddCourseContext }
   | { type: 'locateAdded'; courseId: string; context: AddCourseContext }
   | { type: 'revealConnection'; courseId: string; context: AddCourseContext }
@@ -115,6 +116,19 @@ function addConnection(connections: CourseConnection[], connection: CourseConnec
 
 export function explorationReducer(state: ExplorationState, action: ExplorationAction): ExplorationState {
   switch (action.type) {
+    case 'addCourses': {
+      let next = state;
+      for (const id of new Set(action.courseIds)) {
+        // Existing additions are a true no-op, including camera and repeat imports.
+        if (!action.context.courses.has(id) || next.addedCourseIds.includes(id)) continue;
+        const graph = buildGraph(graphRoots(next.addedCourseIds), action.context.courses, action.context.dependents,
+          next.expandedForward, next.expandedBackward, action.context.isVisible, next.hiddenForwardConnections,
+          next.automaticConnections, next.revealedForwardConnections, new Set(next.addedCourseIds), next.autoExpandedCourseIds);
+        next = explorationReducer(next, {type: 'addCourse', courseId: id,
+          context: {...action.context, visibleCourseIds: new Set(graph.nodes.map(node => node.id))}});
+      }
+      return next;
+    }
     case 'restore':
       return {
         ...state,

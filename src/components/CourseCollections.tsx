@@ -1,6 +1,6 @@
 import {useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import {Check, Focus, ListPlus, Minus, Plus, Search, X} from 'lucide-react';
+import {Check, Download, Focus, ListPlus, Minus, Plus, Search, X} from 'lucide-react';
 import {courseAppearance} from '../lib/faculty-colors';
 import {creditTotalFormat, summarizeMarkedCredits} from '../lib/marked-credits';
 import type {Course} from '../types';
@@ -150,9 +150,10 @@ export interface AddedCoursesMenuProps {
   onAddedChange: (courseId: string, added: boolean) => void;
   onLocateCourse: (courseId: string) => void;
   onClearAdded: () => void;
+  onImport?: () => void;
 }
 
-export function AddedCoursesContent({courses, addedCourseIds, onAddedChange, onLocateCourse, onClearAdded, onNavigate}: AddedCoursesMenuProps & {onNavigate: () => void}) {
+export function AddedCoursesContent({courses, addedCourseIds, onAddedChange, onLocateCourse, onClearAdded, onImport, onNavigate}: AddedCoursesMenuProps & {onNavigate: () => void}) {
   const [query, setQuery] = useState('');
   const filteredIds = useMemo(() => {
     const search = normalizeListQuery(query);
@@ -162,6 +163,7 @@ export function AddedCoursesContent({courses, addedCourseIds, onAddedChange, onL
     });
   }, [addedCourseIds, query, courses]);
   return <>
+      {onImport && <button type="button" className="collection-import" onClick={() => {onNavigate(); onImport();}}><Download size={14}/>ייבוא מ־Cheesefork</button>}
       <button type="button" className="collection-clear-added" aria-label="הסרת כל הקורסים שהוספתי" disabled={!addedCourseIds.length} onClick={onClearAdded}>הסרת כל הקורסים</button>
       {addedCourseIds.length > 6 && <label className="collection-search"><Search size={14}/><input aria-label="חיפוש בקורסים שהוספתי" placeholder="מספר או שם קורס…" value={query} maxLength={1000} onChange={event => setQuery(event.target.value)}/></label>}
       <div className="collection-rows" role="list" aria-label="הקורסים שהוספתי לעץ">

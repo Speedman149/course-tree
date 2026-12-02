@@ -20,6 +20,7 @@ interface Props {
   onLocateAddedCourse: (id: string) => void;
   onFocusCourse: (id: string) => void;
   onClearAddedCourses: () => void;
+  onImportCourses?: () => void;
   onToggleMarked: (id: string) => boolean | void;
   onHighlightChange: (enabled: boolean) => void;
   onExpandLayer: () => void;
@@ -81,7 +82,7 @@ export default function MobileToolsDrawer(props: Props) {
       <div className="mobile-tools-content">
         <details className="mobile-tools-section" data-tools-section="added">
           <summary aria-label="קורסים שהוספתי" aria-describedby="tools-added-count"><ListPlus size={17}/><strong>קורסים שהוספתי</strong><span className="tools-count" id="tools-added-count">{props.addedCourseIds.length}</span><ChevronDown size={15}/></summary>
-          <AddedCoursesContent courses={props.courses} addedCourseIds={props.addedCourseIds} onAddedChange={props.onAddedChange} onLocateCourse={props.onLocateAddedCourse} onClearAdded={props.onClearAddedCourses} onNavigate={onClose}/>
+          <AddedCoursesContent courses={props.courses} addedCourseIds={props.addedCourseIds} onAddedChange={props.onAddedChange} onLocateCourse={props.onLocateAddedCourse} onClearAdded={props.onClearAddedCourses} onImport={props.onImportCourses} onNavigate={onClose}/>
         </details>
         <details className="mobile-tools-section" data-tools-section="marked">
           <summary aria-label="רשימת מסומנים" aria-describedby="tools-marked-count"><Check size={17}/><strong>רשימת מסומנים</strong><span className="tools-count" id="tools-marked-count">{props.markedCourseIds.size}</span><ChevronDown size={15}/></summary>

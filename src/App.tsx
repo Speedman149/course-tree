@@ -4,6 +4,9 @@ import { ArrowDownLeft, ArrowLeft, ArrowRight, Check, ChevronLeft, CircleHelp, D
 import MobileCourseSearch from './components/MobileCourseSearch';
 const FeedbackPage = lazy(() => import('./components/FeedbackPage'));
 const FilterPanel = lazy(() => import('./components/FilterPanel'));
+const CheeseforkImport = lazy(() => import('./components/CheeseforkImport'));
+import type {ImportDestination, ImportOutcome} from './lib/cheesefork';
+import ImportLoading from './components/ImportLoading';
 import { createCourseVisibility, getCatalogRoles, getFacultyOptions } from './lib/filters';
 import CourseNode, { ExplorerContext, type CourseFlowNode } from './components/CourseNode';
 import { buildCourseIndex, buildDependents, buildGraph, collectRequirements, forwardConnectionId, graphRoots, resolveCourseId } from './lib/graph';
@@ -65,11 +68,19 @@ export default function App() {
   const addedIds = useMemo(() => new Set(addedCourseIds), [addedCourseIds]);
   const layoutAnchor = useRef<{ id: string; position: { x: number; y: number }; viewport: { x: number; y: number; zoom: number } } | null>(null);
   const [modal, setModal] = useState<'help' | 'data' | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
+  const importReturnFocus = useRef<HTMLElement | null>(null);
+  const closeImport = useCallback(() => {setImportOpen(false); requestAnimationFrame(() => importReturnFocus.current?.focus({preventScroll: true}));}, []);
   const mobile = useMobileLayout();
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const mobileToolsTrigger = useRef<HTMLButtonElement>(null);
   const filtersTrigger = useRef<HTMLButtonElement>(null);
   const closeMobileTools = useCallback(() => setMobileToolsOpen(false), []);
+  const openImport = useCallback(() => {
+    importReturnFocus.current = mobile ? mobileToolsTrigger.current : document.querySelector('.added-courses-trigger');
+    setMobileToolsOpen(false); setImportOpen(true);
+  }, [mobile]);
+  useEffect(() => {if (route !== 'tree') setImportOpen(false);}, [route]);
   useEffect(() => {if (!mobile || route !== 'tree') setMobileToolsOpen(false);}, [mobile, route]);
   const [recent, setRecent] = useState<string[]>([]);
   const [fitRequested, setFitRequested] = useState(0);
@@ -313,19 +324,35 @@ export default function App() {
     url.searchParams.delete('course');window.history.replaceState(window.history.state,'',url);
     handledLink.current=null;setLinkedCourse(null);
   },[index]);
-  const setCourseAdded = useCallback((id: string, added: boolean) => {
-    if (!knownCourseIds.has(id)) return;
-    if(added)pendingViewport.current=undefined;
+  const rememberAdditionAnchor = useCallback((removedId?: string) => {
     const view=getViewport(),bounds=document.querySelector('.graph-canvas')?.getBoundingClientRect();
     if(bounds){
       const cx=(bounds.width/2-view.x)/view.zoom,cy=(bounds.height/2-view.y)/view.zoom;
-      const anchor=[...positions].filter(([courseId])=>added||courseId!==id).sort(([,a],[,b])=>
+      const anchor=[...positions].filter(([courseId])=>courseId!==removedId).sort(([,a],[,b])=>
         (a.x+WIDTH/2-cx)**2+(a.y+HEIGHT/2-cy)**2-(b.x+WIDTH/2-cx)**2-(b.y+HEIGHT/2-cy)**2)[0];
       if(anchor)rememberBranchAnchor(anchor[0]);
     }
+  }, [positions,getViewport,rememberBranchAnchor]);
+  const setCourseAdded = useCallback((id: string, added: boolean) => {
+    if (!knownCourseIds.has(id)) return;
+    if(added)pendingViewport.current=undefined;
+    rememberAdditionAnchor(added ? undefined : id);
     if(!added){clearCourseLink(id);if(focusedCourseId===id)setFocusedCourseId(null);}
     dispatch({ type: added ? 'addCourse' : 'removeCourse', courseId: id, context: addContext });
-  }, [knownCourseIds,positions,getViewport,rememberBranchAnchor,addContext,clearCourseLink,focusedCourseId]);
+  }, [knownCourseIds,rememberAdditionAnchor,addContext,clearCourseLink,focusedCourseId]);
+  const importCourses = useCallback((ids: readonly string[], destination: ImportDestination): ImportOutcome => {
+    const valid = [...new Set(ids)].filter(id => index.has(id));
+    const add = destination === 'tree' || destination === 'both', mark = destination === 'marked' || destination === 'both';
+    const additions = add ? valid.filter(id => !addedIds.has(id)) : [];
+    const marks = mark ? valid.filter(id => !markedCourseIds.has(id)) : [];
+    if (additions.length) {
+      pendingViewport.current = undefined; rememberAdditionAnchor();
+      dispatch({type: 'addCourses', courseIds: additions, context: addContext});
+    }
+    if (marks.length) setMarkings(previous => valid.reduce((state, id) => setCourseMarked(state, id, true), previous));
+    return {added: additions.length, marked: marks.length,
+      unchanged: valid.filter(id => (!add || addedIds.has(id)) && (!mark || markedCourseIds.has(id))).length};
+  }, [index, addedIds, markedCourseIds, addContext, rememberAdditionAnchor]);
   const addCourse = useCallback((course:Course|string)=>{
     const id=typeof course==='string'?course:course.id;
     if(!knownCourseIds.has(id))return;
@@ -387,7 +414,7 @@ export default function App() {
   if (route === 'about') return <AboutPage treeCourseId={progressReady ? contextCourseId : undefined}/>;
   if ((!dataset||!progressReady)&&!loadError&&!modal) return <StaticPublicPage route="tree" onHelp={()=>setModal('help')}/>;
 
-  return <div className="app-shell" dir="rtl" inert={mobileToolsOpen || undefined} style={{'--marked-course':`var(--theme-mark-accent,${MARKED_COURSE_COLOR})`} as React.CSSProperties}>
+  return <div className="app-shell" dir="rtl" inert={mobileToolsOpen || importOpen || undefined} style={{'--marked-course':`var(--theme-mark-accent,${MARKED_COURSE_COLOR})`} as React.CSSProperties}>
     <AppHeader courses={filteredCourses} allCourses={courses} filtered={hasFilters} disabled={!dataset||!progressReady} searchAll={searchAll} onSearchAllChange={setSearchAll} onSelect={addCourse} addedCourseIds={addedCourseIds} onHelp={()=>setModal('help')} onFeedback={()=>openFeedback()}/>
 
     <main className="workspace">
@@ -404,9 +431,9 @@ export default function App() {
         {exploration.treeMessage && <div className="pin-notice" role="status">{exploration.treeMessage}</div>}
         {hasFilters && <div className="active-filter-summary" aria-live="polite"><div><strong>{activeCatalog ? `קטלוג נבחר: ${activeCatalog.officialName}${activeCatalog.track && !activeCatalog.officialName.includes(activeCatalog.track) ? ` — ${activeCatalog.track}` : ''} (${activeCatalog.catalogYear})` : 'סינון לפי פקולטה'}</strong>{activeCatalog && <span className="catalog-scope-notice">{activeCatalog.coverage.status === 'inventory-only' ? 'תכנית מתועדת בלבד · דרישות הלימודים טרם אומתו; אין רשימת קורסי המשך מאושרת' : 'ייבוא חלקי של רשימות וכללים · תנאי המקור והמידע החסר מפורטים במסננים; אין אישור זכאות אוטומטי'}</span>}<span>{selectedFaculties.size} מתוך {facultyOptions.length} אפשרויות שיוך · {filteredCourses.length} קורסים מתאימים · {hiddenConnections} קשרי המשך מוסתרים</span>{graphAnchors.some(id => !isVisible(id)) && <span className="root-filter-warning">קורסים שבחרתם מחוץ לסינון נשארים בעץ. קדמים פתוחים מוצגים ללא סינון.</span>}</div><button aria-label="איפוס כל המסננים" onClick={() => { setFacultySelection(null); setCatalogId(''); }}><X size={14}/><span>איפוס סינון</span></button></div>}
         <div className="graph-canvas">
-          <MobileCourseSearch blocked={mobileToolsOpen || filtersOpen || !!modal} courses={filteredCourses} allCourses={courses} filtered={hasFilters} disabled={!dataset || !progressReady} searchAll={searchAll} onSearchAllChange={setSearchAll} onSelect={addCourse} addedCourseIds={addedCourseIds}/>
+          <MobileCourseSearch blocked={mobileToolsOpen || filtersOpen || importOpen || !!modal} courses={filteredCourses} allCourses={courses} filtered={hasFilters} disabled={!dataset || !progressReady} searchAll={searchAll} onSearchAllChange={setSearchAll} onSelect={addCourse} addedCourseIds={addedCourseIds}/>
           {dataset && progressReady ? <>
-            <ExplorerContext.Provider value={{ courses: index, dependents, expandedForward:effectiveForward, activeForwardConnections, expandedBackward:effectiveBackward, addedCourseIds, setCourseAdded, collapseBackward, focusedCourseId, toggleForward, toggleBackward, catalogTerm: String(dataset.meta.latestTerm), isVisible, activeCatalog, catalogRoles, hasFilters, markedCourseIds, suppressCoursePanels: mobileToolsOpen || filtersOpen || !!modal, highlightSatisfiedPrerequisites, prerequisiteSatisfaction, toggleMarked, hiddenForwardConnections, hideForwardConnection, restoreForwardConnection, revealAllForwardConnections, reportCourse:openFeedback }}>
+            <ExplorerContext.Provider value={{ courses: index, dependents, expandedForward:effectiveForward, activeForwardConnections, expandedBackward:effectiveBackward, addedCourseIds, setCourseAdded, collapseBackward, focusedCourseId, toggleForward, toggleBackward, catalogTerm: String(dataset.meta.latestTerm), isVisible, activeCatalog, catalogRoles, hasFilters, markedCourseIds, suppressCoursePanels: mobileToolsOpen || filtersOpen || importOpen || !!modal, highlightSatisfiedPrerequisites, prerequisiteSatisfaction, toggleMarked, hiddenForwardConnections, hideForwardConnection, restoreForwardConnection, revealAllForwardConnections, reportCourse:openFeedback }}>
               <ReactFlow<CourseFlowNode> nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} minZoom={0.15} maxZoom={1.8} nodesConnectable={false} nodesDraggable={false} elementsSelectable={false} panOnDrag zoomOnDoubleClick={false} defaultViewport={viewportState??undefined} onMoveEnd={(_,viewport)=>setViewportState(viewport)} proOptions={{ hideAttribution: true }}>
                 <Background variant={BackgroundVariant.Dots} gap={22} size={1.1} color="var(--graph-grid)"/>
               </ReactFlow>
@@ -422,8 +449,9 @@ export default function App() {
         <div className="map-footnote"><ShieldCheck size={15}/><p>{graph.truncated && <strong role="status">המפה גדולה מאוד, ולכן מוצג חלק ממנה. צמצמו ענפים או מסננים כדי להמשיך. </strong>}קשר במפה מציין דרישה לקורס. ייתכנו דרישות נוספות או חלופיות — בדקו את כלל הקדמים המלא בחלונית הקורס.</p><button onClick={() => setModal('data')}>פרטי המאגר<ExternalLink size={12}/></button></div>
       </section>
     </main>
-    <SiteFooter markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} treeCourseId={contextCourseId} courses={index} markedCourseIds={markedCourseIds} addedCourseIds={addedCourseIds} visibleCourseIds={visibleCourseIds} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} markedCount={markedCourseIds.size} storageAvailable={storageAvailable} onClearMarks={clearMarks} onResetProgress={resetProgress}/>
-    {mobile && mobileToolsOpen && <MobileToolsDrawer markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} courses={index} addedCourseIds={addedCourseIds} markedCourseIds={markedCourseIds} visibleCourseIds={visibleCourseIds} highlightSatisfiedPrerequisites={highlightSatisfiedPrerequisites} storageAvailable={storageAvailable} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} onHighlightChange={setHighlightSatisfiedPrerequisites} onExpandLayer={() => dispatch({type:'expandVisible',courseIds:graph.nodes.filter(node => !node.missing).map(node => node.id)})} onResetBranches={resetBranches} onClearMarks={clearMarks} onResetProgress={resetProgress} onClose={closeMobileTools} triggerRef={mobileToolsTrigger} fallbackFocusRef={filtersTrigger}/>}
+    <SiteFooter markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} treeCourseId={contextCourseId} courses={index} markedCourseIds={markedCourseIds} addedCourseIds={addedCourseIds} visibleCourseIds={visibleCourseIds} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onImportCourses={progressReady ? openImport : undefined} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} markedCount={markedCourseIds.size} storageAvailable={storageAvailable} onClearMarks={clearMarks} onResetProgress={resetProgress}/>
+    {mobile && mobileToolsOpen && <MobileToolsDrawer markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} courses={index} addedCourseIds={addedCourseIds} markedCourseIds={markedCourseIds} visibleCourseIds={visibleCourseIds} highlightSatisfiedPrerequisites={highlightSatisfiedPrerequisites} storageAvailable={storageAvailable} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onImportCourses={progressReady ? openImport : undefined} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} onHighlightChange={setHighlightSatisfiedPrerequisites} onExpandLayer={() => dispatch({type:'expandVisible',courseIds:graph.nodes.filter(node => !node.missing).map(node => node.id)})} onResetBranches={resetBranches} onClearMarks={clearMarks} onResetProgress={resetProgress} onClose={closeMobileTools} triggerRef={mobileToolsTrigger} fallbackFocusRef={filtersTrigger}/>}
+    {importOpen && <Suspense fallback={<ImportLoading onClose={closeImport}/>}><CheeseforkImport courses={index} addedCourseIds={addedCourseIds} markedCourseIds={markedCourseIds} onConfirm={importCourses} onClose={closeImport} returnFocus={importReturnFocus.current}/></Suspense>}
     {filtersOpen && <Suspense fallback={<div className="filter-loading" role="status">טוענים מסננים…</div>}><FilterPanel faculties={facultyOptions} selected={selectedFaculties} onFacultiesChange={setFacultySelection} catalogs={catalogs} catalogError={catalogError} activeCatalog={activeCatalog} onCatalogChange={id=>{setCatalogId(id);const program=catalogs?.programs.find(p=>p.id===id);if(program)setCatalogYear(program.catalogYear);}} tab={filterTab} onTabChange={setFilterTab} year={catalogYear} onYearChange={setCatalogYear} catalogFaculty={catalogFaculty} onCatalogFacultyChange={setCatalogFaculty} courses={index} onCourseSelect={addCourse} onClose={closeFilters}/></Suspense> }
     {modal && <div className={`modal-overlay${modal==='help'?' tutorial-overlay':''}`} onClick={e => { if (e.target === e.currentTarget) setModal(null); }}><div className={`modal ${modal === 'help' ? 'help-modal' : ''}`} role="dialog" aria-modal="true" aria-labelledby="modal-title" onKeyDown={event => {
       if (event.key !== 'Tab') return;

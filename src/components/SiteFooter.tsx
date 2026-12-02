@@ -23,9 +23,10 @@ interface Props {
   onLocateAddedCourse?: (courseId: string) => void;
   onFocusCourse?: (courseId: string) => void;
   onClearAddedCourses?: () => void;
+  onImportCourses?: () => void;
   onToggleMarked?: (courseId: string) => boolean | void;
 }
-export default function SiteFooter({treeCourseId,markedCount,storageAvailable=true,onClearMarks,onResetProgress,courses,markedCourseIds,addedCourseIds,visibleCourseIds,onAddedChange,onLocateAddedCourse,onFocusCourse,onClearAddedCourses,onToggleMarked,markedCourseQuantities,onQuantityChange}:Props) {
+export default function SiteFooter({treeCourseId,markedCount,storageAvailable=true,onClearMarks,onResetProgress,courses,markedCourseIds,addedCourseIds,visibleCourseIds,onAddedChange,onLocateAddedCourse,onFocusCourse,onClearAddedCourses,onToggleMarked,markedCourseQuantities,onQuantityChange,onImportCourses}:Props) {
  const mobile=useMobileLayout();
  const count=markedCourseIds?.size??markedCount??0;
  const courseId=treeCourseId??new URLSearchParams(window.location.search).get('course');
@@ -36,7 +37,7 @@ export default function SiteFooter({treeCourseId,markedCount,storageAvailable=tr
    <span className="marked-count">קורסים מסומנים: {count}</span>
    <button className="footer-destructive" onClick={onClearMarks} disabled={!count}>ניקוי סימונים</button>
    {courses&&markedCourseIds&&addedCourseIds&&visibleCourseIds&&onAddedChange&&onFocusCourse&&onToggleMarked&&<MarkedCoursesMenu markedCourseQuantities={markedCourseQuantities} onQuantityChange={onQuantityChange} courses={courses} markedCourseIds={markedCourseIds} addedCourseIds={addedCourseIds} visibleCourseIds={visibleCourseIds} onAddedChange={onAddedChange} onFocusCourse={onFocusCourse} onToggleMarked={onToggleMarked}/>}
-   {courses&&addedCourseIds&&onAddedChange&&onLocateAddedCourse&&onClearAddedCourses&&<AddedCoursesMenu courses={courses} addedCourseIds={addedCourseIds} onAddedChange={onAddedChange} onLocateCourse={onLocateAddedCourse} onClearAdded={onClearAddedCourses}/>}
+   {courses&&addedCourseIds&&onAddedChange&&onLocateAddedCourse&&onClearAddedCourses&&<AddedCoursesMenu courses={courses} addedCourseIds={addedCourseIds} onAddedChange={onAddedChange} onLocateCourse={onLocateAddedCourse} onClearAdded={onClearAddedCourses} onImport={onImportCourses}/>}
    <button className="footer-destructive" onClick={onResetProgress}>איפוס התקדמות שמורה</button>
   </div>}
   {mobile && !storageAvailable && <p className="mobile-storage-warning" role="status">השמירה המקומית אינה זמינה כרגע</p>}
