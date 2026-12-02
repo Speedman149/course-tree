@@ -1,6 +1,6 @@
 import {useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject} from 'react';
 import {createPortal} from 'react-dom';
-import {Check, ChevronDown, Layers, ListPlus, RotateCcw, Settings2, X} from 'lucide-react';
+import {Check, ChevronDown, Layers, Minus, ListPlus, RotateCcw, Settings2, X} from 'lucide-react';
 import type {Course} from '../types';
 import type {MarkedCourseQuantities} from '../lib/repeatable-courses';
 import {MARKED_COURSE_COLOR} from '../lib/faculty-colors';
@@ -21,6 +21,9 @@ interface Props {
   onFocusCourse: (id: string) => void;
   onClearAddedCourses: () => void;
   onImportCourses?: () => void;
+  onTranscriptImport?: () => void;
+  onReduceLayer: () => void;
+  canReduceLayer: boolean;
   onToggleMarked: (id: string) => boolean | void;
   onHighlightChange: (enabled: boolean) => void;
   onExpandLayer: () => void;
@@ -82,7 +85,7 @@ export default function MobileToolsDrawer(props: Props) {
       <div className="mobile-tools-content">
         <details className="mobile-tools-section" data-tools-section="added">
           <summary aria-label="קורסים שהוספתי" aria-describedby="tools-added-count"><ListPlus size={17}/><strong>קורסים שהוספתי</strong><span className="tools-count" id="tools-added-count">{props.addedCourseIds.length}</span><ChevronDown size={15}/></summary>
-          <AddedCoursesContent courses={props.courses} addedCourseIds={props.addedCourseIds} onAddedChange={props.onAddedChange} onLocateCourse={props.onLocateAddedCourse} onClearAdded={props.onClearAddedCourses} onImport={props.onImportCourses} onNavigate={onClose}/>
+          <AddedCoursesContent courses={props.courses} addedCourseIds={props.addedCourseIds} onAddedChange={props.onAddedChange} onLocateCourse={props.onLocateAddedCourse} onClearAdded={props.onClearAddedCourses} onImport={props.onImportCourses} onTranscriptImport={props.onTranscriptImport} onNavigate={onClose}/>
         </details>
         <details className="mobile-tools-section" data-tools-section="marked">
           <summary aria-label="רשימת מסומנים" aria-describedby="tools-marked-count"><Check size={17}/><strong>רשימת מסומנים</strong><span className="tools-count" id="tools-marked-count">{props.markedCourseIds.size}</span><ChevronDown size={15}/></summary>
@@ -92,7 +95,7 @@ export default function MobileToolsDrawer(props: Props) {
         <section className="mobile-tools-section tools-display" aria-labelledby="tools-display-title">
           <h3 id="tools-display-title">אפשרויות תצוגה</h3>
           <PrerequisiteHighlightToggle enabled={props.highlightSatisfiedPrerequisites} onChange={props.onHighlightChange}/>
-          <div className="tools-branch-actions"><button type="button" onClick={props.onExpandLayer}><Layers size={16}/>עוד שכבה</button><button type="button" onClick={props.onResetBranches}><RotateCcw size={16}/>איפוס ענפים</button></div>
+          <div className="tools-branch-actions"><button type="button" disabled={!props.canReduceLayer} onClick={props.onReduceLayer}><Minus size={16}/>פחות שכבה</button><button type="button" onClick={props.onExpandLayer}><Layers size={16}/>עוד שכבה</button><button type="button" onClick={props.onResetBranches}><RotateCcw size={16}/>איפוס ענפים</button></div>
           <div className="tools-legend" aria-label="מקרא"><span><i className="legend-faculty"/>מסגרת: פקולטה</span><span><i className="legend-marked"/>סימון אישי</span><span><i className="legend-node strong"/>קדם חזק</span><span><i className="legend-node concurrent"/>מקצוע צמוד</span></div>
         </section>
         <section className="mobile-tools-section tools-storage" aria-labelledby="tools-storage-title">

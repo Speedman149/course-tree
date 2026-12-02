@@ -1,6 +1,6 @@
 import type { Course, DegreeCatalog } from '../types';
 import {createCourseVisibility} from './filters';
-import {explorationReducer, initialExploration} from './exploration';
+import {type GlobalLayer, explorationReducer, initialExploration} from './exploration';
 import {normalizeMarkedQuantities} from './repeatable-courses';
 import { collectRequirements, forwardConnectionId, parseConnectionId, resolveCourseId, type CourseConnection, buildDependents, buildGraph, requiredAutomaticConnections } from './graph';
 
@@ -8,6 +8,7 @@ export const PROGRESS_KEY = 'course-tree.progress';
 export const PROGRESS_VERSION = 7;
 
 export interface Progress {
+  globalLayers?: GlobalLayer[];
   addedCourseIds: string[];
   expandedForward: string[];
   autoExpandedCourseIds: string[];
@@ -38,6 +39,7 @@ export interface ProgressDatabase {
 }
 
 export const defaultProgress = (db: ProgressDatabase): Progress => ({
+  globalLayers: [],
   addedCourseIds: [db.defaultRoot],
   expandedForward: [db.defaultRoot],
   autoExpandedCourseIds: [db.defaultRoot],
@@ -261,6 +263,10 @@ export function validateProgress(value: unknown, db: ProgressDatabase, urlCourse
 
   const markedCourseIds = strings(raw.markedCourseIds, idScanLimit).filter(id => index.knownIds.has(id));
   const progress: Progress = {
+    globalLayers: keepBranches && Array.isArray(raw.globalLayers) ? raw.globalLayers.slice(-200).filter(Array.isArray).map(layer => layer.slice(0,6000).flatMap((entry: unknown) => {
+      const value=record(entry);
+      return typeof value.courseId==='string' && index.knownIds.has(value.courseId) ? [{courseId:value.courseId,wasExpanded:value.wasExpanded===true,wasAutomatic:value.wasAutomatic===true}] : [];
+    })) : [],
     addedCourseIds,
     expandedForward,
     autoExpandedCourseIds: keepBranches && canonical ? strings(raw.autoExpandedCourseIds, idScanLimit).filter(id => addedCourseIds.includes(id) && expandedForward.includes(id)) : keepBranches ? [] : addedCourseIds,

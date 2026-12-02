@@ -2,7 +2,9 @@ import type { CourseIndex, DependentsIndex, CourseConnection, CourseGraph } from
 import { forwardConnectionId, parseConnectionId, restoreDirectConnections, buildGraph, graphRoots, requiredAutomaticConnections } from './graph';
 import { findCourseConnection } from './connecting-paths';
 
+export type GlobalLayer = {courseId: string; wasExpanded: boolean; wasAutomatic: boolean}[];
 export interface ExplorationState {
+  globalLayers: GlobalLayer[];
   addedCourseIds: string[];
   expandedForward: Set<string>;
   autoExpandedCourseIds: Set<string>;
@@ -20,6 +22,7 @@ export interface AddCourseContext {
   isVisible: (courseId: string) => boolean;
 }
 export interface ExplorationSnapshot {
+  globalLayers?: GlobalLayer[];
   addedCourseIds: string[];
   expandedForward: string[];
   autoExpandedCourseIds?: string[];
@@ -28,10 +31,11 @@ export interface ExplorationSnapshot {
   hiddenForwardConnections: string[];
   automaticConnections: CourseConnection[];
 }
-export type ExplorationAction =
+export type ExplorationAction = (
   | { type: 'restore'; saved: ExplorationSnapshot }
   | { type: 'clearAdded' }
-  | { type: 'addCourses'; courseIds: readonly string[]; context: AddCourseContext }
+  | { type: 'addCourses'; courseIds: readonly string[]; context: AddCourseContext; compact?: boolean }
+  | { type: 'reduceVisible'; courseIds: string[] }
   | { type: 'toggleAdded' | 'addCourse' | 'removeCourse'; courseId: string; context: AddCourseContext }
   | { type: 'locateAdded'; courseId: string; context: AddCourseContext }
   | { type: 'revealConnection'; courseId: string; context: AddCourseContext }
@@ -43,10 +47,11 @@ export type ExplorationAction =
   | { type: 'revealConnections'; connectionIds: string[] }
   | { type: 'expandVisible'; courseIds: string[] }
   | { type: 'resetBranches' }
-  | { type: 'clearMessage' };
+  | { type: 'clearMessage' }) & {preserveGlobalSources?: readonly string[]};
 
 export function initialExploration(defaultRoot = '02340114'): ExplorationState {
   return {
+    globalLayers: [],
     addedCourseIds: defaultRoot ? [defaultRoot] : [],
     expandedForward: new Set(defaultRoot ? [defaultRoot] : []),
     autoExpandedCourseIds: new Set(defaultRoot ? [defaultRoot] : []),
@@ -115,8 +120,24 @@ function addConnection(connections: CourseConnection[], connection: CourseConnec
 }
 
 export function explorationReducer(state: ExplorationState, action: ExplorationAction): ExplorationState {
+  // Explicit manual forward edits take ownership; a later global undo cannot close them.
+  const touched = action.type === 'toggleForward' ? [action.courseId] : action.type === 'restoreConnection' ? [parseConnectionId(action.connectionId)?.source] : action.type === 'revealConnections' ? action.connectionIds.map(id => parseConnectionId(id)?.source) : [];
+  const protectedIds=new Set([...touched,...(action.preserveGlobalSources??[])]);
+  if (protectedIds.size) state = {...state, globalLayers: state.globalLayers.map(layer => layer.filter(entry => !protectedIds.has(entry.courseId)))};
   switch (action.type) {
     case 'addCourses': {
+      if (action.compact) {
+        const addedCourseIds = [...new Set([...state.addedCourseIds, ...action.courseIds.filter(id => action.context.courses.has(id))])];
+        if (addedCourseIds.length === state.addedCourseIds.length) return state;
+        // One reducer update, no repeated path search or intermediate graph/layout.
+        // Direct relationships among included anchors are reused without external expansion.
+        const ids = new Set(addedCourseIds), revealed = new Set(state.revealedForwardConnections);
+        for (const source of ids) for (const child of action.context.dependents.get(source) ?? []) {
+          const key = forwardConnectionId(source, child.courseId, child.relation);
+          if (ids.has(child.courseId) && !state.hiddenForwardConnections.has(key)) revealed.add(key);
+        }
+        return {...state, addedCourseIds, revealedForwardConnections: revealed, treeMessage: `${addedCourseIds.length-state.addedCourseIds.length} קורסי חובה נוספו לעץ.`, focusRequest: null};
+      }
       let next = state;
       for (const id of new Set(action.courseIds)) {
         // Existing additions are a true no-op, including camera and repeat imports.
@@ -132,6 +153,7 @@ export function explorationReducer(state: ExplorationState, action: ExplorationA
     case 'restore':
       return {
         ...state,
+        globalLayers: action.saved.globalLayers ?? [],
         addedCourseIds: action.saved.addedCourseIds,
         expandedForward: new Set(action.saved.expandedForward),
         autoExpandedCourseIds: new Set(action.saved.autoExpandedCourseIds),
@@ -143,7 +165,7 @@ export function explorationReducer(state: ExplorationState, action: ExplorationA
         focusRequest: null,
       };
     case 'clearAdded':
-      return { ...state, addedCourseIds: [],
+      return { ...state, globalLayers: [], addedCourseIds: [],
         expandedForward: new Set([...state.expandedForward].filter(id => !state.autoExpandedCourseIds.has(id))),
         autoExpandedCourseIds: new Set(), automaticConnections: [], treeMessage: '', focusRequest: null };
     case 'toggleAdded':
@@ -305,11 +327,56 @@ export function explorationReducer(state: ExplorationState, action: ExplorationA
       // A manual connection is independent of full-course expansion and automatic-path ownership.
       return { ...state, revealedForwardConnections: revealed, hiddenForwardConnections: hidden };
     }
-    case 'expandVisible':
-      return { ...state, expandedForward: new Set([...state.expandedForward, ...action.courseIds]), autoExpandedCourseIds: new Set([...state.autoExpandedCourseIds].filter(id => !action.courseIds.includes(id))) };
+    case 'expandVisible': {
+      const layer = [...new Set(action.courseIds)].filter(id => !state.expandedForward.has(id) || state.autoExpandedCourseIds.has(id)).map(courseId => ({courseId, wasExpanded: state.expandedForward.has(courseId), wasAutomatic: state.autoExpandedCourseIds.has(courseId)}));
+      if (!layer.length) return state;
+      return {...state, globalLayers: [...state.globalLayers, layer].slice(-200), expandedForward: new Set([...state.expandedForward, ...layer.map(e=>e.courseId)]), autoExpandedCourseIds: new Set([...state.autoExpandedCourseIds].filter(id=>!action.courseIds.includes(id)))};
+    }
+    case 'reduceVisible': {
+      const globalLayers = [...state.globalLayers];
+      const hadHistory=globalLayers.length>0,layer=globalLayers.pop();
+      const expanded = new Set(state.expandedForward), auto = new Set(state.autoExpandedCourseIds), revealed = new Set(state.revealedForwardConnections);
+      if(hadHistory) for(const entry of layer??[]) {
+        if(!entry.wasExpanded) expanded.delete(entry.courseId);
+        if(entry.wasAutomatic)auto.add(entry.courseId);
+      } else for(const id of action.courseIds) {
+        expanded.delete(id); auto.delete(id);
+        for(const key of revealed)if(parseConnectionId(key)?.source===id)revealed.delete(key);
+      }
+      return {...state, globalLayers, expandedForward: expanded, autoExpandedCourseIds: auto, revealedForwardConnections: revealed};
+    }
     case 'resetBranches':
-      return { ...state, expandedForward: new Set(graphRoots(state.addedCourseIds)), autoExpandedCourseIds: new Set(), revealedForwardConnections: new Set(), expandedBackward: new Map(), hiddenForwardConnections: new Set(), automaticConnections: [], treeMessage: '', focusRequest: null };
+      return { ...state, globalLayers: [], expandedForward: new Set(graphRoots(state.addedCourseIds)), autoExpandedCourseIds: new Set(), revealedForwardConnections: new Set(), expandedBackward: new Map(), hiddenForwardConnections: new Set(), automaticConnections: [], treeMessage: '', focusRequest: null };
     case 'clearMessage':
       return { ...state, treeMessage: '' };
   }
+}
+
+/** Structural outer frontier, independent of screen coordinates. Automatic connector paths stay owned. */
+export function collapsibleFrontier(state: ExplorationState, graph: CourseGraph): string[] {
+  const adjacency = new Map<string,string[]>();
+  for(const edge of graph.edges)for(const direction of edge.directions){
+    const source=direction==='forward'?edge.source:edge.target,target=direction==='forward'?edge.target:edge.source;
+    const children=adjacency.get(source)??[];children.push(target);adjacency.set(source,children);
+  }
+  const depth=new Map(state.addedCourseIds.map(id=>[id,0])),queue=[...state.addedCourseIds];
+  for(let n=0;n<queue.length;n++)for(const child of adjacency.get(queue[n])??[])if(!depth.has(child)){depth.set(child,depth.get(queue[n])!+1);queue.push(child);}
+  const sources=[...new Set(graph.edges.filter(e=>e.directions.includes('forward')).map(e=>e.source))]
+    .filter(id=>state.expandedForward.has(id)||[...state.revealedForwardConnections].some(key=>parseConnectionId(key)?.source===id));
+  const deepest=Math.max(-1,...sources.map(id=>depth.get(id)??-1));
+  return sources.filter(id=>depth.get(id)===deepest);
+}
+
+/** Protect one current visible route when a user explicitly opens a deeper branch. */
+export function manualPathSources(graph: CourseGraph, anchors: readonly string[], target: string): string[] {
+  const adjacent=new Map<string,string[]>();
+  for(const edge of graph.edges)for(const direction of edge.directions){
+    const source=direction==='forward'?edge.source:edge.target,next=direction==='forward'?edge.target:edge.source;
+    const children=adjacent.get(source)??[];children.push(next);adjacent.set(source,children);
+  }
+  const previous=new Map(anchors.map(id=>[id,null as string|null])),queue=[...anchors];
+  for(let n=0;n<queue.length&&!previous.has(target);n++)for(const child of adjacent.get(queue[n])??[])if(!previous.has(child)){previous.set(child,queue[n]);queue.push(child);}
+  const path:string[]=[];
+  if(previous.has(target))for(let id:string|null=target;id!==null;id=previous.get(id)??null)path.push(id);
+  return path;
 }

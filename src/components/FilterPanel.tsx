@@ -1,6 +1,6 @@
 import { officialSourceURL } from '../lib/urls';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronDown, ExternalLink, Filter, RotateCcw, Search, X } from 'lucide-react';
+import { Check, ListPlus, ChevronDown, ExternalLink, Filter, RotateCcw, Search, X } from 'lucide-react';
 import type { CatalogDataset, CatalogReference, Course, CurriculumRequirement, DegreeCatalog, ProgramCategory } from '../types';
 import { facultyDisplayColor } from '../lib/faculty-colors';
 import { facultyLabels, getCatalogRoles, type FacultyOption } from '../lib/filters';
@@ -19,6 +19,7 @@ interface Props {
   courses: ReadonlyMap<string, Course>;
   onCourseSelect: (course: Course) => void;
   onClose: () => void;
+  onMandatoryImport: () => void;
 }
 const categoryNames: Record<ProgramCategory, string> = {
   standard: 'תואר רגיל', combined: 'תואר משולב', 'dual-major': 'תכנית דו־חוגית',
@@ -28,7 +29,7 @@ const categoryNames: Record<ProgramCategory, string> = {
 const programTitle = (catalog: DegreeCatalog) => catalog.track && !catalog.officialName.includes(catalog.track) ? `${catalog.officialName} — ${catalog.track}` : catalog.officialName;
 const coverageLabel = (catalog: DegreeCatalog) => catalog.coverage.status === 'inventory-only' ? 'תכנית מתועדת — תכנית הלימודים טרם אומתה' : catalog.coverage.status === 'partial' ? 'מידע חלקי — ראו פרטים' : 'רשימות מפורשות מאומתות';
 
-export default function FilterPanel({ faculties, selected, onFacultiesChange, catalogs, catalogError, activeCatalog, onCatalogChange, tab, onTabChange:setTab, year, onYearChange:setYear, catalogFaculty, onCatalogFacultyChange:setCatalogFaculty, courses, onCourseSelect, onClose }: Props) {
+export default function FilterPanel({ faculties, selected, onFacultiesChange, catalogs, catalogError, activeCatalog, onCatalogChange, tab, onTabChange:setTab, year, onYearChange:setYear, catalogFaculty, onCatalogFacultyChange:setCatalogFaculty, courses, onCourseSelect, onClose, onMandatoryImport }: Props) {
   const [query, setQuery] = useState('');
   const [facultyQuery, setFacultyQuery] = useState('');
   const yearInitialized = useRef(!!activeCatalog || !!catalogs);
@@ -101,6 +102,7 @@ export default function FilterPanel({ faculties, selected, onFacultiesChange, ca
               })}</details>;
             })}</div>
             {catalogOptions.length === 0 && <p className="filter-empty">לא נמצאו תארים בסינון הזה. נסו שנה או פקולטה אחרת.</p>}
+            {activeCatalog && activeCatalog.coverage.status !== 'inventory-only' && <button type="button" className="mandatory-course-action" onClick={onMandatoryImport}><ListPlus size={16}/>הוסף קורסי חובה לעץ</button>}
             {activeCatalog && <CatalogDetails catalog={activeCatalog} dataset={catalogs} courses={courses} onCourseSelect={course => { onCourseSelect(course); onClose(); }}/>}
           </> : <p className="filter-warning">{catalogError ? 'מאגר התארים לא נטען. סינון הפקולטות והמפה הכללית זמינים.' : 'טוענים את מאגר התארים…'}</p>}
         </div>}
