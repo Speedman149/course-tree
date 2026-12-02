@@ -167,3 +167,11 @@ See [SEO_REPORT.md](SEO_REPORT.md) for exact files, test coverage, environment p
 The initial public HTML now uses the explorer's loading layout and is hydrated before the interactive application loads. Stylesheets are linked in the HTML, including in Vite development, to avoid an unstyled or unrelated descriptive-page flash. Browser tests start both production and development servers; existing external servers can be supplied with `PLAYWRIGHT_BASE_URL` and `PLAYWRIGHT_DEV_BASE_URL`.
 
 Every course in **קורסים שהוספתי** is equal. Search adds or focuses rather than replacing the selection; the list can remove any member or clear all additions while keeping personal markings. The collection remains unlimited. See [equal added courses](docs/EQUAL_ADDED_COURSES.md) for migration, empty-board and link behavior.
+
+## Transcript import and tree tools
+
+**ייבוא גיליון ציונים**, beside Cheesefork in the added-course menu, processes official Hebrew/English Technion PDFs entirely in the browser and previews courses before adding them only to the marked list. Grades and personal transcript data are never saved. Zero-credit exemptions remain visible for review but cannot be imported into the existing catalog-credit model.
+
+**פחות שכבה** reverses a global expansion while preserving explicit courses and manual branch edits. The selected catalog interface also offers **הוסף קורסי חובה לעץ**, with confirmation, conservative alternative/conditional-rule handling and a batched graph update.
+
+See [implementation and verification](docs/TRANSCRIPT_AND_TREE_TOOLS.md) for extraction results, privacy, algorithms, test coverage and limitations.

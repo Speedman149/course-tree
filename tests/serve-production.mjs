@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 const root = await realpath(fileURLToPath(new URL('../dist', import.meta.url)));
 const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
 const port = Number(process.env.PORT ?? 4173);
-const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.xml':'application/xml', '.txt':'text/plain', '.svg':'image/svg+xml', '.woff':'font/woff', '.woff2':'font/woff2', '.png':'image/png'};
+const types = {'.html':'text/html', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.json':'application/json', '.xml':'application/xml', '.txt':'text/plain', '.svg':'image/svg+xml', '.woff':'font/woff', '.woff2':'font/woff2', '.png':'image/png'};
 function conditionMatches(condition, request) {
   if (condition.type !== 'host') throw new Error('Unsupported fixture header condition');
   const hostname = new URL('http://' + (request.headers.host ?? 'localhost')).hostname;

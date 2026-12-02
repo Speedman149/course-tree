@@ -5,12 +5,15 @@ import MobileCourseSearch from './components/MobileCourseSearch';
 const FeedbackPage = lazy(() => import('./components/FeedbackPage'));
 const FilterPanel = lazy(() => import('./components/FilterPanel'));
 const CheeseforkImport = lazy(() => import('./components/CheeseforkImport'));
+const TranscriptImport = lazy(() => import('./components/TranscriptImport'));
+const MandatoryImport = lazy(() => import('./components/MandatoryImport'));
+import {applyTranscriptSelection, type TranscriptChoice} from './lib/transcript';
 import type {ImportDestination, ImportOutcome} from './lib/cheesefork';
 import ImportLoading from './components/ImportLoading';
 import { createCourseVisibility, getCatalogRoles, getFacultyOptions } from './lib/filters';
 import CourseNode, { ExplorerContext, type CourseFlowNode } from './components/CourseNode';
 import { buildCourseIndex, buildDependents, buildGraph, collectRequirements, forwardConnectionId, graphRoots, resolveCourseId } from './lib/graph';
-import { explorationReducer, initialExploration } from './lib/exploration';
+import { manualPathSources, collapsibleFrontier, explorationReducer, initialExploration } from './lib/exploration';
 import { layoutCourseGraph, COURSE_WIDTH as WIDTH, COURSE_HEIGHT as HEIGHT } from './lib/layout';
 import type { Course, CourseDataset, CatalogDataset } from './types';
 import { useProgress } from './lib/use-progress';
@@ -69,6 +72,9 @@ export default function App() {
   const layoutAnchor = useRef<{ id: string; position: { x: number; y: number }; viewport: { x: number; y: number; zoom: number } } | null>(null);
   const [modal, setModal] = useState<'help' | 'data' | null>(null);
   const [importOpen, setImportOpen] = useState(false);
+  const [transcriptOpen,setTranscriptOpen]=useState(false),[mandatoryOpen,setMandatoryOpen]=useState(false);
+  const closeTranscript=useCallback(()=>{setTranscriptOpen(false);requestAnimationFrame(()=>importReturnFocus.current?.focus({preventScroll:true}));},[]);
+  const closeMandatory=useCallback(()=>{setMandatoryOpen(false);requestAnimationFrame(()=>filtersTrigger.current?.focus({preventScroll:true}));},[]);
   const importReturnFocus = useRef<HTMLElement | null>(null);
   const closeImport = useCallback(() => {setImportOpen(false); requestAnimationFrame(() => importReturnFocus.current?.focus({preventScroll: true}));}, []);
   const mobile = useMobileLayout();
@@ -80,7 +86,8 @@ export default function App() {
     importReturnFocus.current = mobile ? mobileToolsTrigger.current : document.querySelector('.added-courses-trigger');
     setMobileToolsOpen(false); setImportOpen(true);
   }, [mobile]);
-  useEffect(() => {if (route !== 'tree') setImportOpen(false);}, [route]);
+  const openTranscript=useCallback(()=>{importReturnFocus.current=mobile?mobileToolsTrigger.current:document.querySelector('.added-courses-trigger');setMobileToolsOpen(false);setTranscriptOpen(true);},[mobile]);
+  useEffect(() => {if (route !== 'tree'){setImportOpen(false);setTranscriptOpen(false);setMandatoryOpen(false);}}, [route]);
   useEffect(() => {if (!mobile || route !== 'tree') setMobileToolsOpen(false);}, [mobile, route]);
   const [recent, setRecent] = useState<string[]>([]);
   const [fitRequested, setFitRequested] = useState(0);
@@ -124,11 +131,11 @@ export default function App() {
   const prerequisiteSatisfaction = useMemo(() => new Map(courses.map(course => [course.id, evaluatePrerequisites(course, markedCourseIds)])), [courses, markedCourseIds]);
   const knownCourseIds = useMemo(() => new Set([...index.keys(), ...dependents.keys()]), [index, dependents]);
   const progress = useMemo<Progress>(() => ({
-    addedCourseIds, expandedForward: [...expandedForward].sort(), autoExpandedCourseIds: [...autoExpandedCourseIds].sort(), revealedForwardConnections: [...revealedForwardConnections].sort(), hiddenForwardConnections: [...hiddenForwardConnections].sort(),
+    globalLayers: exploration.globalLayers, addedCourseIds, expandedForward: [...expandedForward].sort(), autoExpandedCourseIds: [...autoExpandedCourseIds].sort(), revealedForwardConnections: [...revealedForwardConnections].sort(), hiddenForwardConnections: [...hiddenForwardConnections].sort(),
     expandedBackward: [...expandedBackward].map(([id, ids]) => [id, [...ids].sort()]), automaticConnections,
     facultyIds: facultySelection ? [...facultySelection].sort() : null, catalogId, catalogYear, catalogFaculty, filterTab, searchAll,
     markedCourseIds: [...markedCourseIds], markedCourseQuantities, highlightSatisfiedPrerequisites, recent, viewport: viewportState,
-  }), [addedCourseIds, expandedForward, autoExpandedCourseIds, revealedForwardConnections, hiddenForwardConnections, expandedBackward, automaticConnections, facultySelection, catalogId, catalogYear, catalogFaculty, filterTab, searchAll, markedCourseIds, markedCourseQuantities, highlightSatisfiedPrerequisites, recent, viewportState]);
+  }), [exploration.globalLayers, addedCourseIds, expandedForward, autoExpandedCourseIds, revealedForwardConnections, hiddenForwardConnections, expandedBackward, automaticConnections, facultySelection, catalogId, catalogYear, catalogFaculty, filterTab, searchAll, markedCourseIds, markedCourseQuantities, highlightSatisfiedPrerequisites, recent, viewportState]);
   const restoreProgress = useCallback((saved: Progress, requestedCourseId?: string) => {
     // Cross-tab removals must also clear a stale course link, so reload cannot resurrect an empty board.
     const url=new URL(window.location.href),raw=url.searchParams.get('course');
@@ -185,6 +192,9 @@ export default function App() {
   const successors = dependents.get(soleCourseId) ?? [];
   const graph = useMemo(() => buildGraph(graphAnchors, index, dependents, expandedForward, expandedBackward, isVisible, hiddenForwardConnections, automaticConnections, revealedForwardConnections, addedIds, autoExpandedCourseIds),
     [graphAnchors, addedIds, index, dependents, expandedForward, autoExpandedCourseIds, expandedBackward, isVisible, hiddenForwardConnections, automaticConnections, revealedForwardConnections]);
+  const reductionFrontier=useMemo(()=>collapsibleFrontier(exploration,graph),[exploration,graph]);
+  const canReduceLayer=exploration.globalLayers.length>0||reductionFrontier.length>0;
+  const reduceLayer=()=>dispatch({type:'reduceVisible',courseIds:reductionFrontier});
   const visibleCourseIds = useMemo(() => new Set(graph.nodes.map(node => node.id)), [graph]);
   const forwardEdges = useMemo(() => graph.edges.filter(edge => edge.directions.includes('forward')), [graph]);
   const activeForwardConnections = useMemo(() => new Set(forwardEdges.map(edge => forwardConnectionId(edge.source, edge.target, edge.relation))), [forwardEdges]);
@@ -242,15 +252,15 @@ export default function App() {
     dispatch({ type: 'hideConnection', connectionId });
   }, [rememberBranchAnchor]);
   const restoreForwardConnection = useCallback((connectionId: string, parentId: string) => {
-    rememberBranchAnchor(parentId); dispatch({ type: 'restoreConnection', connectionId });
-  }, [rememberBranchAnchor]);
+    rememberBranchAnchor(parentId); dispatch({ type: 'restoreConnection', connectionId, preserveGlobalSources: manualPathSources(graph,addedCourseIds,parentId) });
+  }, [rememberBranchAnchor,graph,addedCourseIds]);
   const revealAllForwardConnections = useCallback((parentId: string) => {
     const connectionIds = (dependents.get(parentId) ?? []).filter(child => isVisible(child.courseId))
       .map(child => forwardConnectionId(parentId, child.courseId, child.relation))
       .filter(id => !activeForwardConnections.has(id));
     rememberBranchAnchor(parentId);
-    dispatch({ type: 'revealConnections', connectionIds });
-  }, [dependents, isVisible, activeForwardConnections, rememberBranchAnchor]);
+    dispatch({ type: 'revealConnections', connectionIds, preserveGlobalSources: manualPathSources(graph,addedCourseIds,parentId) });
+  }, [dependents, isVisible, activeForwardConnections, rememberBranchAnchor,graph,addedCourseIds]);
   const focusCourse = useCallback((courseId: string) => {
     nextFocusSequence.current += 1;
     setFocusRequest({ courseId, sequence: nextFocusSequence.current });
@@ -353,6 +363,8 @@ export default function App() {
     return {added: additions.length, marked: marks.length,
       unchanged: valid.filter(id => (!add || addedIds.has(id)) && (!mark || markedCourseIds.has(id))).length};
   }, [index, addedIds, markedCourseIds, addContext, rememberAdditionAnchor]);
+  const confirmTranscript=useCallback((choices:TranscriptChoice[],selected:ReadonlySet<string>)=>{const outcome=applyTranscriptSelection(markings,choices,selected,index);setMarkings(outcome.state);return {added:outcome.added,updated:outcome.updated};},[markings,index]);
+  const addMandatory=(ids:string[])=>{pendingViewport.current=undefined;rememberAdditionAnchor();dispatch({type:'addCourses',courseIds:ids,context:addContext,compact:true});setFitRequested(n=>n+1);};
   const addCourse = useCallback((course:Course|string)=>{
     const id=typeof course==='string'?course:course.id;
     if(!knownCourseIds.has(id))return;
@@ -376,15 +388,15 @@ export default function App() {
     rememberBranchAnchor(id);
     const children = (dependents.get(id) ?? []).filter(child => isVisible(child.courseId));
     const opening = !effectiveForward.has(id);
-    dispatch({ type: 'toggleForward', courseId: id, children, active: !opening });
+    dispatch({ type: 'toggleForward', courseId: id, children, active: !opening, preserveGlobalSources: opening?manualPathSources(graph,addedCourseIds,id):[] });
     if (opening && children.some(child => !visibleCourseIds.has(child.courseId))) setBranchFocus(previous => ({ id, direction: 'forward', version: (previous?.version ?? 0) + 1 }));
-  }, [rememberBranchAnchor, dependents, isVisible, effectiveForward, visibleCourseIds]);
+  }, [rememberBranchAnchor, dependents, isVisible, effectiveForward, visibleCourseIds,graph,addedCourseIds]);
   const toggleBackward = useCallback((parentId: string, courseId: string) => {
     rememberBranchAnchor(parentId);
     const opening = !effectiveBackward.get(parentId)?.has(courseId);
-    dispatch({ type: 'toggleBackward', parentId, courseId, active: !opening });
+    dispatch({ type: 'toggleBackward', parentId, courseId, active: !opening, preserveGlobalSources: opening?manualPathSources(graph,addedCourseIds,parentId):[] });
     if (opening && !visibleCourseIds.has(courseId)) setBranchFocus(previous => ({ id: parentId, courseId, direction: 'backward', version: (previous?.version ?? 0) + 1 }));
-  }, [rememberBranchAnchor, effectiveBackward, visibleCourseIds]);
+  }, [rememberBranchAnchor, effectiveBackward, visibleCourseIds,graph,addedCourseIds]);
   const collapseBackward = useCallback((courseId: string) => {
     rememberBranchAnchor(courseId);
     dispatch({ type: 'collapseBackward', courseId });
@@ -427,13 +439,13 @@ export default function App() {
       </aside>
 
       <section className="map-workspace" aria-label="מפת קשרי הקורסים">
-        <div className="map-toolbar"><div className="map-heading"><span className="map-heading-icon"><GitBranch size={18}/></span><div><h2>מפת הקשרים</h2><p>כל חיבור הוא צעד חדש לגלות</p></div><span className="visible-count">{graph.nodes.length} קורסים במפה</span></div><div className="map-actions"><button ref={filtersTrigger} className={`filters-trigger ${hasFilters ? 'active' : ''}`} aria-label="פתיחת מסנני המפה" aria-expanded={filtersOpen} disabled={!progressReady} onClick={() => setFiltersOpen(true)}><SlidersHorizontal size={15}/><span>מסננים</span>{hasFilters && <i/>}</button>{mobile ? <button ref={mobileToolsTrigger} className="mobile-tools-trigger" type="button" aria-label="כלים" title="כלים" aria-haspopup="dialog" aria-expanded={mobileToolsOpen} aria-controls={mobileToolsOpen ? 'mobile-tools-drawer' : undefined} disabled={!progressReady} onClick={openMobileTools}><Menu size={19}/></button> : <PrerequisiteHighlightToggle enabled={highlightSatisfiedPrerequisites} onChange={setHighlightSatisfiedPrerequisites} disabled={!progressReady}/>}{!mobile && <><button onClick={resetBranches} disabled={!dataset} title="איפוס ענפי העץ"><RotateCcw size={15}/><span>איפוס ענפים</span></button><button className="layers-button" disabled={!dataset} onClick={() => dispatch({type:'expandVisible',courseIds:graph.nodes.filter(node => !node.missing).map(node => node.id)})}><Layers size={15}/><span>עוד שכבה</span></button></>}</div></div>
+        <div className="map-toolbar"><div className="map-heading"><span className="map-heading-icon"><GitBranch size={18}/></span><div><h2>מפת הקשרים</h2><p>כל חיבור הוא צעד חדש לגלות</p></div><span className="visible-count">{graph.nodes.length} קורסים במפה</span></div><div className="map-actions"><button ref={filtersTrigger} className={`filters-trigger ${hasFilters ? 'active' : ''}`} aria-label="פתיחת מסנני המפה" aria-expanded={filtersOpen} disabled={!progressReady} onClick={() => setFiltersOpen(true)}><SlidersHorizontal size={15}/><span>מסננים</span>{hasFilters && <i/>}</button>{mobile ? <button ref={mobileToolsTrigger} className="mobile-tools-trigger" type="button" aria-label="כלים" title="כלים" aria-haspopup="dialog" aria-expanded={mobileToolsOpen} aria-controls={mobileToolsOpen ? 'mobile-tools-drawer' : undefined} disabled={!progressReady} onClick={openMobileTools}><Menu size={19}/></button> : <PrerequisiteHighlightToggle enabled={highlightSatisfiedPrerequisites} onChange={setHighlightSatisfiedPrerequisites} disabled={!progressReady}/>}{!mobile && <><button onClick={resetBranches} disabled={!dataset} title="איפוס ענפי העץ"><RotateCcw size={15}/><span>איפוס ענפים</span></button><button className="layers-button" disabled={!canReduceLayer} onClick={reduceLayer}><Minus size={15}/><span>פחות שכבה</span></button><button className="layers-button" disabled={!dataset} onClick={() => dispatch({type:'expandVisible',courseIds:graph.nodes.filter(node => !node.missing).map(node => node.id)})}><Layers size={15}/><span>עוד שכבה</span></button></>}</div></div>
         {exploration.treeMessage && <div className="pin-notice" role="status">{exploration.treeMessage}</div>}
         {hasFilters && <div className="active-filter-summary" aria-live="polite"><div><strong>{activeCatalog ? `קטלוג נבחר: ${activeCatalog.officialName}${activeCatalog.track && !activeCatalog.officialName.includes(activeCatalog.track) ? ` — ${activeCatalog.track}` : ''} (${activeCatalog.catalogYear})` : 'סינון לפי פקולטה'}</strong>{activeCatalog && <span className="catalog-scope-notice">{activeCatalog.coverage.status === 'inventory-only' ? 'תכנית מתועדת בלבד · דרישות הלימודים טרם אומתו; אין רשימת קורסי המשך מאושרת' : 'ייבוא חלקי של רשימות וכללים · תנאי המקור והמידע החסר מפורטים במסננים; אין אישור זכאות אוטומטי'}</span>}<span>{selectedFaculties.size} מתוך {facultyOptions.length} אפשרויות שיוך · {filteredCourses.length} קורסים מתאימים · {hiddenConnections} קשרי המשך מוסתרים</span>{graphAnchors.some(id => !isVisible(id)) && <span className="root-filter-warning">קורסים שבחרתם מחוץ לסינון נשארים בעץ. קדמים פתוחים מוצגים ללא סינון.</span>}</div><button aria-label="איפוס כל המסננים" onClick={() => { setFacultySelection(null); setCatalogId(''); }}><X size={14}/><span>איפוס סינון</span></button></div>}
         <div className="graph-canvas">
-          <MobileCourseSearch blocked={mobileToolsOpen || filtersOpen || importOpen || !!modal} courses={filteredCourses} allCourses={courses} filtered={hasFilters} disabled={!dataset || !progressReady} searchAll={searchAll} onSearchAllChange={setSearchAll} onSelect={addCourse} addedCourseIds={addedCourseIds}/>
+          <MobileCourseSearch blocked={mobileToolsOpen || filtersOpen || importOpen || transcriptOpen || mandatoryOpen || !!modal} courses={filteredCourses} allCourses={courses} filtered={hasFilters} disabled={!dataset || !progressReady} searchAll={searchAll} onSearchAllChange={setSearchAll} onSelect={addCourse} addedCourseIds={addedCourseIds}/>
           {dataset && progressReady ? <>
-            <ExplorerContext.Provider value={{ courses: index, dependents, expandedForward:effectiveForward, activeForwardConnections, expandedBackward:effectiveBackward, addedCourseIds, setCourseAdded, collapseBackward, focusedCourseId, toggleForward, toggleBackward, catalogTerm: String(dataset.meta.latestTerm), isVisible, activeCatalog, catalogRoles, hasFilters, markedCourseIds, suppressCoursePanels: mobileToolsOpen || filtersOpen || importOpen || !!modal, highlightSatisfiedPrerequisites, prerequisiteSatisfaction, toggleMarked, hiddenForwardConnections, hideForwardConnection, restoreForwardConnection, revealAllForwardConnections, reportCourse:openFeedback }}>
+            <ExplorerContext.Provider value={{ courses: index, dependents, expandedForward:effectiveForward, activeForwardConnections, expandedBackward:effectiveBackward, addedCourseIds, setCourseAdded, collapseBackward, focusedCourseId, toggleForward, toggleBackward, catalogTerm: String(dataset.meta.latestTerm), isVisible, activeCatalog, catalogRoles, hasFilters, markedCourseIds, suppressCoursePanels: mobileToolsOpen || filtersOpen || importOpen || transcriptOpen || mandatoryOpen || !!modal, highlightSatisfiedPrerequisites, prerequisiteSatisfaction, toggleMarked, hiddenForwardConnections, hideForwardConnection, restoreForwardConnection, revealAllForwardConnections, reportCourse:openFeedback }}>
               <ReactFlow<CourseFlowNode> nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} minZoom={0.15} maxZoom={1.8} nodesConnectable={false} nodesDraggable={false} elementsSelectable={false} panOnDrag zoomOnDoubleClick={false} defaultViewport={viewportState??undefined} onMoveEnd={(_,viewport)=>setViewportState(viewport)} proOptions={{ hideAttribution: true }}>
                 <Background variant={BackgroundVariant.Dots} gap={22} size={1.1} color="var(--graph-grid)"/>
               </ReactFlow>
@@ -449,10 +461,12 @@ export default function App() {
         <div className="map-footnote"><ShieldCheck size={15}/><p>{graph.truncated && <strong role="status">המפה גדולה מאוד, ולכן מוצג חלק ממנה. צמצמו ענפים או מסננים כדי להמשיך. </strong>}קשר במפה מציין דרישה לקורס. ייתכנו דרישות נוספות או חלופיות — בדקו את כלל הקדמים המלא בחלונית הקורס.</p><button onClick={() => setModal('data')}>פרטי המאגר<ExternalLink size={12}/></button></div>
       </section>
     </main>
-    <SiteFooter markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} treeCourseId={contextCourseId} courses={index} markedCourseIds={markedCourseIds} addedCourseIds={addedCourseIds} visibleCourseIds={visibleCourseIds} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onImportCourses={progressReady ? openImport : undefined} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} markedCount={markedCourseIds.size} storageAvailable={storageAvailable} onClearMarks={clearMarks} onResetProgress={resetProgress}/>
-    {mobile && mobileToolsOpen && <MobileToolsDrawer markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} courses={index} addedCourseIds={addedCourseIds} markedCourseIds={markedCourseIds} visibleCourseIds={visibleCourseIds} highlightSatisfiedPrerequisites={highlightSatisfiedPrerequisites} storageAvailable={storageAvailable} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onImportCourses={progressReady ? openImport : undefined} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} onHighlightChange={setHighlightSatisfiedPrerequisites} onExpandLayer={() => dispatch({type:'expandVisible',courseIds:graph.nodes.filter(node => !node.missing).map(node => node.id)})} onResetBranches={resetBranches} onClearMarks={clearMarks} onResetProgress={resetProgress} onClose={closeMobileTools} triggerRef={mobileToolsTrigger} fallbackFocusRef={filtersTrigger}/>}
+    <SiteFooter markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} treeCourseId={contextCourseId} courses={index} markedCourseIds={markedCourseIds} addedCourseIds={addedCourseIds} visibleCourseIds={visibleCourseIds} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onImportCourses={progressReady ? openImport : undefined} onTranscriptImport={progressReady ? openTranscript : undefined} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} markedCount={markedCourseIds.size} storageAvailable={storageAvailable} onClearMarks={clearMarks} onResetProgress={resetProgress}/>
+    {mobile && mobileToolsOpen && <MobileToolsDrawer markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} courses={index} addedCourseIds={addedCourseIds} markedCourseIds={markedCourseIds} visibleCourseIds={visibleCourseIds} highlightSatisfiedPrerequisites={highlightSatisfiedPrerequisites} storageAvailable={storageAvailable} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onImportCourses={progressReady ? openImport : undefined} onTranscriptImport={progressReady ? openTranscript : undefined} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} onHighlightChange={setHighlightSatisfiedPrerequisites} onExpandLayer={() => dispatch({type:'expandVisible',courseIds:graph.nodes.filter(node => !node.missing).map(node => node.id)})} onReduceLayer={reduceLayer} canReduceLayer={canReduceLayer} onResetBranches={resetBranches} onClearMarks={clearMarks} onResetProgress={resetProgress} onClose={closeMobileTools} triggerRef={mobileToolsTrigger} fallbackFocusRef={filtersTrigger}/>}
+    {transcriptOpen && <Suspense fallback={<ImportLoading onClose={closeTranscript}/>}><TranscriptImport courses={index} markings={markings} onConfirm={confirmTranscript} onClose={closeTranscript}/></Suspense>}
+    {mandatoryOpen && activeCatalog && <Suspense fallback={<ImportLoading onClose={closeMandatory}/>}><MandatoryImport catalog={activeCatalog} courses={index} addedCourseIds={addedCourseIds} isVisible={isVisible} onConfirm={addMandatory} onClose={closeMandatory}/></Suspense>}
     {importOpen && <Suspense fallback={<ImportLoading onClose={closeImport}/>}><CheeseforkImport courses={index} addedCourseIds={addedCourseIds} markedCourseIds={markedCourseIds} onConfirm={importCourses} onClose={closeImport} returnFocus={importReturnFocus.current}/></Suspense>}
-    {filtersOpen && <Suspense fallback={<div className="filter-loading" role="status">טוענים מסננים…</div>}><FilterPanel faculties={facultyOptions} selected={selectedFaculties} onFacultiesChange={setFacultySelection} catalogs={catalogs} catalogError={catalogError} activeCatalog={activeCatalog} onCatalogChange={id=>{setCatalogId(id);const program=catalogs?.programs.find(p=>p.id===id);if(program)setCatalogYear(program.catalogYear);}} tab={filterTab} onTabChange={setFilterTab} year={catalogYear} onYearChange={setCatalogYear} catalogFaculty={catalogFaculty} onCatalogFacultyChange={setCatalogFaculty} courses={index} onCourseSelect={addCourse} onClose={closeFilters}/></Suspense> }
+    {filtersOpen && <Suspense fallback={<div className="filter-loading" role="status">טוענים מסננים…</div>}><FilterPanel faculties={facultyOptions} selected={selectedFaculties} onFacultiesChange={setFacultySelection} catalogs={catalogs} catalogError={catalogError} activeCatalog={activeCatalog} onCatalogChange={id=>{setCatalogId(id);const program=catalogs?.programs.find(p=>p.id===id);if(program)setCatalogYear(program.catalogYear);}} tab={filterTab} onTabChange={setFilterTab} year={catalogYear} onYearChange={setCatalogYear} catalogFaculty={catalogFaculty} onCatalogFacultyChange={setCatalogFaculty} courses={index} onCourseSelect={addCourse} onMandatoryImport={()=>{setFiltersOpen(false);setMandatoryOpen(true);}} onClose={closeFilters}/></Suspense> }
     {modal && <div className={`modal-overlay${modal==='help'?' tutorial-overlay':''}`} onClick={e => { if (e.target === e.currentTarget) setModal(null); }}><div className={`modal ${modal === 'help' ? 'help-modal' : ''}`} role="dialog" aria-modal="true" aria-labelledby="modal-title" onKeyDown={event => {
       if (event.key !== 'Tab') return;
       const elements = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button,a[href],summary,input,select,textarea,[tabindex="0"]')).filter(el => !el.hasAttribute('disabled') && el.getClientRects().length > 0);
