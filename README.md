@@ -1,5 +1,7 @@
 # BranchQuest · עץ קורסים ותכנון לימודים בטכניון
 
+פתחו את [BranchQuest](https://branchquest.app) לחקירת עץ קדמים ותכנון קורסים בטכניון. [מדריך השימוש](https://branchquest.app/about#how-to) מסביר חיפוש, מסלולים, סימונים וייבוא קורסים.
+
 BranchQuest is an independent Hebrew RTL course dependency explorer built with React, TypeScript, Vite, React Flow and Dagre. The checked-in database contains 2,761 course records collected from eight Technion SAP semester snapshots across several academic years and academic units.
 
 A new visitor starts with **מבוא למדעי המחשב מ׳**, current source ID **`02340114`**, as one ordinary entry in **קורסים שהוספתי**. Every added course is equal, removable, and saved; removing all additions leaves an intentionally empty graph. Searching for its legacy number **`234114`** or unpadded current number **`2340114`** finds the same record. Other courses are searchable by their source IDs, explicit aliases, partial numbers, Hebrew names and academic units.
@@ -175,3 +177,5 @@ Every course in **קורסים שהוספתי** is equal. Search adds or focuses
 **פחות שכבה** reverses a global expansion while preserving explicit courses and manual branch edits. The selected catalog interface also offers **הוסף קורסי חובה לעץ**, with confirmation, conservative alternative/conditional-rule handling and a batched graph update.
 
 See [implementation and verification](docs/TRANSCRIPT_AND_TREE_TOOLS.md) for extraction results, privacy, algorithms, test coverage and limitations.
+
+לממצאי ביקורת החיפוש, השיפורים ובדיקות השחרור, ראו [SEO_OPTIMIZATION_REPORT.md](SEO_OPTIMIZATION_REPORT.md).

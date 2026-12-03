@@ -1,6 +1,6 @@
 import {expect,test,type Page} from '@playwright/test';
 import {PROGRESS_KEY,PROGRESS_VERSION} from '../src/lib/progress';
-import {HOME_DESCRIPTION,HOME_TITLE} from '../src/lib/seo';
+import {HOME_TITLE} from '../src/lib/seo';
 const A='00140855',TEAM='03940902';
 const devURL=process.env.PLAYWRIGHT_DEV_BASE_URL??'http://127.0.0.1:5174';
 const deferred=()=>{let release!:()=>void;const promise=new Promise<void>(resolve=>release=resolve);return{promise,release};};
@@ -39,14 +39,14 @@ for(const mode of ['development','production'] as const)for(const width of [1440
    await page.waitForFunction(()=>getComputedStyle(document.body).margin==='0px');await page.evaluate(()=>document.fonts.ready);
    await page.waitForFunction(()=>(window as any).__transition.firstPaint!==null);
    if(width>640){const button=await page.locator('.map-actions button.initial-desktop-action').first().boundingBox();expect(button?.height??0).toBeGreaterThanOrEqual(26);expect(button?.width??0).toBeGreaterThan(50);}
-   const first=await boxes(page);await expect(page.locator('.graph-canvas .initial-explorer-description')).toBeVisible();await expect(page.locator('.graph-canvas')).toContainText(HOME_DESCRIPTION);await expect(page.locator('.seo-static-shell,.seo-static-content')).toHaveCount(0);
+   const first=await boxes(page);await expect(page.locator('.map-heading h1')).toBeVisible();await expect(page.locator('.map-heading h1')).toHaveText('עץ קורסים בטכניון');await expect(page.locator('.initial-explorer-description')).toHaveCount(0);await expect(page.locator('.seo-static-shell,.seo-static-content')).toHaveCount(0);
    expect(await page.evaluate(()=>(window as any).__transition.firstPaint.margin)).toBe('0px');
    expect(await page.evaluate(()=>(window as any).__transition.firstPaint.headerHeight)).toBe(first['.app-header'].height);
    if(round===1)await page.screenshot({path:info.outputPath(`first-paint-${mode}-${width}.png`),fullPage:true});
    scripts.release();await dataStarted.promise;
    await expect(page.locator('.initial-explorer-shell')).toBeVisible();sameGeometry(first,await boxes(page));
    const boot=await page.evaluate(()=>(window as any).__transition);const bootCLS=boot.shifts.reduce((sum:number,e:{value:number})=>sum+e.value,0);expect(bootCLS).toBeLessThan(.02);
-   data.release();await expect(page.locator(`.react-flow__node[data-id="${A}"]`)).toHaveCount(1,{timeout:45_000});await expect(page.locator('.initial-explorer-shell')).toHaveCount(0);await expect(page).toHaveTitle(HOME_TITLE);
+   data.release();await expect(page.locator(`.react-flow__node[data-id="${A}"]`)).toHaveCount(1,{timeout:45_000});await expect(page.locator('.initial-explorer-shell')).toHaveCount(0);await expect(page).toHaveTitle(HOME_TITLE);await expect(page.locator('.map-heading h1')).toHaveText('עץ קורסים בטכניון');
    const interactive=await boxes(page);
    if(savedFilters){
     // Restoring personal filters deliberately adds the existing summary above the canvas.

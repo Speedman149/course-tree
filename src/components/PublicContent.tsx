@@ -2,8 +2,7 @@ import ThemeToggle from './ThemeToggle';
 import type {MouseEvent} from 'react';
 import {navigateApp} from '../lib/navigation';
 import {validCourseNumber} from '../lib/feedback';
-import {HOME_DESCRIPTION} from '../lib/seo';
-import {ArrowLeft, ArrowRight, BookOpen, Bug, Check, ChevronLeft, Database, ExternalLink, GitBranch, Layers, ListPlus, LoaderCircle, Menu, RotateCcw, Search, ShieldCheck, SlidersHorizontal} from 'lucide-react';
+import {ArrowLeft, ArrowRight, BookOpen, Bug, Check, ChevronLeft, Database, ExternalLink, GitBranch, Layers, ListPlus, LoaderCircle, Menu, Minus, RotateCcw, Search, ShieldCheck, SlidersHorizontal} from 'lucide-react';
 import AppHeader from './AppHeader';
 import AddedCoursesSummary from './AddedCoursesSummary';
 import FooterInformation from './FooterInformation';
@@ -14,9 +13,27 @@ import type {AppRoute} from '../lib/navigation';
 export function AboutContent() {
   return <><span className="eyebrow">BRANCHQUEST</span><h1>אודות / About</h1>
     <p>BranchQuest הוא עץ קורסים לסטודנטים בטכניון. אפשר לחקור דרישות קדם וקורסי המשך, להציג מסלולים לפי פקולטה או קטלוג תואר, ולארגן רשימת קורסים מסומנים לתכנון אישי.</p>
-    <h2>דרישות קדם ומפת קורסים בטכניון</h2><p>המפה מציגה קשרים בין קורסים ומאפשרת לפתוח ולסגור ענפים. חלונית הקורס מציגה את דרישות הקדם במאגר, לרבות חלופות ומקצועות צמודים.</p>
-    <h2>קטלוג קורסים ותכנון תואר בטכניון</h2><p>מסנני הפקולטות וקטלוגי התארים עוזרים לחקור מקצועות ומסלולים אקדמיים. סימונים ורשימות אישיות נשמרים בדפדפן שלכם. נתוני הקטלוג חלקיים בחלק מהמסלולים, והסכומים והסימונים אינם אישור לזכאות אקדמית.</p>
-    <p lang="en" dir="ltr">BranchQuest is an independent Technion course tree and course planner. Explore Technion prerequisites and degree catalogs, and organize a personal marked-course list. This degree planner does not certify graduation eligibility.</p>
+    <nav className="about-topics" aria-label="נושאים במדריך"><a href="#course-tree">עץ הקדמים</a><a href="#catalogs">תכנון תואר</a><a href="#credits">נקודות זכות</a><a href="#imports">ייבוא קורסים</a><a href="#how-to">איך מתחילים?</a><a href="#privacy">פרטיות</a></nav>
+    <section id="course-tree"><h2>דרישות קדם ומפת קורסים בטכניון</h2>
+    <p>עץ קדמים מציג אילו מקצועות נדרשים לפני קורס ואילו קורסים אפשר לחקור בהמשך. בחיפוש אפשר להזין שם בעברית, מספר קורס או מספר ישן המזוהה במאגר. כל קורס שהוספתם הוא נקודת התחלה במפה, ואפשר להוסיף קורסים נוספים בלי להחליף את הקודמים.</p>
+    <p>לחיצה על + פותחת קורסי המשך. חלונית המידע של הקורס מציגה מקצועות קדם, דרישות משולבות וחלופות, ואפשר לפתוח ממנה קדמים לצורך חקירה לאחור. קדם חזק ומקצוע צמוד מסומנים בנפרד. הכפתורים ״עוד שכבה״ ו״פחות שכבה״ משנים את עומק החקירה; אפשר גם לסגור ענף מסוים בלי לאבד קורסים המשותפים לענפים אחרים.</p>
+    <p>גרף הקדמים אינו בדיקת זכאות לרישום. קשר אחד במפה עשוי להיות רק חלק מדרישת הקדם, וייתכנו דרישות נוספות, ציוני סף או חלופות. קישורי המידע הרשמיים בכרטיסי הקורסים מאפשרים לבדוק את המקור.</p></section>
+    <section id="catalogs"><h2>קטלוג קורסים ותכנון תואר בטכניון</h2>
+    <p>סינון לפי פקולטה מציג קורסים לפי היחידה המציעה אותם. בחירת קטלוג תואר מצמצמת את קורסי ההמשך והחיפוש לרשימות ולכללים הידועים במסלול ובשנת הקטלוג שנבחרו. הקדמים הפתוחים נשארים זמינים גם מחוץ לסינון.</p>
+    <p>בפרטי הקטלוג אפשר לעיין בקורסי חובה, רשימות בחירה ותנאי התכנית. האפשרות ״הוסף קורסי חובה לעץ״ מציגה אישור לפני הוספת הקורסים המחייבים במפורש. היא אינה מוסיפה את כל החלופות בקבוצת בחירה ואינה מסמנת קורסים כהושלמו. יש תכניות שיובאו רק חלקית; רמת הכיסוי והמידע החסר מוצגים בבחירה.</p></section>
+    <section id="credits"><h2>סימון קורסים וחישוב נקודות זכות</h2>
+    <p>רשימת המסומנים נפרדת מהקורסים שהוספתם לעץ. היא מרכזת את הבחירה האישית שלכם ומחשבת נקודות זכות לפי נתוני הקורסים במאגר; אפשר לשנות כמויות במקצועות חוזרים נתמכים, כגון חינוך גופני. נק״ז חסר מסומן כחסר ואינו מקבל ערך משוער.</p>
+    <p>אפשר להפעיל הדגשת קורסים שכל הקדמים הרגילים שלהם מסומנים. ההדגשה מסתמכת על הסימונים שלכם ועל כללי הקדם הזמינים, לרבות דרישות AND/OR. סימון אישי אינו אישור שהקורס הושלם, וסכום הנקודות אינו בדיקת עמידה בדרישות התואר.</p></section>
+    <section id="imports"><h2>ייבוא קורסים מ־Cheesefork ומגיליון ציונים</h2>
+    <p>בתפריט ״קורסים שהוספתי״ נמצאות שתי אפשרויות ייבוא. קישור שיתוף של Cheesefork מאפשר לעיין בקורסי המערכת ולבחור אם להוסיף אותם לעץ, למסומנים או לשניהם. הייבוא הוא חד־פעמי ואינו מסנכרן את המערכת אוטומטית.</p>
+    <p>ייבוא גיליון ציונים תומך בתדפיס PDF רשמי של הטכניון בעברית או באנגלית עם שכבת טקסט. העיבוד נעשה מקומית בדפדפן, ומוצגת תצוגה מקדימה לפני האישור. הייבוא מוסיף קורסים למסומנים בלבד. קורסים שנכשלו וסטטוסים לא מוכרים דורשים בדיקה; פטורים ללא ניקוד אינם מיובאים, משום שרשימת המסומנים מחשבת נקודות לפי הקטלוג.</p></section>
+    <section id="how-to"><h2>איך מתחילים לתכנן קורסים?</h2><ol>
+      <li>חפשו קורס לפי שם או מספר והוסיפו אותו למפה. אפשר להתחיל מכמה קורסים.</li>
+      <li>פתחו קדמים וקורסי המשך כדי להבין את הקשרים, ובדקו את החלופות בחלונית הקורס.</li>
+      <li>בחרו פקולטה וקטלוג תואר לפי הצורך; שימו לב לאזהרות כיסוי ולתנאי הבחירה.</li>
+      <li>ארגנו את רשימת המסומנים, בדקו את סיכום הנקודות ואמתו את התכנית מול המקורות הרשמיים.</li>
+    </ol><p>המפה, המסננים והסימונים נשמרים בדפדפן. האתר תומך בנייד ובמחשב ובמצב כהה או בהיר. <a href="/">פתחו את עץ הקורסים</a> כדי להמשיך לחקור; אם מצאתם טעות, אפשר <a href="/feedback">לשלוח דיווח עם מספר הקורס</a>.</p></section>
+    <section id="english" lang="en" dir="ltr"><h2>Using BranchQuest</h2><p lang="en" dir="ltr">BranchQuest is an independent Technion course tree and course planner. Explore Technion prerequisites and degree catalogs, and organize a personal marked-course list. This degree planner does not certify graduation eligibility.</p></section>
     <p>האתר הוא פרויקט סטודנטיאלי עצמאי, אינו מסונף לטכניון ואינו מאושר על ידיו. לפני רישום לקורסים או בדיקת דרישות תואר, יש לבדוק את המקורות הרשמיים והתקנון החל עליכם.</p>
     <section id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">מדיניות פרטיות</h2>
     <p>ההתקדמות, הקורסים שהוספתם והסימונים האישיים נשמרים בדפדפן שלכם. הם אינם נכללים במשוב. האתר מתארח ב־Vercel ומשתמש ב־Vercel Analytics למדידת שימוש כללית; כתובות הנשלחות למדידה אינן כוללות שאילתות או פרטי משוב.</p>
@@ -37,14 +54,18 @@ function preserveInitialCourse(event:MouseEvent<HTMLDivElement>){
  event.preventDefault();target.searchParams.set('course',course);navigateApp(target.pathname+target.search+target.hash);
 }
 
+/** One persistent, visible main heading on mobile and desktop, including the first paint. */
+export function ExplorerMapHeading({count}:{count:number}){
+ return <div className="map-heading"><span className="map-heading-icon"><GitBranch size={18}/></span><div><h1>עץ קורסים בטכניון</h1><p>עץ קדמים וקורסי המשך לתכנון הלימודים</p></div><span className="visible-count">{count} קורסים במפה</span></div>;
+}
 export function ExplorerIntro(){
- return <div className="sidebar-intro"><span className="eyebrow"><span/>מגלים את התמונה הגדולה</span><h1>עץ הקורסים.<br/>המסלול שלכם.</h1><p>חקרו קורסים בטכניון, דרישות קדם וקורסי המשך. סננו לפי פקולטה או קטלוג תואר ותכננו את הדרך קדימה.</p></div>;
+ return <div className="sidebar-intro"><span className="eyebrow"><span/>מגלים את התמונה הגדולה</span><h2>עץ הקורסים.<br/>המסלול שלכם.</h2><p>עץ קדמים וקורסי המשך בטכניון. חפשו מקצועות, חקרו דרישות קדם וסננו לפי פקולטה או קטלוג תואר לתכנון הלימודים.</p></div>;
 }
 export function ExplorerInstructions(){
  return <div className="explore-instructions"><div className="sidebar-section-label">מכאן ממשיכים לחקור</div><div className="instruction"><span className="instruction-icon purple"><ArrowLeft size={17}/></span><div><strong>מסתכלים קדימה</strong><p>לחצו + בקורס כדי לגלות את קורסי ההמשך שלו.</p></div></div><div className="instruction"><span className="instruction-icon green"><ArrowRight size={17}/></span><div><strong>חוזרים צעד אחורה</strong><p>עברו עם העכבר על קורס כדי לחקור את הקדמים שלו.</p></div></div></div>;
 }
 export function ExplorerLoadingContent(){
- return <div className="loading-state initial-explorer-content"><LoaderCircle size={30} className="spin"/><h2>מחברים את הנקודות…</h2><p>טוענים את מפת קורסי הטכניון</p><p className="initial-explorer-description">{HOME_DESCRIPTION}</p><div className="initial-loading-links"><a href="/about">אודות BranchQuest</a><a href="/feedback">שליחת משוב</a></div><noscript>יש להפעיל JavaScript כדי לחפש קורסים ולהשתמש במפה האינטראקטיבית.</noscript></div>;
+ return <div className="loading-state initial-explorer-content"><LoaderCircle size={30} className="spin"/><h2>מחברים את הנקודות…</h2><p>טוענים את מפת קורסי הטכניון</p><div className="initial-loading-links"><a href="/about">אודות BranchQuest</a><a href="/feedback">שליחת משוב</a></div><noscript>יש להפעיל JavaScript כדי לחפש קורסים ולהשתמש במפה האינטראקטיבית.</noscript></div>;
 }
 function InitialFooter({progress=false}:{progress?:boolean}){
  return <footer className="site-footer" aria-label="מידע על האתר">
@@ -58,7 +79,7 @@ export function StaticPublicPage({route,onHelp}:{route:AppRoute|'not-found';onHe
   <AppHeader courses={[]} allCourses={[]} filtered={false} disabled searchAll={false} onSearchAllChange={noop} onSelect={noop} addedCourseIds={[]} onHelp={onHelp}/>
   <main className="workspace">
    <aside className="sidebar"><ExplorerIntro/><AddedCoursesSummary loading/><ExplorerInstructions/><div className="sidebar-bottom"><div className="data-status"><span/><span>טוענים את מאגר הקורסים…</span></div><button disabled={!onHelp} onClick={onHelp}><Database size={14}/>על המאגר ומקורות המידע<ChevronLeft size={13}/></button><small>כל הפקולטות. מעבר לסמסטר אחד.</small></div></aside>
-   <section className="map-workspace" aria-label="מפת קשרי הקורסים"><div className="map-toolbar"><div className="map-heading"><span className="map-heading-icon"><GitBranch size={18}/></span><div><h2>מפת הקשרים</h2><p>כל חיבור הוא צעד חדש לגלות</p></div><span className="visible-count">0 קורסים במפה</span></div><div className="map-actions"><button className="filters-trigger" aria-label="פתיחת מסנני המפה" disabled><SlidersHorizontal size={15}/><span>מסננים</span></button><button className="mobile-tools-trigger initial-mobile-tools" aria-label="כלים" disabled><Menu size={19}/></button><span className="initial-desktop-action"><PrerequisiteHighlightToggle enabled={false} onChange={noop} disabled/></span><button className="initial-desktop-action" disabled title="איפוס ענפי העץ"><RotateCcw size={15}/><span>איפוס ענפים</span></button><button className="layers-button initial-desktop-action" disabled><Layers size={15}/><span>עוד שכבה</span></button></div></div>
+   <section className="map-workspace" aria-label="מפת קשרי הקורסים"><div className="map-toolbar"><ExplorerMapHeading count={0}/><div className="map-actions"><button className="filters-trigger" aria-label="פתיחת מסנני המפה" disabled><SlidersHorizontal size={15}/><span>מסננים</span></button><button className="mobile-tools-trigger initial-mobile-tools" aria-label="כלים" disabled><Menu size={19}/></button><span className="initial-desktop-action"><PrerequisiteHighlightToggle enabled={false} onChange={noop} disabled/></span><button className="initial-desktop-action" disabled title="איפוס ענפי העץ"><RotateCcw size={15}/><span>איפוס ענפים</span></button><button className="layers-button initial-desktop-action" disabled><Minus size={15}/><span>פחות שכבה</span></button><button className="layers-button initial-desktop-action" disabled><Layers size={15}/><span>עוד שכבה</span></button></div></div>
     <div className="graph-canvas"><button className="mobile-search-toggle initial-mobile-search" type="button" aria-label="חיפוש קורסים" disabled><Search size={20}/></button><ExplorerLoadingContent/></div>
     <div className="map-footnote"><ShieldCheck size={15}/><p>קשר במפה מציין דרישה לקורס. ייתכנו דרישות נוספות או חלופיות — בדקו את כלל הקדמים המלא בחלונית הקורס.</p><button disabled={!onHelp} onClick={onHelp}>פרטי המאגר<ExternalLink size={12}/></button></div>
    </section>

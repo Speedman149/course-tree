@@ -43,7 +43,8 @@ for(const page of Object.values(PUBLIC_PAGES)){
  assert.ok(html.includes('href="/about"'));
  if(page.path==='/')assert.ok(html.includes('href="/feedback"'));
  assert.ok(html.includes('<!--seo:content:start-->')&&html.includes('<!--seo:content:end-->'));
- if(page.path==='/'){assert.ok(html.includes(HOME_DESCRIPTION));assert.ok(html.includes(HOME_TITLE));}
+ if(page.path==='/'){assert.ok(html.includes(HOME_DESCRIPTION));assert.ok(html.includes(HOME_TITLE));assert.ok(html.includes('<h1>עץ קורסים בטכניון</h1>'));assert.ok(!html.includes('initial-explorer-description'));}
+ if(page.path==='/about'){for(const id of ['course-tree','catalogs','credits','imports','how-to','privacy']){assert.ok(html.includes(`id="${id}"`));assert.ok(html.includes(`href="#${id}"`));}assert.ok(html.includes('Cheesefork'));assert.ok(html.includes('lang="en" dir="ltr"'));}
  if(page.path!=='/')assert.ok(config.rewrites.some(rule=>rule.source===page.path&&rule.destination==='/'+file));
 }
 assert.equal(await readFile(new URL('dist/sitemap.xml',root),'utf8'),renderSitemap());

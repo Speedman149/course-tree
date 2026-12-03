@@ -10,9 +10,11 @@ import {appRoute} from '../src/lib/navigation';
 import {redactAnalyticsEvent} from '../src/lib/analytics';
 import {feedbackPageURL} from '../src/lib/feedback';
 
-test('BranchQuest homepage metadata matches the requested Hebrew title and description exactly',()=>{
+test('BranchQuest working homepage and About metadata remain unchanged in the conservative release',()=>{
  assert.equal(HOME_TITLE,'BranchQuest – עץ קורסים ותכנון תואר בטכניון');
  assert.equal(HOME_DESCRIPTION,'חקרו את עץ הקורסים של הטכניון, בדקו דרישות קדם, גלו אילו קורסים תוכלו לקחת ותכננו את מסלול הלימודים שלכם.');
+ assert.equal(PUBLIC_PAGES.about.title,'אודות BranchQuest – עץ קורסים ותכנון לימודים בטכניון');
+ assert.equal(PUBLIC_PAGES.about.description,'הכירו את BranchQuest, פרויקט עצמאי לחקר קורסים בטכניון, דרישות קדם, קטלוגי תארים ותכנון אישי של הלימודים.');
  assert.equal(WEBSITE_SCHEMA.name,'BranchQuest');assert.equal(WEBSITE_SCHEMA.url,'https://branchquest.app/');
  assert.deepEqual(JSON.parse(WEBSITE_JSON_LD),WEBSITE_SCHEMA);
  assert.ok(!('potentialAction' in WEBSITE_SCHEMA)); // no fictional search endpoint
@@ -58,4 +60,20 @@ test('Vercel retains strong CSP with one exact JSON-LD hash and no duplicated do
  assert.equal(config.redirects,undefined); // live Vercel domain redirects were already verified
  assert.ok(config.rewrites.some((r:{source:string;destination:string})=>r.source==='/about'&&r.destination==='/about/index.html'));
  assert.ok(config.rewrites.some((r:{source:string;destination:string})=>r.source==='/feedback'&&r.destination==='/feedback/index.html'));
+});
+
+test('working WebSite identity remains focused and the About guide has real useful links',()=>{
+ assert.equal(WEBSITE_SCHEMA['@type'],'WebSite');
+ for(const forbidden of ['mainEntity','aggregateRating','review','offers','potentialAction'])assert.ok(!(forbidden in WEBSITE_SCHEMA));
+ const html=renderToStaticMarkup(createElement(StaticPublicPage,{route:'about'}));
+ for(const text of ['קורסי חובה','רשימות בחירה','נקודות זכות','Cheesefork','גיליון ציונים','AND/OR','איך מתחילים','אינו בדיקת זכאות'])assert.ok(html.includes(text),text);
+ const hrefs=[...html.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]);
+ for(const id of hrefs)assert.ok(html.includes(`id="${id}"`),`broken About topic ${id}`);
+ assert.ok(html.includes('lang="en" dir="ltr"'));assert.ok(!renderMetadata('tree',true).includes('hreflang'));
+});
+test('home primary heading is in the map and the server/client share it without transient promotional copy',()=>{
+ const html=renderToStaticMarkup(createElement(StaticPublicPage,{route:'tree'}));
+ assert.match(html,/<h1>עץ קורסים בטכניון<\/h1>/);assert.match(html,/<h2>עץ הקורסים/);
+ assert.ok(!html.includes('initial-explorer-description'));
+ assert.ok(html.includes('פחות שכבה'));assert.ok(html.includes('עוד שכבה'));
 });

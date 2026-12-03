@@ -1,5 +1,6 @@
 import {expect, test, type Page} from '@playwright/test';
 import {HOME_TITLE, HOME_DESCRIPTION, PUBLIC_PAGES, WEBSITE_SCHEMA} from '../src/lib/seo';
+import {THEME_STORAGE_KEY} from '../src/lib/theme-bootstrap';
 import {PROGRESS_KEY, PROGRESS_VERSION} from '../src/lib/progress';
 
 const A='00140855', TEAM='03940902';
@@ -17,14 +18,14 @@ for(const route of ['tree','about','feedback'] as const)test(`public ${route} me
  const context=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:320,height:720}});const page=await context.newPage();
  const response=await page.goto(PUBLIC_PAGES[route].path);expect(response?.status()).toBe(200);
  await expect(page).toHaveTitle(PUBLIC_PAGES[route].title);await expect(page.locator('html')).toHaveAttribute('lang','he');await expect(page.locator('html')).toHaveAttribute('dir','rtl');
- await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('main')).toBeVisible();
+ await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('main h1')).toBeVisible();await expect(page.locator('main')).toBeVisible();
  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',PUBLIC_PAGES[route].description);
  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://branchquest.app'+PUBLIC_PAGES[route].path);
  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content','BranchQuest');await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content','summary_large_image');
  expect(JSON.parse(await page.locator('#website-jsonld').textContent()??'{}')).toEqual(WEBSITE_SCHEMA);
  await page.locator('.mobile-site-disclaimer>summary').click();await expect(page.locator('.site-disclaimer:visible')).toContainText('is not affiliated with or endorsed by the Technion');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- if(route==='tree'){await expect(page.locator('main')).toContainText(HOME_DESCRIPTION);expect(await page.locator('noscript').textContent()).toBe('יש להפעיל JavaScript כדי לחפש קורסים ולהשתמש במפה האינטראקטיבית.');}
+ if(route==='tree'){await expect(page.locator('main h1')).toHaveText('עץ קורסים בטכניון');expect(await page.locator('noscript').textContent()).toBe('יש להפעיל JavaScript כדי לחפש קורסים ולהשתמש במפה האינטראקטיבית.');}
  await page.screenshot({path:info.outputPath(`static-${route}-320.png`),fullPage:true});await context.close();
 });
 test('production pages allow Googlebot and non-primary hosts receive noindex headers',async({request})=>{
@@ -46,7 +47,7 @@ for(const width of [1440,320])test(`SPA metadata changes and returns without los
  await page.setViewportSize({width,height:width===320?720:1000});await primaryDomain(page);
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(({key,version,A,TEAM})=>{if(sessionStorage.getItem('seo-seed'))return;sessionStorage.setItem('seo-seed','1');localStorage.setItem(key,JSON.stringify({version,progress:{addedCourseIds:[A,TEAM],expandedForward:[A,'00140889'],hiddenForwardConnections:[A+'->00140856:strong'],markedCourseIds:[A,TEAM],markedCourseQuantities:{[TEAM]:3},facultyIds:['civil'],highlightSatisfiedPrerequisites:true}}));},{key:PROGRESS_KEY,version:PROGRESS_VERSION,A,TEAM});
- await page.goto('https://branchquest.app/?course='+A);await expect(page.locator(`.react-flow__node[data-id="${A}"] .course-link`)).toHaveText(A);await expect(page).toHaveTitle(HOME_TITLE);
+ await page.goto('https://branchquest.app/?course='+A);await expect(page.locator(`.react-flow__node[data-id="${A}"] .course-link`)).toHaveText(A);await expect(page).toHaveTitle(HOME_TITLE);await expect(page.locator('main h1')).toBeVisible();await expect(page.locator('main h1')).toHaveText('עץ קורסים בטכניון');
  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',HOME_DESCRIPTION);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','index,follow,max-image-preview:large');
  await expect(page.getByRole('link',{name:'BranchQuest — לדף הבית'})).toBeVisible();
  await page.getByRole('link',{name:'אודות / About',exact:true}).click();await expect(page).toHaveURL('https://branchquest.app/about?course='+A);await expect(page).toHaveTitle(PUBLIC_PAGES.about.title);await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://branchquest.app/about');
@@ -62,4 +63,16 @@ for(const width of [1440,320])test(`SPA metadata changes and returns without los
 for(const legacy of ['about','feedback'])test(`legacy hash ${legacy} links upgrade to clean URLs and retain query parameters`,async({page})=>{
  await page.goto('/?course='+A+'&utm_source=legacy#/'+legacy);await expect.poll(()=>new URL(page.url()).pathname).toBe('/'+legacy);expect(new URL(page.url()).searchParams.get('course')).toBe(A);expect(new URL(page.url()).searchParams.get('utm_source')).toBe('legacy');
  await expect(page).toHaveTitle(PUBLIC_PAGES[legacy as 'about'|'feedback'].title);await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://branchquest.app/'+legacy);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow');
+});
+for(const width of [1440,320])test(`About topic links and direct fragments survive hydration in dark mode at ${width}px`,async({page},info)=>{
+ await page.setViewportSize({width,height:844});
+ await page.addInitScript(key=>localStorage.setItem(key,'dark'),THEME_STORAGE_KEY);
+ await page.goto('/about#how-to');await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await page.waitForFunction(()=>document.querySelectorAll('.site-disclaimer').length===1);
+ await expect(page.getByRole('heading',{name:'איך מתחילים לתכנן קורסים?',exact:true})).toBeInViewport();
+ await page.reload();await page.waitForFunction(()=>document.querySelectorAll('.site-disclaimer').length===1);await expect(page.getByRole('heading',{name:'איך מתחילים לתכנן קורסים?',exact:true})).toBeInViewport();
+ await page.getByRole('link',{name:'ייבוא קורסים',exact:true}).click();await expect(page.getByRole('heading',{name:'ייבוא קורסים מ־Cheesefork ומגיליון ציונים',exact:true})).toBeInViewport();
+ await page.getByRole('link',{name:'עץ הקדמים',exact:true}).click();await expect(page.getByRole('heading',{name:'דרישות קדם ומפת קורסים בטכניון',exact:true})).toBeInViewport();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.screenshot({animations:'disabled',path:info.outputPath(`about-content-${width}.png`),fullPage:true});
+ await page.getByRole('link',{name:'פתחו את עץ הקורסים',exact:true}).click();await expect(page.locator('.course-node').first()).toBeVisible();await expect(page.locator('main h1')).toHaveText('עץ קורסים בטכניון');await expect(page.locator('main h1')).toBeVisible();
 });
