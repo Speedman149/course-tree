@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "timezone": "Asia/Jerusalem",
+  "branch": "feature/integrated-degree-planner",
+  "unitTests": 452,
+  "chromiumDistinctSelectedScenarios": 168,
+  "chromiumExecutionNote": "Broad 165-case run plus final 64-case suite and four focused reruns; all failures were corrected/reconciled and passed on rerun. Two additional contrast scenarios plus the rapid-edit regression bring distinct coverage to 168.",
+  "mobileWebkitTests": 23,
+  "renderedContrast": {
+    "states": 96,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1440,
+      390
+    ],
+    "visibleTextFailures": 0,
+    "statesByThemeAndWidth": [
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "planner",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "semester-menu",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "clear-confirm",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "editor",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "sharing",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "large-share-warning",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "tools",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "transcript",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "cheesefork",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "filters",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "tree",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "tree-hover",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "feedback",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "about",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "preview",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "copy-confirm",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "planner",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "semester-menu",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "clear-confirm",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "editor",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "sharing",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "large-share-warning",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "tools",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "transcript",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "cheesefork",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "filters",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "tree",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "tree-hover",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "feedback",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "about",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "preview",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "copy-confirm",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "planner",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "semester-menu",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "clear-confirm",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "editor",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "sharing",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "large-share-warning",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "tools",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "transcript",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "cheesefork",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "filters",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "tree",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "tree-hover",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "feedback",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "about",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "preview",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "copy-confirm",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "planner",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "semester-menu",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "clear-confirm",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "editor",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "sharing",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "large-share-warning",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "tools",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "transcript",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "cheesefork",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "filters",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "tree",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "tree-hover",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "feedback",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "about",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "preview",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "copy-confirm",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "disabled-controls",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "theme-tooltip",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "wishlist",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "exemptions",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "graded-exempt-zero-creation",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "graded-exempt-credit-creation",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "primary-hover",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "view": "primary-focus",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "disabled-controls",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "theme-tooltip",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "wishlist",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "exemptions",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "graded-exempt-zero-creation",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "graded-exempt-credit-creation",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "primary-hover",
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "view": "primary-focus",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "disabled-controls",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "theme-tooltip",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "wishlist",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "exemptions",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "graded-exempt-zero-creation",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "graded-exempt-credit-creation",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "primary-hover",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "view": "primary-focus",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "disabled-controls",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "theme-tooltip",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "wishlist",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "exemptions",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "graded-exempt-zero-creation",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "graded-exempt-credit-creation",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "primary-hover",
+        "failures": 0
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "view": "primary-focus",
+        "failures": 0
+      }
+    ]
+  },
+  "build": {
+    "typescript": true,
+    "production": true,
+    "publicSEOArtifactPages": 4,
+    "privatePreviewArtifact": true,
+    "privatePreviewNoindex": true,
+    "unchangedPublicSitemapAndRobots": true
+  },
+  "privacyAndPerformanceAssertions": {
+    "previewAutomaticAcademicWrites": 0,
+    "copyCancelStorageChanges": 0,
+    "nonemptySemesterClearWrites": 1,
+    "emptySemesterClearWrites": 0,
+    "coursesFetchesAcrossPreviewCopyAndBackForward": 1,
+    "catalogFetchesAcrossPreviewCopyAndBackForward": 1,
+    "previewLoadsEditingGraphDragOrPDFChunks": false,
+    "academicEngineAndDragBackendPreserved": true,
+    "copyReconciliation": "indexed by canonical course and semester; respects repeat limits"
+  },
+  "dependenciesChanged": false,
+  "protectedExistingUserFilesUnchanged": true,
+  "assets": [
+    {
+      "name": "InteractiveApplication-CD9Q9S7H.js",
+      "bytes": 152730,
+      "gzipBytes": 44746
+    },
+    {
+      "name": "SharedPlanCopyDialog-CGQHyr4E.js",
+      "bytes": 2755,
+      "gzipBytes": 1244
+    },
+    {
+      "name": "SharedPlanPreview-Dgxh9eBf.js",
+      "bytes": 5822,
+      "gzipBytes": 2459
+    },
+    {
+      "name": "graph-vendor-C4xB2I_o.js",
+      "bytes": 225934,
+      "gzipBytes": 75128
+    },
+    {
+      "name": "index-CZxlqOGj.js",
+      "bytes": 52077,
+      "gzipBytes": 16311
+    },
+    {
+      "name": "planner-drag-BvqjnspU.js",
+      "bytes": 101996,
+      "gzipBytes": 34452
+    },
+    {
+      "name": "vendor-i0cuhkAm.js",
+      "bytes": 237726,
+      "gzipBytes": 74977
+    }
+  ],
+  "screenshots": [
+    ".cache/sharing-ux/preview-light-390.png",
+    ".cache/sharing-ux/preview-dark-1440.png",
+    ".cache/sharing-ux/editor-light-390.png",
+    ".cache/sharing-ux/tree-dark-390.png",
+    ".cache/sharing-ux/exemption-create-light-390.png"
+  ],
+  "limits": {
+    "urlEncodedCharacters": 6000,
+    "fileBytes": 1000000,
+    "semesters": 64,
+    "records": 3000,
+    "undo": "existing bounded current-session history"
+  },
+  "notes": [
+    "Synthetic academic records and public course data only in browser fixtures.",
+    "WebKit was verified on port 4189 after its local navigation failed specifically on 4190; no application or security-header changes were needed.",
+    "No commit, push, merge or deployment performed."
+  ],
+  "publication": {
+    "branch": "feature/degree-planner-ux-sharing",
+    "baseCommit": "3750979e2f52ec77bf2dedc51e939b81e4666fb6",
+    "scope": "Complete integrated planner, academic correctness/performance fixes, and UX/sharing refinements",
+    "excludedUnrelatedFiles": [
+      "data/course-corrections.json",
+      "docs/branch-verification/results.json",
+      "docs/feature-verification/results.json",
+      "scripts/curriculum-audit/audit_engine.py",
+      "scripts/curriculum-audit/fetch_official.mjs",
+      "scripts/curriculum-audit/official_compare.py",
+      "scripts/curriculum-audit/run_audit.py",
+      "scripts/curriculum-audit/tests/test_audit.py"
+    ]
+  }
+}

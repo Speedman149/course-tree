@@ -1,3 +1,4 @@
+import ThemeToggle from './ThemeToggle';
 import {useLayoutEffect, useRef} from 'react';
 import type {Course} from '../types';
 import type {MarkedCourseQuantities} from '../lib/repeatable-courses';
@@ -51,7 +52,7 @@ export function AboutPage({treeCourseId}: {treeCourseId?: string}){
  const courseId=treeCourseId??new URLSearchParams(window.location.search).get('course');
  const treeHref=courseId&&validCourseNumber(courseId)?`/?course=${encodeURIComponent(courseId)}`:'/';
  return <div className="app-shell about-shell" dir="rtl">
-  <header className="about-header"><a className="about-brand" href={treeHref} onClick={event=>{event.preventDefault();navigateApp(treeHref);}} dir="ltr">BranchQuest<span>.</span></a><a className="about-back" href={treeHref} onClick={event=>{event.preventDefault();navigateApp(treeHref);}}>חזרה למפת הקורסים ←</a></header>
+  <header className="about-header"><a className="about-brand" href={treeHref} onClick={event=>{event.preventDefault();navigateApp(treeHref);}} dir="ltr">BranchQuest<span>.</span></a><div className="about-header-actions"><ThemeToggle/><a className="about-back" href={treeHref} onClick={event=>{event.preventDefault();navigateApp(treeHref);}}>חזרה למפת הקורסים ←</a></div></header>
   <main ref={content} className="about-content"><AboutContent/></main>
   <SiteFooter treeCourseId={courseId??undefined}/>
  </div>;

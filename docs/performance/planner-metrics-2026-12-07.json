@@ -1,0 +1,4253 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "baseline": {
+    "gitHead": "3750979",
+    "workingTreeSnapshot": true,
+    "manifestSha256": "88a1a6b86c82c146e59565e26023059169ed532be25d8f0c60916ecc04444584"
+  },
+  "production": {
+    "before": [
+      {
+        "config": {
+          "name": "desktop",
+          "width": 1440,
+          "cpu": 1
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 1130,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 58.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 88.5,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 59.89999997615814,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 73.5,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 38.19999998807907,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 75.89999997615814,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 65.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 70.69999998807907,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 43.299999952316284,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 70.20000004768372,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 28.80000001192093,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 57.5,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 62.89999997615814,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 46.5,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 230,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 247
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 200,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 311
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 150,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 246
+          }
+        ],
+        "memoryBefore": 17068480,
+        "memoryAfter": 17125048,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 507.0999999642372,
+              "duration": 50
+            },
+            {
+              "start": 639.6999999880791,
+              "duration": 49
+            },
+            {
+              "start": 699.8999999761581,
+              "duration": 57
+            },
+            {
+              "start": 1125.5,
+              "duration": 53
+            },
+            {
+              "start": 1212.300000011921,
+              "duration": 50
+            },
+            {
+              "start": 1607.3999999761581,
+              "duration": 61
+            },
+            {
+              "start": 2007.5,
+              "duration": 57
+            },
+            {
+              "start": 2556.199999988079,
+              "duration": 61
+            },
+            {
+              "start": 2720.899999976158,
+              "duration": 92
+            },
+            {
+              "start": 2931.899999976158,
+              "duration": 162
+            },
+            {
+              "start": 3182.699999988079,
+              "duration": 64
+            },
+            {
+              "start": 3381.899999976158,
+              "duration": 183
+            },
+            {
+              "start": 3699.699999988079,
+              "duration": 53
+            },
+            {
+              "start": 3848.800000011921,
+              "duration": 159
+            },
+            {
+              "start": 4181.199999988079,
+              "duration": 58
+            },
+            {
+              "start": 4288.199999988079,
+              "duration": 129
+            },
+            {
+              "start": 4473.5,
+              "duration": 50
+            },
+            {
+              "start": 4566,
+              "duration": 101
+            },
+            {
+              "start": 4825.199999988079,
+              "duration": 113
+            },
+            {
+              "start": 4999,
+              "duration": 68
+            },
+            {
+              "start": 5133.699999988079,
+              "duration": 154
+            },
+            {
+              "start": 5412.899999976158,
+              "duration": 52
+            },
+            {
+              "start": 5497.5,
+              "duration": 89
+            }
+          ],
+          "commits": 101,
+          "dom": 5382,
+          "overflow": false
+        },
+        "errors": []
+      },
+      {
+        "config": {
+          "name": "desktop-throttled",
+          "width": 1440,
+          "cpu": 4
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 3379,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 322,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 220.60000002384186,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 280.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 306.80000001192093,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 259.69999998807907,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 262.7000000476837,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 231.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 260.9000000357628,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 302.5,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 270.5,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 79.10000002384186,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 239.5,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 187.80000001192093,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 167.39999997615814,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 611,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 861
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 465,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 849
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 448,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 761
+          }
+        ],
+        "memoryBefore": 17320612,
+        "memoryAfter": 17571100,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 240.89999997615814,
+              "duration": 212
+            },
+            {
+              "start": 730,
+              "duration": 132
+            },
+            {
+              "start": 903,
+              "duration": 77
+            },
+            {
+              "start": 1135.5,
+              "duration": 73
+            },
+            {
+              "start": 1229.8999999761581,
+              "duration": 273
+            },
+            {
+              "start": 1505.0999999642372,
+              "duration": 144
+            },
+            {
+              "start": 1650.699999988079,
+              "duration": 261
+            },
+            {
+              "start": 1919,
+              "duration": 243
+            },
+            {
+              "start": 2163.099999964237,
+              "duration": 113
+            },
+            {
+              "start": 2277.099999964237,
+              "duration": 217
+            },
+            {
+              "start": 2542.800000011921,
+              "duration": 277
+            },
+            {
+              "start": 3378.099999964237,
+              "duration": 295
+            },
+            {
+              "start": 3801,
+              "duration": 200
+            },
+            {
+              "start": 4060.599999964237,
+              "duration": 247
+            },
+            {
+              "start": 4408.699999988079,
+              "duration": 286
+            },
+            {
+              "start": 4759.699999988079,
+              "duration": 232
+            },
+            {
+              "start": 5071,
+              "duration": 243
+            },
+            {
+              "start": 5369.199999988079,
+              "duration": 202
+            },
+            {
+              "start": 5647.899999976158,
+              "duration": 244
+            },
+            {
+              "start": 5940.800000011921,
+              "duration": 285
+            },
+            {
+              "start": 6283,
+              "duration": 251
+            },
+            {
+              "start": 6602.599999964237,
+              "duration": 65
+            },
+            {
+              "start": 6674,
+              "duration": 208
+            },
+            {
+              "start": 6916.099999964237,
+              "duration": 161
+            },
+            {
+              "start": 7506.599999964237,
+              "duration": 154
+            },
+            {
+              "start": 7960.599999964237,
+              "duration": 213
+            },
+            {
+              "start": 8332.699999988079,
+              "duration": 319
+            },
+            {
+              "start": 8652.399999976158,
+              "duration": 138
+            },
+            {
+              "start": 8977.300000011921,
+              "duration": 646
+            },
+            {
+              "start": 9824.800000011921,
+              "duration": 231
+            },
+            {
+              "start": 10056.800000011921,
+              "duration": 91
+            },
+            {
+              "start": 10257.599999964237,
+              "duration": 619
+            },
+            {
+              "start": 11134.399999976158,
+              "duration": 223
+            },
+            {
+              "start": 11357.800000011921,
+              "duration": 81
+            },
+            {
+              "start": 11544.5,
+              "duration": 604
+            },
+            {
+              "start": 12609.800000011921,
+              "duration": 273
+            },
+            {
+              "start": 12883.099999964237,
+              "duration": 123
+            },
+            {
+              "start": 13071.800000011921,
+              "duration": 588
+            },
+            {
+              "start": 13920,
+              "duration": 187
+            },
+            {
+              "start": 14107,
+              "duration": 92
+            },
+            {
+              "start": 14257.699999988079,
+              "duration": 469
+            },
+            {
+              "start": 14960.599999964237,
+              "duration": 145
+            },
+            {
+              "start": 15105.599999964237,
+              "duration": 109
+            },
+            {
+              "start": 15290,
+              "duration": 485
+            },
+            {
+              "start": 16011.5,
+              "duration": 174
+            },
+            {
+              "start": 16185.800000011921,
+              "duration": 184
+            },
+            {
+              "start": 16418.30000001192,
+              "duration": 625
+            },
+            {
+              "start": 17396.80000001192,
+              "duration": 156
+            },
+            {
+              "start": 17553.19999998808,
+              "duration": 86
+            },
+            {
+              "start": 17710.30000001192,
+              "duration": 493
+            }
+          ],
+          "commits": 102,
+          "dom": 5382,
+          "overflow": false
+        },
+        "errors": []
+      },
+      {
+        "config": {
+          "name": "mobile-throttled",
+          "width": 390,
+          "cpu": 4
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 2663,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 317.5999999642372,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 207.5,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 244.39999997615814,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 180.89999997615814,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 251.5,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 200.30000001192093,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 221.19999998807907,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 174.60000002384186,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 230.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 177.19999998807907,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 83.80000001192093,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 251,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 230.60000002384186,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 258.69999998807907,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 560,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 829
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 500,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 928
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 527,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 763
+          }
+        ],
+        "memoryBefore": 17302784,
+        "memoryAfter": 17539412,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 97,
+              "duration": 145
+            },
+            {
+              "start": 592.6000000238419,
+              "duration": 68
+            },
+            {
+              "start": 878,
+              "duration": 199
+            },
+            {
+              "start": 1139.800000011921,
+              "duration": 68
+            },
+            {
+              "start": 1211.1000000238419,
+              "duration": 196
+            },
+            {
+              "start": 1409,
+              "duration": 155
+            },
+            {
+              "start": 1567.4000000357628,
+              "duration": 71
+            },
+            {
+              "start": 1638.9000000357628,
+              "duration": 219
+            },
+            {
+              "start": 1883.199999988079,
+              "duration": 236
+            },
+            {
+              "start": 2664.600000023842,
+              "duration": 287
+            },
+            {
+              "start": 3078.400000035763,
+              "duration": 194
+            },
+            {
+              "start": 3314.100000023842,
+              "duration": 224
+            },
+            {
+              "start": 3592.699999988079,
+              "duration": 169
+            },
+            {
+              "start": 3805.100000023842,
+              "duration": 228
+            },
+            {
+              "start": 4091.5,
+              "duration": 180
+            },
+            {
+              "start": 4317.5,
+              "duration": 206
+            },
+            {
+              "start": 4577.600000023842,
+              "duration": 161
+            },
+            {
+              "start": 4785.300000011921,
+              "duration": 210
+            },
+            {
+              "start": 5047.5,
+              "duration": 161
+            },
+            {
+              "start": 5272.300000011921,
+              "duration": 68
+            },
+            {
+              "start": 5346.300000011921,
+              "duration": 226
+            },
+            {
+              "start": 5602.900000035763,
+              "duration": 212
+            },
+            {
+              "start": 6297.300000011921,
+              "duration": 239
+            },
+            {
+              "start": 6758.199999988079,
+              "duration": 174
+            },
+            {
+              "start": 7084.600000023842,
+              "duration": 294
+            },
+            {
+              "start": 7379.5,
+              "duration": 117
+            },
+            {
+              "start": 7613.699999988079,
+              "duration": 692
+            },
+            {
+              "start": 8483.5,
+              "duration": 207
+            },
+            {
+              "start": 8691.5,
+              "duration": 118
+            },
+            {
+              "start": 8978.900000035763,
+              "duration": 689
+            },
+            {
+              "start": 9919.100000023842,
+              "duration": 308
+            },
+            {
+              "start": 10228.800000011921,
+              "duration": 83
+            },
+            {
+              "start": 10421.800000011921,
+              "duration": 610
+            },
+            {
+              "start": 11452.400000035763,
+              "duration": 188
+            },
+            {
+              "start": 11641,
+              "duration": 105
+            },
+            {
+              "start": 11827.600000023842,
+              "duration": 513
+            },
+            {
+              "start": 12581.900000035763,
+              "duration": 177
+            },
+            {
+              "start": 12759.800000011921,
+              "duration": 97
+            },
+            {
+              "start": 12919.100000023842,
+              "duration": 525
+            },
+            {
+              "start": 13671.400000035763,
+              "duration": 338
+            },
+            {
+              "start": 14010.300000011921,
+              "duration": 99
+            },
+            {
+              "start": 14167,
+              "duration": 444
+            },
+            {
+              "start": 14849.100000023842,
+              "duration": 197
+            },
+            {
+              "start": 15046.699999988079,
+              "duration": 119
+            },
+            {
+              "start": 15233.300000011921,
+              "duration": 536
+            },
+            {
+              "start": 15967,
+              "duration": 136
+            },
+            {
+              "start": 16103.199999988079,
+              "duration": 81
+            },
+            {
+              "start": 16245,
+              "duration": 483
+            }
+          ],
+          "commits": 102,
+          "dom": 5387,
+          "overflow": false
+        },
+        "errors": []
+      }
+    ],
+    "after": [
+      {
+        "config": {
+          "name": "desktop",
+          "width": 1440,
+          "cpu": 1
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 1075,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 30.5,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 76.39999997615814,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 58.69999998807907,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 63,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 14.599999964237213,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 66.80000001192093,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 13.399999976158142,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 64.89999997615814,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 13,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 56,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 23,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 29.900000035762787,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 31.5,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 14.699999988079071,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 168,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 162
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 150,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 165
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 167,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 147
+          }
+        ],
+        "memoryBefore": 19016004,
+        "memoryAfter": 19329352,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 592.5999999642372,
+              "duration": 50
+            },
+            {
+              "start": 2199.099999964237,
+              "duration": 67
+            },
+            {
+              "start": 2360.099999964237,
+              "duration": 93
+            },
+            {
+              "start": 2526.599999964237,
+              "duration": 52
+            },
+            {
+              "start": 2674.599999964237,
+              "duration": 74
+            },
+            {
+              "start": 2840.699999988079,
+              "duration": 51
+            },
+            {
+              "start": 3011.399999976158,
+              "duration": 66
+            },
+            {
+              "start": 3202.699999988079,
+              "duration": 54
+            },
+            {
+              "start": 3302.599999964237,
+              "duration": 53
+            },
+            {
+              "start": 3748.899999976158,
+              "duration": 73
+            }
+          ],
+          "commits": 101,
+          "dom": 4557,
+          "overflow": false
+        },
+        "errors": []
+      },
+      {
+        "config": {
+          "name": "desktop-throttled",
+          "width": 1440,
+          "cpu": 4
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 2222,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 81.30000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 110.20000004768372,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 35.700000047683716,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 109.80000001192093,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 36.19999998807907,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 110.59999996423721,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 35.40000003576279,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 100.10000002384186,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 38.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 58.299999952316284,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 105.5,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 31.19999998807907,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 24.599999964237213,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 34.30000001192093,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 590,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 544
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 417,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 462
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 400,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 552
+          }
+        ],
+        "memoryBefore": 19058972,
+        "memoryAfter": 19465044,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 184.4000000357628,
+              "duration": 117
+            },
+            {
+              "start": 561.2000000476837,
+              "duration": 50
+            },
+            {
+              "start": 868,
+              "duration": 135
+            },
+            {
+              "start": 1007.6000000238419,
+              "duration": 161
+            },
+            {
+              "start": 1171.800000011921,
+              "duration": 165
+            },
+            {
+              "start": 1340.300000011921,
+              "duration": 64
+            },
+            {
+              "start": 1404.800000011921,
+              "duration": 204
+            },
+            {
+              "start": 2220.2000000476837,
+              "duration": 57
+            },
+            {
+              "start": 3352.600000023842,
+              "duration": 71
+            },
+            {
+              "start": 4368.800000011921,
+              "duration": 339
+            },
+            {
+              "start": 4709.300000011921,
+              "duration": 116
+            },
+            {
+              "start": 4955.300000011921,
+              "duration": 396
+            },
+            {
+              "start": 5498.200000047684,
+              "duration": 211
+            },
+            {
+              "start": 5709.600000023842,
+              "duration": 79
+            },
+            {
+              "start": 5915.400000035763,
+              "duration": 315
+            },
+            {
+              "start": 6381.800000011921,
+              "duration": 209
+            },
+            {
+              "start": 6591.200000047684,
+              "duration": 82
+            },
+            {
+              "start": 6783,
+              "duration": 331
+            },
+            {
+              "start": 7641.300000011921,
+              "duration": 254
+            },
+            {
+              "start": 7896.200000047684,
+              "duration": 111
+            },
+            {
+              "start": 8068.400000035763,
+              "duration": 223
+            },
+            {
+              "start": 8494.700000047684,
+              "duration": 356
+            },
+            {
+              "start": 8850.700000047684,
+              "duration": 98
+            },
+            {
+              "start": 8986.5,
+              "duration": 169
+            },
+            {
+              "start": 9433.300000011921,
+              "duration": 211
+            },
+            {
+              "start": 9645,
+              "duration": 96
+            },
+            {
+              "start": 9812.900000035763,
+              "duration": 215
+            },
+            {
+              "start": 10238.600000023842,
+              "duration": 221
+            },
+            {
+              "start": 10460.200000047684,
+              "duration": 88
+            },
+            {
+              "start": 10605,
+              "duration": 226
+            },
+            {
+              "start": 11009.600000023842,
+              "duration": 186
+            },
+            {
+              "start": 11196.800000011921,
+              "duration": 94
+            },
+            {
+              "start": 11372.5,
+              "duration": 169
+            }
+          ],
+          "commits": 101,
+          "dom": 4557,
+          "overflow": false
+        },
+        "errors": []
+      },
+      {
+        "config": {
+          "name": "mobile-throttled",
+          "width": 390,
+          "cpu": 4
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 2216,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 109.19999998807907,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 27.399999976158142,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 34.89999997615814,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 24.899999976158142,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 37.60000002384186,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 30.900000035762787,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 41.90000003576279,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 34.30000001192093,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 34.90000003576279,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 26.30000001192093,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 64,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 29.099999964237213,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 23.600000023841858,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 39.69999998807907,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 565,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 544
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 434,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 462
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 384,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 543
+          }
+        ],
+        "memoryBefore": 18993536,
+        "memoryAfter": 19400704,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 110.19999998807907,
+              "duration": 135
+            },
+            {
+              "start": 545.6999999880791,
+              "duration": 52
+            },
+            {
+              "start": 859.8000000119209,
+              "duration": 148
+            },
+            {
+              "start": 1012.6999999880791,
+              "duration": 157
+            },
+            {
+              "start": 1171.300000011921,
+              "duration": 168
+            },
+            {
+              "start": 1342.199999988079,
+              "duration": 59
+            },
+            {
+              "start": 1402.8999999761581,
+              "duration": 203
+            },
+            {
+              "start": 2214,
+              "duration": 88
+            },
+            {
+              "start": 2995.800000011921,
+              "duration": 51
+            },
+            {
+              "start": 3989,
+              "duration": 321
+            },
+            {
+              "start": 4310.100000023842,
+              "duration": 116
+            },
+            {
+              "start": 4542.399999976158,
+              "duration": 404
+            },
+            {
+              "start": 5087.699999988079,
+              "duration": 228
+            },
+            {
+              "start": 5316.600000023842,
+              "duration": 72
+            },
+            {
+              "start": 5520.399999976158,
+              "duration": 305
+            },
+            {
+              "start": 5987.800000011921,
+              "duration": 184
+            },
+            {
+              "start": 6172,
+              "duration": 81
+            },
+            {
+              "start": 6453.899999976158,
+              "duration": 284
+            },
+            {
+              "start": 7141.399999976158,
+              "duration": 385
+            },
+            {
+              "start": 7526.600000023842,
+              "duration": 183
+            },
+            {
+              "start": 7750.199999988079,
+              "duration": 51
+            },
+            {
+              "start": 7806,
+              "duration": 444
+            },
+            {
+              "start": 8563.100000023842,
+              "duration": 240
+            },
+            {
+              "start": 8803.100000023842,
+              "duration": 112
+            },
+            {
+              "start": 8972.100000023842,
+              "duration": 192
+            },
+            {
+              "start": 9379.100000023842,
+              "duration": 198
+            },
+            {
+              "start": 9578,
+              "duration": 95
+            },
+            {
+              "start": 9733.300000011921,
+              "duration": 178
+            },
+            {
+              "start": 10176.300000011921,
+              "duration": 213
+            },
+            {
+              "start": 10390.100000023842,
+              "duration": 148
+            },
+            {
+              "start": 10610.399999976158,
+              "duration": 203
+            },
+            {
+              "start": 11009.300000011921,
+              "duration": 249
+            },
+            {
+              "start": 11258.300000011921,
+              "duration": 160
+            },
+            {
+              "start": 11486.199999988079,
+              "duration": 167
+            }
+          ],
+          "commits": 101,
+          "dom": 4562,
+          "overflow": false
+        },
+        "errors": []
+      }
+    ]
+  },
+  "developmentMainOptimizationCheckpoint": {
+    "before": [
+      {
+        "config": {
+          "name": "desktop",
+          "width": 1440,
+          "cpu": 1
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 2723,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 365,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 159.20000004768372,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 123.09999996423721,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 130.10000002384186,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 141.69999998807907,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 379.60000002384186,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 111,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 133.19999998807907,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 124.29999995231628,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 133.10000002384186,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 24.80000001192093,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 416.5,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 106.30000001192093,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 149.69999998807907,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 328,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 761
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 301,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 745
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 234,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 444
+          }
+        ],
+        "memoryBefore": 29646160,
+        "memoryAfter": 29850788,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 1257.300000011921,
+              "duration": 66
+            },
+            {
+              "start": 1963.300000011921,
+              "duration": 66
+            },
+            {
+              "start": 2052.400000035763,
+              "duration": 68
+            },
+            {
+              "start": 2235.300000011921,
+              "duration": 194
+            },
+            {
+              "start": 2721.100000023842,
+              "duration": 328
+            },
+            {
+              "start": 3173.800000011921,
+              "duration": 103
+            },
+            {
+              "start": 3342.7000000476837,
+              "duration": 104
+            },
+            {
+              "start": 3497.900000035763,
+              "duration": 96
+            },
+            {
+              "start": 3637.2000000476837,
+              "duration": 123
+            },
+            {
+              "start": 3813.5,
+              "duration": 361
+            },
+            {
+              "start": 4232.900000035763,
+              "duration": 101
+            },
+            {
+              "start": 4360.5,
+              "duration": 95
+            },
+            {
+              "start": 4503.400000035763,
+              "duration": 113
+            },
+            {
+              "start": 4653.600000023842,
+              "duration": 100
+            },
+            {
+              "start": 4822.800000011921,
+              "duration": 401
+            },
+            {
+              "start": 5261.700000047684,
+              "duration": 96
+            },
+            {
+              "start": 5581.400000035763,
+              "duration": 139
+            },
+            {
+              "start": 6016,
+              "duration": 380
+            },
+            {
+              "start": 6478.5,
+              "duration": 115
+            },
+            {
+              "start": 6607.400000035763,
+              "duration": 58
+            },
+            {
+              "start": 6816.100000023842,
+              "duration": 609
+            },
+            {
+              "start": 7585.100000023842,
+              "duration": 88
+            },
+            {
+              "start": 7685.800000011921,
+              "duration": 77
+            },
+            {
+              "start": 7878.900000035763,
+              "duration": 575
+            },
+            {
+              "start": 8628.800000011921,
+              "duration": 78
+            },
+            {
+              "start": 8861.800000011921,
+              "duration": 323
+            },
+            {
+              "start": 9408.5,
+              "duration": 353
+            },
+            {
+              "start": 9762.400000035763,
+              "duration": 140
+            },
+            {
+              "start": 10006.100000023842,
+              "duration": 307
+            },
+            {
+              "start": 10443.100000023842,
+              "duration": 211
+            },
+            {
+              "start": 10654.600000023842,
+              "duration": 128
+            },
+            {
+              "start": 10839.5,
+              "duration": 265
+            },
+            {
+              "start": 11165.300000011921,
+              "duration": 63
+            },
+            {
+              "start": 11318.400000035763,
+              "duration": 556
+            },
+            {
+              "start": 11983.800000011921,
+              "duration": 66
+            },
+            {
+              "start": 12137.100000023842,
+              "duration": 249
+            },
+            {
+              "start": 12445.600000023842,
+              "duration": 134
+            },
+            {
+              "start": 12579.600000023842,
+              "duration": 113
+            },
+            {
+              "start": 12763.700000047684,
+              "duration": 239
+            }
+          ],
+          "commits": 102,
+          "dom": 5377,
+          "overflow": false
+        },
+        "errors": []
+      },
+      {
+        "config": {
+          "name": "desktop-throttled",
+          "width": 1440,
+          "cpu": 4
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 4912,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 1499.699999988079,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1380,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 1335.3999999761581,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1481.9000000357628,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 1855.7000000476837,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1684.6000000238419,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 1773.7000000476837,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1677,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 1674.9000000357628,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1738.8999999761581,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 72.19999998807907,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 1525.6000000238419,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 1589.2000000476837,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 1831.9000000357628,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2450,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 3862
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2266,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 3961
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2117,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 3403
+          }
+        ],
+        "memoryBefore": 34790760,
+        "memoryAfter": 35107856,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 341.80000001192093,
+              "duration": 252
+            },
+            {
+              "start": 601,
+              "duration": 92
+            },
+            {
+              "start": 755.8000000119209,
+              "duration": 51
+            },
+            {
+              "start": 970.5,
+              "duration": 93
+            },
+            {
+              "start": 1095.9000000357628,
+              "duration": 71
+            },
+            {
+              "start": 1402.1000000238419,
+              "duration": 140
+            },
+            {
+              "start": 1543.199999988079,
+              "duration": 124
+            },
+            {
+              "start": 1667.9000000357628,
+              "duration": 164
+            },
+            {
+              "start": 1833.699999988079,
+              "duration": 362
+            },
+            {
+              "start": 2205,
+              "duration": 82
+            },
+            {
+              "start": 2289.699999988079,
+              "duration": 500
+            },
+            {
+              "start": 2867.199999988079,
+              "duration": 860
+            },
+            {
+              "start": 4451,
+              "duration": 132
+            },
+            {
+              "start": 4913.900000035763,
+              "duration": 1427
+            },
+            {
+              "start": 6341.199999988079,
+              "duration": 54
+            },
+            {
+              "start": 6487.800000011921,
+              "duration": 1316
+            },
+            {
+              "start": 7804.699999988079,
+              "duration": 57
+            },
+            {
+              "start": 7900.199999988079,
+              "duration": 1278
+            },
+            {
+              "start": 9179,
+              "duration": 55
+            },
+            {
+              "start": 9274.600000023842,
+              "duration": 1425
+            },
+            {
+              "start": 10699.699999988079,
+              "duration": 56
+            },
+            {
+              "start": 10792.699999988079,
+              "duration": 1762
+            },
+            {
+              "start": 12555.100000023842,
+              "duration": 91
+            },
+            {
+              "start": 12690.300000011921,
+              "duration": 1619
+            },
+            {
+              "start": 14309.800000011921,
+              "duration": 63
+            },
+            {
+              "start": 14409.900000035763,
+              "duration": 1665
+            },
+            {
+              "start": 16075.100000023842,
+              "duration": 107
+            },
+            {
+              "start": 16223.699999988079,
+              "duration": 1610
+            },
+            {
+              "start": 17834.30000001192,
+              "duration": 65
+            },
+            {
+              "start": 17935.400000035763,
+              "duration": 1608
+            },
+            {
+              "start": 19544,
+              "duration": 65
+            },
+            {
+              "start": 19648.900000035763,
+              "duration": 1681
+            },
+            {
+              "start": 21435.69999998808,
+              "duration": 56
+            },
+            {
+              "start": 21499.19999998808,
+              "duration": 1452
+            },
+            {
+              "start": 23034.100000023842,
+              "duration": 1520
+            },
+            {
+              "start": 24555,
+              "duration": 66
+            },
+            {
+              "start": 25971.69999998808,
+              "duration": 1763
+            },
+            {
+              "start": 28073.400000035763,
+              "duration": 1638
+            },
+            {
+              "start": 29916.5,
+              "duration": 1160
+            },
+            {
+              "start": 31133.400000035763,
+              "duration": 538
+            },
+            {
+              "start": 31746.30000001192,
+              "duration": 481
+            },
+            {
+              "start": 32342.80000001192,
+              "duration": 3613
+            },
+            {
+              "start": 36244.90000003576,
+              "duration": 962
+            },
+            {
+              "start": 37255.60000002384,
+              "duration": 489
+            },
+            {
+              "start": 37817.5,
+              "duration": 535
+            },
+            {
+              "start": 38473.30000001192,
+              "duration": 3720
+            },
+            {
+              "start": 42440.40000003576,
+              "duration": 877
+            },
+            {
+              "start": 43392.90000003576,
+              "duration": 483
+            },
+            {
+              "start": 43933.5,
+              "duration": 509
+            },
+            {
+              "start": 44557.30000001192,
+              "duration": 3143
+            },
+            {
+              "start": 48286.5,
+              "duration": 1074
+            },
+            {
+              "start": 49360.80000001192,
+              "duration": 786
+            },
+            {
+              "start": 50212.19999998808,
+              "duration": 540
+            },
+            {
+              "start": 50830.69999998808,
+              "duration": 3724
+            },
+            {
+              "start": 54894.10000002384,
+              "duration": 922
+            },
+            {
+              "start": 55816.10000002384,
+              "duration": 574
+            },
+            {
+              "start": 56390.60000002384,
+              "duration": 51
+            },
+            {
+              "start": 56460.5,
+              "duration": 541
+            },
+            {
+              "start": 57042.30000001192,
+              "duration": 3023
+            },
+            {
+              "start": 60386.90000003576,
+              "duration": 906
+            },
+            {
+              "start": 61292.90000003576,
+              "duration": 556
+            },
+            {
+              "start": 61905,
+              "duration": 509
+            },
+            {
+              "start": 62451.80000001192,
+              "duration": 3083
+            },
+            {
+              "start": 65835.10000002384,
+              "duration": 772
+            },
+            {
+              "start": 66652.90000003576,
+              "duration": 453
+            },
+            {
+              "start": 67169.90000003576,
+              "duration": 521
+            },
+            {
+              "start": 67766.30000001192,
+              "duration": 3299
+            },
+            {
+              "start": 71354.80000001192,
+              "duration": 806
+            },
+            {
+              "start": 72161.30000001192,
+              "duration": 505
+            },
+            {
+              "start": 72725.60000002384,
+              "duration": 459
+            },
+            {
+              "start": 73223.19999998808,
+              "duration": 2977
+            }
+          ],
+          "commits": 102,
+          "dom": 5377,
+          "overflow": false
+        },
+        "errors": []
+      },
+      {
+        "config": {
+          "name": "mobile-throttled",
+          "width": 390,
+          "cpu": 4
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 4699,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 1609.6000000238419,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1331.699999988079,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 1360.6000000238419,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1569.199999988079,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 1782.800000011921,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1644.1000000238419,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 1734.2999999523163,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1671.199999988079,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 1729.199999988079,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 1698.3999999761581,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 49.5,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 1701.300000011921,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 1644.2000000476837,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 1830.300000011921,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2412,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 3811
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2182,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 3694
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2500,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 3702
+          }
+        ],
+        "memoryBefore": 36580064,
+        "memoryAfter": 35122452,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 355.39999997615814,
+              "duration": 267
+            },
+            {
+              "start": 628.5,
+              "duration": 115
+            },
+            {
+              "start": 804.1999999880791,
+              "duration": 52
+            },
+            {
+              "start": 994.5999999642372,
+              "duration": 95
+            },
+            {
+              "start": 1119.5999999642372,
+              "duration": 59
+            },
+            {
+              "start": 1249.300000011921,
+              "duration": 57
+            },
+            {
+              "start": 1410.300000011921,
+              "duration": 142
+            },
+            {
+              "start": 1553.699999988079,
+              "duration": 139
+            },
+            {
+              "start": 1696.800000011921,
+              "duration": 144
+            },
+            {
+              "start": 1843.5,
+              "duration": 239
+            },
+            {
+              "start": 2091.800000011921,
+              "duration": 73
+            },
+            {
+              "start": 2168.5,
+              "duration": 344
+            },
+            {
+              "start": 2570.099999964237,
+              "duration": 891
+            },
+            {
+              "start": 4268.599999964237,
+              "duration": 93
+            },
+            {
+              "start": 4700.5,
+              "duration": 1531
+            },
+            {
+              "start": 6394.099999964237,
+              "duration": 1273
+            },
+            {
+              "start": 7667.699999988079,
+              "duration": 58
+            },
+            {
+              "start": 7757.599999964237,
+              "duration": 1290
+            },
+            {
+              "start": 9047.899999976158,
+              "duration": 69
+            },
+            {
+              "start": 9156.899999976158,
+              "duration": 1504
+            },
+            {
+              "start": 10661.699999988079,
+              "duration": 64
+            },
+            {
+              "start": 10760.300000011921,
+              "duration": 1707
+            },
+            {
+              "start": 12467.399999976158,
+              "duration": 74
+            },
+            {
+              "start": 12581.399999976158,
+              "duration": 1580
+            },
+            {
+              "start": 14255.899999976158,
+              "duration": 1668
+            },
+            {
+              "start": 15924,
+              "duration": 66
+            },
+            {
+              "start": 16028.5,
+              "duration": 1612
+            },
+            {
+              "start": 17641.30000001192,
+              "duration": 58
+            },
+            {
+              "start": 17727.30000001192,
+              "duration": 1662
+            },
+            {
+              "start": 19390.099999964237,
+              "duration": 64
+            },
+            {
+              "start": 19491.5,
+              "duration": 1645
+            },
+            {
+              "start": 21137.099999964237,
+              "duration": 53
+            },
+            {
+              "start": 21288.099999964237,
+              "duration": 1639
+            },
+            {
+              "start": 22927.69999998808,
+              "duration": 61
+            },
+            {
+              "start": 22993.099999964237,
+              "duration": 1578
+            },
+            {
+              "start": 24571.599999964237,
+              "duration": 64
+            },
+            {
+              "start": 25892.19999998808,
+              "duration": 1757
+            },
+            {
+              "start": 27649.5,
+              "duration": 67
+            },
+            {
+              "start": 27929.30000001192,
+              "duration": 1677
+            },
+            {
+              "start": 29798.5,
+              "duration": 1150
+            },
+            {
+              "start": 30997.69999998808,
+              "duration": 560
+            },
+            {
+              "start": 31608.599999964237,
+              "duration": 476
+            },
+            {
+              "start": 32199.80000001192,
+              "duration": 3572
+            },
+            {
+              "start": 36050.39999997616,
+              "duration": 878
+            },
+            {
+              "start": 37032.5,
+              "duration": 543
+            },
+            {
+              "start": 37625.89999997616,
+              "duration": 459
+            },
+            {
+              "start": 38197.80000001192,
+              "duration": 3437
+            },
+            {
+              "start": 41928.89999997616,
+              "duration": 1239
+            },
+            {
+              "start": 43220.19999998808,
+              "duration": 595
+            },
+            {
+              "start": 43862.30000001192,
+              "duration": 434
+            },
+            {
+              "start": 44393.30000001192,
+              "duration": 3393
+            },
+            {
+              "start": 48428.89999997616,
+              "duration": 990
+            },
+            {
+              "start": 49419.69999998808,
+              "duration": 579
+            },
+            {
+              "start": 50065.09999996424,
+              "duration": 549
+            },
+            {
+              "start": 50658.89999997616,
+              "duration": 3653
+            },
+            {
+              "start": 54609.30000001192,
+              "duration": 798
+            },
+            {
+              "start": 55407.59999996424,
+              "duration": 603
+            },
+            {
+              "start": 56067.5,
+              "duration": 465
+            },
+            {
+              "start": 56570.69999998808,
+              "duration": 3022
+            },
+            {
+              "start": 59868.80000001192,
+              "duration": 816
+            },
+            {
+              "start": 60685.19999998808,
+              "duration": 551
+            },
+            {
+              "start": 61305.5,
+              "duration": 430
+            },
+            {
+              "start": 61770.69999998808,
+              "duration": 3058
+            },
+            {
+              "start": 65180.80000001192,
+              "duration": 749
+            },
+            {
+              "start": 65929.89999997616,
+              "duration": 499
+            },
+            {
+              "start": 66486.89999997616,
+              "duration": 432
+            },
+            {
+              "start": 66960.39999997616,
+              "duration": 2972
+            },
+            {
+              "start": 70202.80000001192,
+              "duration": 780
+            },
+            {
+              "start": 70983,
+              "duration": 477
+            },
+            {
+              "start": 71521.19999998808,
+              "duration": 454
+            },
+            {
+              "start": 72025.59999996424,
+              "duration": 2902
+            }
+          ],
+          "commits": 102,
+          "dom": 5382,
+          "overflow": false
+        },
+        "errors": []
+      }
+    ],
+    "after": [
+      {
+        "config": {
+          "name": "desktop",
+          "width": 1440,
+          "cpu": 1
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 2422,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 66.20000004768372,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 62.39999997615814,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 61.59999996423721,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 63.10000002384186,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 36.90000003576279,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 71.39999997615814,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 41.40000003576279,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 62.39999997615814,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 58.69999998807907,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 68.5,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 20.19999998807907,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 35.10000002384186,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 26.399999976158142,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 32.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 550,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 629
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 301,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 378
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 500,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 332
+          }
+        ],
+        "memoryBefore": 29173392,
+        "memoryAfter": 29591940,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 415.4000000357628,
+              "duration": 69
+            },
+            {
+              "start": 1200.6000000238419,
+              "duration": 72
+            },
+            {
+              "start": 1290.9000000357628,
+              "duration": 77
+            },
+            {
+              "start": 1593.300000011921,
+              "duration": 163
+            },
+            {
+              "start": 1979.5,
+              "duration": 69
+            },
+            {
+              "start": 2420.900000035763,
+              "duration": 57
+            },
+            {
+              "start": 3795.7000000476837,
+              "duration": 271
+            },
+            {
+              "start": 4084,
+              "duration": 112
+            },
+            {
+              "start": 4222.700000047684,
+              "duration": 51
+            },
+            {
+              "start": 4357.100000023842,
+              "duration": 440
+            },
+            {
+              "start": 4993.900000035763,
+              "duration": 123
+            },
+            {
+              "start": 5291.700000047684,
+              "duration": 247
+            },
+            {
+              "start": 5676.300000011921,
+              "duration": 245
+            },
+            {
+              "start": 5942,
+              "duration": 122
+            },
+            {
+              "start": 6174.900000035763,
+              "duration": 205
+            },
+            {
+              "start": 6598.400000035763,
+              "duration": 136
+            },
+            {
+              "start": 6734.800000011921,
+              "duration": 163
+            },
+            {
+              "start": 6915.900000035763,
+              "duration": 119
+            },
+            {
+              "start": 7069.600000023842,
+              "duration": 209
+            },
+            {
+              "start": 7278.800000011921,
+              "duration": 61
+            },
+            {
+              "start": 7359.400000035763,
+              "duration": 79
+            },
+            {
+              "start": 7438.5,
+              "duration": 54
+            },
+            {
+              "start": 7542.700000047684,
+              "duration": 174
+            },
+            {
+              "start": 7793.900000035763,
+              "duration": 194
+            },
+            {
+              "start": 7988.700000047684,
+              "duration": 137
+            },
+            {
+              "start": 8186.200000047684,
+              "duration": 197
+            },
+            {
+              "start": 8383.600000023842,
+              "duration": 67
+            },
+            {
+              "start": 8470.600000023842,
+              "duration": 75
+            },
+            {
+              "start": 8545.700000047684,
+              "duration": 52
+            },
+            {
+              "start": 8671.300000011921,
+              "duration": 173
+            },
+            {
+              "start": 8913.900000035763,
+              "duration": 175
+            },
+            {
+              "start": 9089.200000047684,
+              "duration": 100
+            },
+            {
+              "start": 9237.400000035763,
+              "duration": 151
+            },
+            {
+              "start": 9388.900000035763,
+              "duration": 52
+            }
+          ],
+          "commits": 102,
+          "dom": 4553,
+          "overflow": false
+        },
+        "errors": []
+      },
+      {
+        "config": {
+          "name": "desktop-throttled",
+          "width": 1440,
+          "cpu": 4
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 4590,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 203.89999997615814,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 122.30000001192093,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 147.70000004768372,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 91.59999996423721,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 169.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 105.80000001192093,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 158.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 101,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 141.60000002384186,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 107.59999996423721,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 84.19999998807907,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 107.5,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 100.40000003576279,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 170,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2508,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 2828
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2300,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 2895
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2133,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 2506
+          }
+        ],
+        "memoryBefore": 34089292,
+        "memoryAfter": 34445652,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 325.30000001192093,
+              "duration": 250
+            },
+            {
+              "start": 582.4000000357628,
+              "duration": 85
+            },
+            {
+              "start": 726,
+              "duration": 50
+            },
+            {
+              "start": 915.3000000119209,
+              "duration": 104
+            },
+            {
+              "start": 1051.7000000476837,
+              "duration": 58
+            },
+            {
+              "start": 1174.800000011921,
+              "duration": 51
+            },
+            {
+              "start": 1339.2000000476837,
+              "duration": 120
+            },
+            {
+              "start": 1461,
+              "duration": 73
+            },
+            {
+              "start": 1535.7000000476837,
+              "duration": 151
+            },
+            {
+              "start": 1689.6000000238419,
+              "duration": 244
+            },
+            {
+              "start": 1938.4000000357628,
+              "duration": 65
+            },
+            {
+              "start": 2006.5,
+              "duration": 354
+            },
+            {
+              "start": 2466.100000023842,
+              "duration": 57
+            },
+            {
+              "start": 2615.900000035763,
+              "duration": 611
+            },
+            {
+              "start": 3887.400000035763,
+              "duration": 89
+            },
+            {
+              "start": 3984.600000023842,
+              "duration": 237
+            },
+            {
+              "start": 4222.300000011921,
+              "duration": 288
+            },
+            {
+              "start": 4589.400000035763,
+              "duration": 160
+            },
+            {
+              "start": 4867.800000011921,
+              "duration": 62
+            },
+            {
+              "start": 5014.200000047684,
+              "duration": 122
+            },
+            {
+              "start": 5199.200000047684,
+              "duration": 63
+            },
+            {
+              "start": 5315.800000011921,
+              "duration": 143
+            },
+            {
+              "start": 5525.800000011921,
+              "duration": 69
+            },
+            {
+              "start": 5655.400000035763,
+              "duration": 133
+            },
+            {
+              "start": 5848.700000047684,
+              "duration": 67
+            },
+            {
+              "start": 5974.600000023842,
+              "duration": 115
+            },
+            {
+              "start": 6146.400000035763,
+              "duration": 65
+            },
+            {
+              "start": 6365.800000011921,
+              "duration": 79
+            },
+            {
+              "start": 6479.5,
+              "duration": 66
+            },
+            {
+              "start": 7304.5,
+              "duration": 143
+            },
+            {
+              "start": 7704,
+              "duration": 79
+            },
+            {
+              "start": 7913,
+              "duration": 1102
+            },
+            {
+              "start": 9059.800000011921,
+              "duration": 558
+            },
+            {
+              "start": 9686.600000023842,
+              "duration": 620
+            },
+            {
+              "start": 10410.800000011921,
+              "duration": 2566
+            },
+            {
+              "start": 13244.800000011921,
+              "duration": 997
+            },
+            {
+              "start": 14312,
+              "duration": 516
+            },
+            {
+              "start": 14895,
+              "duration": 549
+            },
+            {
+              "start": 15542.5,
+              "duration": 2649
+            },
+            {
+              "start": 18442.600000023842,
+              "duration": 909
+            },
+            {
+              "start": 19427.30000001192,
+              "duration": 478
+            },
+            {
+              "start": 19962.80000001192,
+              "duration": 516
+            },
+            {
+              "start": 20577.5,
+              "duration": 2158
+            },
+            {
+              "start": 23404.700000047684,
+              "duration": 1082
+            },
+            {
+              "start": 24487.5,
+              "duration": 730
+            },
+            {
+              "start": 25287,
+              "duration": 517
+            },
+            {
+              "start": 25844.100000023842,
+              "duration": 2459
+            },
+            {
+              "start": 28415.80000001192,
+              "duration": 158
+            },
+            {
+              "start": 28609.600000023842,
+              "duration": 917
+            },
+            {
+              "start": 29527,
+              "duration": 586
+            },
+            {
+              "start": 30113.5,
+              "duration": 54
+            },
+            {
+              "start": 30187.30000001192,
+              "duration": 562
+            },
+            {
+              "start": 30789.30000001192,
+              "duration": 2138
+            },
+            {
+              "start": 33024.30000001192,
+              "duration": 157
+            },
+            {
+              "start": 33218.200000047684,
+              "duration": 991
+            },
+            {
+              "start": 34256.30000001192,
+              "duration": 513
+            },
+            {
+              "start": 34825.80000001192,
+              "duration": 501
+            },
+            {
+              "start": 35365.200000047684,
+              "duration": 2323
+            },
+            {
+              "start": 37801.60000002384,
+              "duration": 151
+            },
+            {
+              "start": 37984,
+              "duration": 1029
+            },
+            {
+              "start": 39069.80000001192,
+              "duration": 546
+            },
+            {
+              "start": 39670.90000003576,
+              "duration": 484
+            },
+            {
+              "start": 40192.700000047684,
+              "duration": 2221
+            },
+            {
+              "start": 42413.80000001192,
+              "duration": 265
+            },
+            {
+              "start": 42707.5,
+              "duration": 925
+            },
+            {
+              "start": 43681.40000003576,
+              "duration": 464
+            },
+            {
+              "start": 44212.10000002384,
+              "duration": 445
+            },
+            {
+              "start": 44696.40000003576,
+              "duration": 1966
+            },
+            {
+              "start": 46774.700000047684,
+              "duration": 152
+            }
+          ],
+          "commits": 102,
+          "dom": 4553,
+          "overflow": false
+        },
+        "errors": []
+      },
+      {
+        "config": {
+          "name": "mobile-throttled",
+          "width": 390,
+          "cpu": 4
+        },
+        "catalog": "cs-three-year-2025-2026",
+        "records": 124,
+        "coldMs": 4647,
+        "operations": [
+          {
+            "name": "warning",
+            "ms": 214.30000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 85.69999998807907,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 184.5999999642372,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 81.20000004768372,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 170.5999999642372,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 94.19999998807907,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 144.30000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 90.5,
+            "commits": 1
+          },
+          {
+            "name": "warning",
+            "ms": 167.80000001192093,
+            "commits": 2
+          },
+          {
+            "name": "close-warning",
+            "ms": 97.10000002384186,
+            "commits": 1
+          },
+          {
+            "name": "expand-progress",
+            "ms": 54.39999997615814,
+            "commits": 0
+          },
+          {
+            "name": "expand-group",
+            "ms": 119,
+            "commits": 1
+          },
+          {
+            "name": "collapse-group",
+            "ms": 97.20000004768372,
+            "commits": 1
+          },
+          {
+            "name": "profiled-warning",
+            "ms": 177.30000001192093,
+            "commits": 2
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2384,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 2693
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2316,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 2863
+          },
+          {
+            "name": "planner-to-tree",
+            "ms": 2099,
+            "nodes": 32
+          },
+          {
+            "name": "tree-to-planner",
+            "ms": 2313
+          }
+        ],
+        "memoryBefore": 34129436,
+        "memoryAfter": 34517156,
+        "browser": {
+          "longTasks": [
+            {
+              "start": 314.7000000476837,
+              "duration": 243
+            },
+            {
+              "start": 567.8000000119209,
+              "duration": 92
+            },
+            {
+              "start": 941.5,
+              "duration": 93
+            },
+            {
+              "start": 1064.6000000238419,
+              "duration": 64
+            },
+            {
+              "start": 1371.5,
+              "duration": 135
+            },
+            {
+              "start": 1508.2000000476837,
+              "duration": 167
+            },
+            {
+              "start": 1675.9000000357628,
+              "duration": 250
+            },
+            {
+              "start": 1930.7000000476837,
+              "duration": 69
+            },
+            {
+              "start": 2003.1000000238419,
+              "duration": 345
+            },
+            {
+              "start": 2467.5,
+              "duration": 65
+            },
+            {
+              "start": 2616.400000035763,
+              "duration": 679
+            },
+            {
+              "start": 4002.400000035763,
+              "duration": 90
+            },
+            {
+              "start": 4100,
+              "duration": 227
+            },
+            {
+              "start": 4327.700000047684,
+              "duration": 253
+            },
+            {
+              "start": 4644.5,
+              "duration": 202
+            },
+            {
+              "start": 4933.5,
+              "duration": 66
+            },
+            {
+              "start": 5044.400000035763,
+              "duration": 147
+            },
+            {
+              "start": 5274.5,
+              "duration": 63
+            },
+            {
+              "start": 5379.100000023842,
+              "duration": 144
+            },
+            {
+              "start": 5581.700000047684,
+              "duration": 67
+            },
+            {
+              "start": 5697.900000035763,
+              "duration": 116
+            },
+            {
+              "start": 5878.5,
+              "duration": 70
+            },
+            {
+              "start": 5998.600000023842,
+              "duration": 142
+            },
+            {
+              "start": 6199.900000035763,
+              "duration": 69
+            },
+            {
+              "start": 6323.600000023842,
+              "duration": 52
+            },
+            {
+              "start": 6380.900000035763,
+              "duration": 79
+            },
+            {
+              "start": 6509.900000035763,
+              "duration": 74
+            },
+            {
+              "start": 7361.800000011921,
+              "duration": 158
+            },
+            {
+              "start": 7724.900000035763,
+              "duration": 92
+            },
+            {
+              "start": 7819.700000047684,
+              "duration": 55
+            },
+            {
+              "start": 7950.600000023842,
+              "duration": 1070
+            },
+            {
+              "start": 9086.900000035763,
+              "duration": 554
+            },
+            {
+              "start": 9698.900000035763,
+              "duration": 530
+            },
+            {
+              "start": 10383.5,
+              "duration": 2403
+            },
+            {
+              "start": 13090.400000035763,
+              "duration": 979
+            },
+            {
+              "start": 14124.600000023842,
+              "duration": 494
+            },
+            {
+              "start": 14676.400000035763,
+              "duration": 526
+            },
+            {
+              "start": 15348.5,
+              "duration": 2581
+            },
+            {
+              "start": 18216,
+              "duration": 845
+            },
+            {
+              "start": 19108.400000035763,
+              "duration": 564
+            },
+            {
+              "start": 19727,
+              "duration": 485
+            },
+            {
+              "start": 20315.80000001192,
+              "duration": 2071
+            },
+            {
+              "start": 23000.80000001192,
+              "duration": 973
+            },
+            {
+              "start": 23973.80000001192,
+              "duration": 626
+            },
+            {
+              "start": 24662.900000035763,
+              "duration": 470
+            },
+            {
+              "start": 25178.600000023842,
+              "duration": 2466
+            },
+            {
+              "start": 27644.80000001192,
+              "duration": 265
+            },
+            {
+              "start": 27937.600000023842,
+              "duration": 970
+            },
+            {
+              "start": 28908.400000035763,
+              "duration": 571
+            },
+            {
+              "start": 29536.5,
+              "duration": 505
+            },
+            {
+              "start": 30073.900000035763,
+              "duration": 2265
+            },
+            {
+              "start": 32339.80000001192,
+              "duration": 281
+            },
+            {
+              "start": 32664.700000047684,
+              "duration": 984
+            },
+            {
+              "start": 33698.10000002384,
+              "duration": 566
+            },
+            {
+              "start": 34333,
+              "duration": 501
+            },
+            {
+              "start": 34878.5,
+              "duration": 2191
+            },
+            {
+              "start": 37069.60000002384,
+              "duration": 278
+            },
+            {
+              "start": 37386.10000002384,
+              "duration": 976
+            },
+            {
+              "start": 38424.200000047684,
+              "duration": 552
+            },
+            {
+              "start": 38976.30000001192,
+              "duration": 51
+            },
+            {
+              "start": 39044.60000002384,
+              "duration": 549
+            },
+            {
+              "start": 39624.10000002384,
+              "duration": 2248
+            },
+            {
+              "start": 41872.5,
+              "duration": 291
+            },
+            {
+              "start": 42205.700000047684,
+              "duration": 926
+            },
+            {
+              "start": 43190,
+              "duration": 513
+            },
+            {
+              "start": 43703.5,
+              "duration": 61
+            },
+            {
+              "start": 43783.5,
+              "duration": 426
+            },
+            {
+              "start": 44247.700000047684,
+              "duration": 2033
+            },
+            {
+              "start": 46281,
+              "duration": 295
+            }
+          ],
+          "commits": 101,
+          "dom": 4558,
+          "overflow": false
+        },
+        "errors": []
+      }
+    ]
+  },
+  "compute": {
+    "before": [
+      {
+        "name": "degree-progress",
+        "times": [
+          11.17573200000001,
+          7.058551999999992,
+          8.984459000000015,
+          10.220734000000022,
+          3.5726120000000208
+        ],
+        "median": 8.984459000000015
+      },
+      {
+        "name": "all-card-eligibility",
+        "times": [
+          78.097691,
+          76.986357,
+          44.764565000000005,
+          68.97377599999999,
+          69.48148200000003
+        ],
+        "median": 69.48148200000003
+      },
+      {
+        "name": "all-semester-summaries",
+        "times": [
+          1.9315450000000283,
+          0.8503869999999552,
+          0.7479799999999841,
+          0.5439169999999649,
+          0.6258269999999584
+        ],
+        "median": 0.7479799999999841
+      },
+      {
+        "name": "eligible-search-all-courses",
+        "times": [
+          625.3630969999999,
+          571.327824
+        ],
+        "median": 625.3630969999999
+      },
+      {
+        "name": "alias-lookups",
+        "times": [
+          43.97223700000018,
+          42.96389399999998,
+          42.09438399999999,
+          33.697272999999996,
+          35.69982499999992
+        ],
+        "median": 42.09438399999999
+      }
+    ],
+    "after": [
+      {
+        "name": "degree-progress",
+        "times": [
+          6.226949999999988,
+          2.055400999999989,
+          1.6920609999999954,
+          1.2820420000000183,
+          3.5658520000000067
+        ],
+        "median": 2.055400999999989
+      },
+      {
+        "name": "all-card-eligibility",
+        "times": [
+          11.376107000000019,
+          1.339459000000005,
+          1.9566669999999817,
+          1.7759379999999965,
+          1.089427999999998
+        ],
+        "median": 1.7759379999999965
+      },
+      {
+        "name": "all-semester-summaries",
+        "times": [
+          0.9159179999999765,
+          0.45395500000000766,
+          0.36174199999999246,
+          0.37768800000000624,
+          0.46134000000000697
+        ],
+        "median": 0.45395500000000766
+      },
+      {
+        "name": "eligible-search-all-courses",
+        "times": [
+          17.29520599999998,
+          20.172574999999995
+        ],
+        "median": 20.172574999999995
+      },
+      {
+        "name": "alias-lookups",
+        "times": [
+          0.12879999999998404,
+          0.01027899999999704,
+          0.008778000000006614,
+          0.008667000000002645,
+          0.008713999999997668
+        ],
+        "median": 0.008778000000006614
+      }
+    ]
+  },
+  "completeUIWorkflows": {
+    "before": [
+      {
+        "config": {
+          "name": "desktop",
+          "width": 1440,
+          "cpu": 1
+        },
+        "ops": [
+          {
+            "name": "course-search",
+            "ms": 101.69999998807907
+          },
+          {
+            "name": "course-details",
+            "ms": 323.9000000357628
+          },
+          {
+            "name": "course-search",
+            "ms": 62.80000001192093
+          },
+          {
+            "name": "course-details",
+            "ms": 324.4000000357628
+          },
+          {
+            "name": "course-search",
+            "ms": 68.10000002384186
+          },
+          {
+            "name": "course-details",
+            "ms": 282.30000001192093
+          },
+          {
+            "name": "add-course",
+            "ms": 382.10000002384186
+          },
+          {
+            "name": "change-status-save",
+            "ms": 282.5
+          },
+          {
+            "name": "non-drag-move-save",
+            "ms": 521.7000000476837
+          },
+          {
+            "name": "remove-course",
+            "ms": 442.39999997615814
+          },
+          {
+            "name": "display-filter",
+            "ms": 180.10000002384186
+          },
+          {
+            "name": "eligible-search-filter",
+            "ms": 143.60000002384186
+          },
+          {
+            "name": "open-catalog",
+            "ms": 173.79999995231628
+          },
+          {
+            "name": "remove-catalog-filter",
+            "ms": 360.80000001192093
+          },
+          {
+            "name": "restore-catalog-filter",
+            "ms": 370
+          },
+          {
+            "name": "parse-preview-90-record-transcript",
+            "ms": 836.4000000357628
+          },
+          {
+            "name": "confirm-90-record-transcript",
+            "ms": 240.4000000357628
+          }
+        ],
+        "records": 124,
+        "finalRecords": 214,
+        "storage": {
+          "writes": 6,
+          "writeMs": 0.7000000476837158,
+          "longTasks": [
+            63,
+            92,
+            64,
+            65,
+            56,
+            51,
+            55,
+            56,
+            103,
+            86,
+            94,
+            132,
+            89,
+            69,
+            71,
+            84,
+            72,
+            139,
+            166,
+            156,
+            94,
+            91,
+            91
+          ]
+        }
+      },
+      {
+        "config": {
+          "name": "mobile-throttled",
+          "width": 390,
+          "cpu": 4
+        },
+        "ops": [
+          {
+            "name": "course-search",
+            "ms": 228.80000001192093
+          },
+          {
+            "name": "course-details",
+            "ms": 634.3000000119209
+          },
+          {
+            "name": "course-search",
+            "ms": 170
+          },
+          {
+            "name": "course-details",
+            "ms": 397
+          },
+          {
+            "name": "course-search",
+            "ms": 194.0999999642372
+          },
+          {
+            "name": "course-details",
+            "ms": 411.19999998807907
+          },
+          {
+            "name": "add-course",
+            "ms": 532.8000000119209
+          },
+          {
+            "name": "change-status-save",
+            "ms": 452.2999999523163
+          },
+          {
+            "name": "non-drag-move-save",
+            "ms": 460.89999997615814
+          },
+          {
+            "name": "remove-course",
+            "ms": 491.89999997615814
+          },
+          {
+            "name": "display-filter",
+            "ms": 332.5
+          },
+          {
+            "name": "eligible-search-filter",
+            "ms": 664.3000000119209
+          },
+          {
+            "name": "open-catalog",
+            "ms": 514.1999999880791
+          },
+          {
+            "name": "remove-catalog-filter",
+            "ms": 916.1999999880791
+          },
+          {
+            "name": "restore-catalog-filter",
+            "ms": 971.1000000238419
+          },
+          {
+            "name": "parse-preview-90-record-transcript",
+            "ms": 2186.199999988079
+          },
+          {
+            "name": "confirm-90-record-transcript",
+            "ms": 552.9000000357628
+          }
+        ],
+        "records": 124,
+        "finalRecords": 214,
+        "storage": {
+          "writes": 6,
+          "writeMs": 4.400000035762787,
+          "longTasks": [
+            136,
+            63,
+            140,
+            198,
+            190,
+            79,
+            224,
+            183,
+            351,
+            198,
+            211,
+            188,
+            205,
+            172,
+            186,
+            238,
+            50,
+            292,
+            295,
+            304,
+            288,
+            277,
+            261,
+            218,
+            480,
+            188,
+            215,
+            738,
+            768,
+            817,
+            243,
+            265,
+            88,
+            119,
+            62,
+            116,
+            73,
+            377,
+            323
+          ]
+        }
+      }
+    ],
+    "after": [
+      {
+        "config": {
+          "name": "desktop",
+          "width": 1440,
+          "cpu": 1
+        },
+        "ops": [
+          {
+            "name": "course-search",
+            "ms": 64.60000002384186
+          },
+          {
+            "name": "course-details",
+            "ms": 193.9000000357628
+          },
+          {
+            "name": "course-search",
+            "ms": 101.70000004768372
+          },
+          {
+            "name": "course-details",
+            "ms": 154.9000000357628
+          },
+          {
+            "name": "course-search",
+            "ms": 52.5
+          },
+          {
+            "name": "course-details",
+            "ms": 130.5999999642372
+          },
+          {
+            "name": "add-course",
+            "ms": 382.5
+          },
+          {
+            "name": "change-status-save",
+            "ms": 345.60000002384186
+          },
+          {
+            "name": "non-drag-move-save",
+            "ms": 308.5999999642372
+          },
+          {
+            "name": "remove-course",
+            "ms": 383.60000002384186
+          },
+          {
+            "name": "display-filter",
+            "ms": 80.69999998807907
+          },
+          {
+            "name": "eligible-search-filter",
+            "ms": 48.80000001192093
+          },
+          {
+            "name": "open-catalog",
+            "ms": 91.69999998807907
+          },
+          {
+            "name": "remove-catalog-filter",
+            "ms": 308.80000001192093
+          },
+          {
+            "name": "restore-catalog-filter",
+            "ms": 333.4000000357628
+          },
+          {
+            "name": "parse-preview-90-record-transcript",
+            "ms": 729.0999999642372
+          },
+          {
+            "name": "confirm-90-record-transcript",
+            "ms": 135.69999998807907
+          }
+        ],
+        "records": 124,
+        "finalRecords": 214,
+        "storage": {
+          "writes": 6,
+          "writeMs": 0.800000011920929,
+          "longTasks": [
+            100,
+            150,
+            119
+          ]
+        }
+      },
+      {
+        "config": {
+          "name": "mobile-throttled",
+          "width": 390,
+          "cpu": 4
+        },
+        "ops": [
+          {
+            "name": "course-search",
+            "ms": 230.10000002384186
+          },
+          {
+            "name": "course-details",
+            "ms": 295.7000000476837
+          },
+          {
+            "name": "course-search",
+            "ms": 147.5
+          },
+          {
+            "name": "course-details",
+            "ms": 247.5
+          },
+          {
+            "name": "course-search",
+            "ms": 154.5
+          },
+          {
+            "name": "course-details",
+            "ms": 159
+          },
+          {
+            "name": "add-course",
+            "ms": 395.5
+          },
+          {
+            "name": "change-status-save",
+            "ms": 298.19999998807907
+          },
+          {
+            "name": "non-drag-move-save",
+            "ms": 307.80000001192093
+          },
+          {
+            "name": "remove-course",
+            "ms": 377.5
+          },
+          {
+            "name": "display-filter",
+            "ms": 164.69999998807907
+          },
+          {
+            "name": "eligible-search-filter",
+            "ms": 131.89999997615814
+          },
+          {
+            "name": "open-catalog",
+            "ms": 247.5
+          },
+          {
+            "name": "remove-catalog-filter",
+            "ms": 816.5999999642372
+          },
+          {
+            "name": "restore-catalog-filter",
+            "ms": 650
+          },
+          {
+            "name": "parse-preview-90-record-transcript",
+            "ms": 2051.7999999523163
+          },
+          {
+            "name": "confirm-90-record-transcript",
+            "ms": 260.80000001192093
+          }
+        ],
+        "records": 124,
+        "finalRecords": 214,
+        "storage": {
+          "writes": 6,
+          "writeMs": 2.8000000715255737,
+          "longTasks": [
+            120,
+            124,
+            156,
+            180,
+            74,
+            202,
+            57,
+            119,
+            138,
+            158,
+            117,
+            147,
+            108,
+            149,
+            50,
+            60,
+            497,
+            662,
+            507,
+            73,
+            122,
+            126,
+            129,
+            55,
+            158,
+            134
+          ]
+        }
+      }
+    ]
+  },
+  "dragFrames": {
+    "chromiumIsolated": [
+      {
+        "touch": false,
+        "frames": 412,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 66.59999999999854,
+        "writes": 1
+      },
+      {
+        "touch": true,
+        "frames": 538,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 66.69999999999891,
+        "writes": 1
+      }
+    ],
+    "webkitIsolated": [
+      {
+        "touch": false,
+        "frames": 92,
+        "medianMs": 152,
+        "p95Ms": 224,
+        "maxMs": 273,
+        "writes": 1
+      }
+    ]
+  },
+  "verification": {
+    "unit": 434,
+    "chromiumFullSweep": 299,
+    "chromiumFinalAffected": 58,
+    "webkitFinalAffected": 56,
+    "webkitMobile": 12,
+    "chromiumLastAcademic": 11,
+    "webkitLastAcademic": 11,
+    "isolatedChromiumStress": 2,
+    "finalPreviewSmoke": {
+      "semesters": 14,
+      "cards": 100,
+      "errors": [],
+      "horizontalOverflow": false
+    }
+  },
+  "notes": [
+    "All academic benchmark/test records are synthetic; course/catalog data is the existing public dataset.",
+    "Development timings were captured at the main optimization checkpoint; final production and computation timing uses the final source.",
+    "Full and focused scenario counts overlap and must not be summed as unique tests.",
+    "Headless WebKit did not meet the 60 FPS target.",
+    "No production deployment, commit, merge or push was performed."
+  ]
+}

@@ -11,6 +11,8 @@ import type {PrerequisiteSatisfaction} from '../lib/prerequisite-satisfaction';
 import { collectRequirements, forwardConnectionId, forwardExpansionState, type GraphNode } from '../lib/graph';
 
 export interface ExplorerContextValue {
+  academicStatuses?:ReadonlyMap<string,string>;
+  onAcademicCourse?:(id:string)=>void;
   courses: Map<string, Course>;
   dependents: Map<string, { courseId: string; relation: Relation }[]>;
   addedCourseIds: readonly string[];
@@ -129,7 +131,7 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
       <div className="node-top"><span className="node-icon"><BookOpen size={16}/></span><CourseLink course={course} id={item.courseId}/>{isAdded && <button className="root-badge added-badge nodrag nopan" title="הסר מהעץ" aria-label={`הסר מהעץ ${item.courseId}`} onClick={event => {event.stopPropagation();close();explorer.setCourseAdded(item.courseId,false);}}><Check size={10}/>נוסף לעץ</button>}{isBackward && <button className="backward-badge nodrag nopan" aria-label={`כיווץ ענף קדם ${course?.name ?? item.courseId}`} onClick={() => { close(); explorer.collapseBackward(item.courseId); }}><Minus size={10}/>קדם</button>}{isConcurrent && <span className="relationship-chip concurrent">מקצוע צמוד</span>}</div>
       <div className="node-name">{course?.name ?? 'קורס ללא פרטים במאגר'}</div>
       <div className="node-meta"><span className="node-faculty-label" title={course?.faculties?.length?course.faculties.join(' · '):course?.faculty}>{appearance.label}</span>{course?.credits !== undefined && <span>{course.credits} נק׳</span>}</div>
-      <div className="node-bottom">
+      {explorer.academicStatuses?.has(item.courseId)&&<button className="tree-academic-badge nodrag nopan" title="תכנון סמסטר ומצב אקדמי" onClick={e=>{e.stopPropagation();close();explorer.onAcademicCourse?.(item.courseId);}}>{explorer.academicStatuses.get(item.courseId)}</button>}<div className="node-bottom">
         <button className="node-info nodrag nopan" aria-label={`הצגת קדמים של ${course?.name ?? item.courseId}`} aria-expanded={open} onClick={() => { if (open && panelHeld) close(); else { setPanelHeld(true); showPanel(); } }}><Info size={13}/><span>{requirements.length ? `${requirements.length} קדמים ישירים` : course?.requirementsStatus === 'none' ? 'לא תועדו קדמים' : 'פרטי קדמים'}</span></button>
         <div className="node-controls"><button className={`mark-button nodrag nopan ${marked?'is-marked':''}`} aria-label={`סימון אישי של ${item.courseId}`} aria-pressed={marked} title={marked?'ביטול סימון אישי':'סימון אישי — אינו אישור השלמה'} onPointerDown={event=>event.stopPropagation()} onClick={event=>{event.stopPropagation();close();explorer.toggleMarked(item.courseId);}}><Check size={15}/></button>
         {(visibleChildren.length > 0 || (expanded && children.length > 0)) && !item.missing ? <button className={`expand-button nodrag nopan ${expanded ? 'is-expanded' : ''}`} aria-label={`${expanded ? 'כיווץ' : 'הרחבת'} קורסי המשך של ${course?.name ?? item.courseId}`} aria-expanded={expanded} onClick={() => explorer.toggleForward(id)}>{expanded ? <Minus size={15}/> : <Plus size={15}/>}<span>{visibleChildren.length}</span></button> : <span className="leaf-label">{hiddenChildren ? `${hiddenChildren} המשכים מוסתרים` : 'סוף הענף'}</span>}</div>
@@ -163,6 +165,7 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
         })}</div><p className="panel-hint">לחצו על + כדי להמשיך לחקור את הקדמים במפה.</p>
       </> : <div className="no-prerequisites"><CircleHelp size={22}/><p>{course?.requirementsStatus === 'none' ? 'לא תועדו קדמים לקורס הזה במקור. בדקו את כללי הרישום בקטלוג.' : 'אין במאגר מידע מפוענח על קדמים לקורס הזה.'}</p>{course?.rawRequirements && <p className="raw-requirements">{course.rawRequirements}</p>}</div>}
       {hiddenChildren > 0 && <p className="panel-filter-note">{hiddenChildren} קשרי המשך מוסתרים במסננים. הקדמים מוצגים במלואם וניתנים לפתיחה.</p>}
+      {explorer.onAcademicCourse&&<button className="course-feedback-link" onClick={()=>{close();explorer.onAcademicCourse?.(item.courseId);}}><BookOpen size={13}/>תכנון סמסטר / מצב אקדמי</button>}
       <button className="course-feedback-link" onClick={()=>{close();explorer.reportCourse(item.courseId);}}><Bug size={12}/>דיווח על מידע בקורס</button>
       {course && <div className="panel-footer"><a href={officialSourceURL(course.source.url)} target="_blank" rel="noopener noreferrer">מידע במקור <ArrowUpLeft size={12}/></a></div>}
     </div>, document.body)}

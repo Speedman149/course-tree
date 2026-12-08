@@ -51,7 +51,7 @@ function validateBody(raw:unknown,origins:Set<string>){
  const errors=validateFeedback(values);if(values.email&&!emailAddress(values.email))errors.email='invalid';
  for(const name of ['starting_course_id','relevant_course_id'])if(field(name)&&!validCourseNumber(field(name)))return null;
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(field('submission_id')))return null;
- if(field('source_route')&&!['tree','feedback','about'].includes(field('source_route')))return null;
+ if(field('source_route')&&!['tree','feedback','about','planner'].includes(field('source_route')))return null;
  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(field('submitted_at'))||!Number.isFinite(Date.parse(field('submitted_at'))))return null;
  if(field('build_id')&&!/^[0-9a-f]{7,40}$/i.test(field('build_id')))return null;
  const url=(key:string)=>{const clean=feedbackPageURL(field(key));try{return origins.has(new URL(clean).origin)?clean:'';}catch{return '';}};

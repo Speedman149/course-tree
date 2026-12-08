@@ -48,7 +48,7 @@ for(const page of Object.values(PUBLIC_PAGES)){
  if(page.path!=='/')assert.ok(config.rewrites.some(rule=>rule.source===page.path&&rule.destination==='/'+file));
 }
 assert.equal(await readFile(new URL('dist/sitemap.xml',root),'utf8'),renderSitemap());
-assert.equal((renderSitemap().match(/<loc>/g)??[]).length,3);
+assert.equal((renderSitemap().match(/<loc>/g)??[]).length,Object.keys(PUBLIC_PAGES).length);
 assert.equal(await readFile(new URL('dist/robots.txt',root),'utf8'),ROBOTS_TXT);
 const missing=await readFile(new URL('dist/404.html',root),'utf8');
 assert.ok(missing.includes('name="robots" content="noindex,nofollow"'));
@@ -56,4 +56,17 @@ assert.ok(!missing.includes('type="module"'));assert.ok(!missing.includes('rel="
 const image=await readFile(new URL('dist/og-image.png',root));
 assert.equal(image.toString('hex',0,8),'89504e470d0a1a0a');assert.equal(image.readUInt32BE(16),1200);assert.equal(image.readUInt32BE(20),630);
 assert.match(await readFile(new URL('dist/favicon.svg',root),'utf8'),/viewBox="0 0 40 40"/);
-console.log(`SEO artifact checks passed: 3 public pages, ${expected?'production indexable':'preview/development noindex'}, sitemap, robots, JSON-LD/CSP, canonical/social metadata, 404 and sharing image.`);
+console.log(`SEO artifact checks passed: ${Object.keys(PUBLIC_PAGES).length} public pages, ${expected?'production indexable':'preview/development noindex'}, sitemap, robots, JSON-LD/CSP, canonical/social metadata, 404 and sharing image.`);
+
+// Personal snapshots never become a fifth indexable public page.
+const sharedPreview=await readFile(new URL('dist/planner/preview/index.html',root),'utf8');
+assert.ok(sharedPreview.includes('data-initial-route="preview"'));
+assert.ok(sharedPreview.includes('<meta name="robots" content="noindex,nofollow"'));
+assert.ok(sharedPreview.includes('<link rel="canonical" href="'+SITE_ORIGIN+'/planner/preview"'));
+assert.ok(sharedPreview.includes('class="shared-preview"'));
+assert.ok(!sharedPreview.includes('class="planner-workspace"'));
+const previewStyle=sharedPreview.match(/href="(\/assets\/shared-preview-[\w-]+\.css)"/);
+assert.ok(previewStyle,'Private preview needs its stylesheet before hydration');
+assert.ok((await readFile(new URL('dist'+previewStyle[1],root),'utf8')).includes('.shared-preview'));
+assert.ok(!sharedPreview.includes('file://'));
+console.log('Shared preview artifact checks passed: private noindex route, canonical, matching first paint and stylesheet.');

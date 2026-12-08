@@ -26,18 +26,19 @@ export function AboutContent() {
     <p>אפשר להפעיל הדגשת קורסים שכל הקדמים הרגילים שלהם מסומנים. ההדגשה מסתמכת על הסימונים שלכם ועל כללי הקדם הזמינים, לרבות דרישות AND/OR. סימון אישי אינו אישור שהקורס הושלם, וסכום הנקודות אינו בדיקת עמידה בדרישות התואר.</p></section>
     <section id="imports"><h2>ייבוא קורסים מ־Cheesefork ומגיליון ציונים</h2>
     <p>בתפריט ״קורסים שהוספתי״ נמצאות שתי אפשרויות ייבוא. קישור שיתוף של Cheesefork מאפשר לעיין בקורסי המערכת ולבחור אם להוסיף אותם לעץ, למסומנים או לשניהם. הייבוא הוא חד־פעמי ואינו מסנכרן את המערכת אוטומטית.</p>
-    <p>ייבוא גיליון ציונים תומך בתדפיס PDF רשמי של הטכניון בעברית או באנגלית עם שכבת טקסט. העיבוד נעשה מקומית בדפדפן, ומוצגת תצוגה מקדימה לפני האישור. הייבוא מוסיף קורסים למסומנים בלבד. קורסים שנכשלו וסטטוסים לא מוכרים דורשים בדיקה; פטורים ללא ניקוד אינם מיובאים, משום שרשימת המסומנים מחשבת נקודות לפי הקטלוג.</p></section>
+    <p>ייבוא גיליון ציונים תומך בתדפיס PDF רשמי של הטכניון בעברית או באנגלית עם שכבת טקסט. העיבוד נעשה מקומית בדפדפן, ומוצגת תצוגה מקדימה לפני האישור. אפשר לייבא למסומנים האישיים, או לבחור במפורש שמירה כהתקדמות אקדמית משותפת לעץ ולתכנון התואר. במצב האקדמי נשמרים גם סמסטרים, פטורים עם או ללא ניקוד וניסיונות שנכשלו. כישלון ומצב לא מוכר אינם נחשבים להשלמה; רשומה לא ודאית דורשת בדיקה. ברשימת המסומנים האישית פטור ללא ניקוד אינו מיובא, כדי שלא יתווספו נקודות קטלוג שגויות.</p></section>
     <section id="how-to"><h2>איך מתחילים לתכנן קורסים?</h2><ol>
       <li>חפשו קורס לפי שם או מספר והוסיפו אותו למפה. אפשר להתחיל מכמה קורסים.</li>
       <li>פתחו קדמים וקורסי המשך כדי להבין את הקשרים, ובדקו את החלופות בחלונית הקורס.</li>
       <li>בחרו פקולטה וקטלוג תואר לפי הצורך; שימו לב לאזהרות כיסוי ולתנאי הבחירה.</li>
       <li>ארגנו את רשימת המסומנים, בדקו את סיכום הנקודות ואמתו את התכנית מול המקורות הרשמיים.</li>
     </ol><p>המפה, המסננים והסימונים נשמרים בדפדפן. האתר תומך בנייד ובמחשב ובמצב כהה או בהיר. <a href="/">פתחו את עץ הקורסים</a> כדי להמשיך לחקור; אם מצאתם טעות, אפשר <a href="/feedback">לשלוח דיווח עם מספר הקורס</a>.</p></section>
+    <p>תכנון לפי סמסטרים זמין ב־<a href="/planner">תכנון התואר</a>, עם מצב אקדמי משותף לעץ הקדמים. הממשק נוצר בהשראת PlanIt; <a href="/THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener noreferrer">ייחוס ורישיונות</a>.</p>
     <section id="english" lang="en" dir="ltr"><h2>Using BranchQuest</h2><p lang="en" dir="ltr">BranchQuest is an independent Technion course tree and course planner. Explore Technion prerequisites and degree catalogs, and organize a personal marked-course list. This degree planner does not certify graduation eligibility.</p></section>
     <p>האתר הוא פרויקט סטודנטיאלי עצמאי, אינו מסונף לטכניון ואינו מאושר על ידיו. לפני רישום לקורסים או בדיקת דרישות תואר, יש לבדוק את המקורות הרשמיים והתקנון החל עליכם.</p>
     <section id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">מדיניות פרטיות</h2>
     <p>ההתקדמות, הקורסים שהוספתם והסימונים האישיים נשמרים בדפדפן שלכם. הם אינם נכללים במשוב. האתר מתארח ב־Vercel ומשתמש ב־Vercel Analytics למדידת שימוש כללית; כתובות הנשלחות למדידה אינן כוללות שאילתות או פרטי משוב.</p>
-    <p>ייבוא גיליון ציונים מעבד את ה־PDF מקומית בדפדפן בלבד. הקובץ, הטקסט, השם, מספר הזהות והציונים אינם נשלחים לשרת או למדידה ואינם נשמרים. הנתונים הזמניים משתחררים בסיום העיבוד או בסגירת התצוגה. רק מספרי קורסים וכמויות שאישרתם לסמן נשמרים בהתקדמות המקומית. אין עיבוד OCR או סנכרון מתמשך.</p>
+    <p>ייבוא גיליון ציונים מעבד את ה־PDF מקומית בדפדפן בלבד. הקובץ, הטקסט, השם, מספר הזהות והציונים אינם נשלחים לשרת או למדידה. הקובץ ופרטים מזהים אינם נשמרים. הנתונים הזמניים משתחררים בסיום העיבוד או בסגירת התצוגה. בייבוא למסומנים נשמרים רק מספרי קורסים וכמויות שאישרתם. בבחירה מפורשת של התקדמות אקדמית נשמרים מקומית גם סמסטרים, מצבי השלמה או ניסיון ונק״ז, וכן ציונים מספריים זמינים — במכשיר בלבד וללא פרטים מזהים. קישור שיתוף תכנון כולל רק סידור סמסטרים וקורסים, ללא ציונים, מצבי השלמה פרטיים או רשימות עצמאיות; גיבוי אקדמי אישי כולל גם היסטוריה וציונים ויש לשמור אותו באופן פרטי. אין עיבוד OCR או סנכרון מתמשך.</p>
     <p>ייבוא מ־Cheesefork הוא פעולה חד־פעמית לבחירתכם. רק בלחיצה על שליפת קורסים הדפדפן פונה ל־Google Firestore של Cheesefork באמצעות מזהה המשתמש והסמסטר שבקישור השיתוף, ומבקש רק את רשימת מספרי הקורסים. הקישור והמזהה אינם נשמרים ב־BranchQuest, אינם נשלחים לשרת האתר או למדידה, ונמחקים מזיכרון הטופס בסגירתו. כמו בכל פנייה לשירות חיצוני, Google מקבלת פרטי חיבור כגון כתובת רשת. רק קורסים שתאשרו להוסיף או לסמן נשמרים בהתקדמות המקומית; אין סנכרון מתמשך.</p>
     <p>בשליחת משוב מועברים לשרת האתר התוכן שהזנתם, מספר קורס ואימייל אם בחרתם לציין אותם, וכן כתובת ומסלול העמוד לאחר הסרת פרמטרים לא רלוונטיים, קורסים הקשורים לדיווח, פרטי הדפדפן, גרסת האתר ומועד השליחה. המשוב נשלח באמצעות Resend לתיבת הדואר של מפעיל האתר. אימייל שתמסרו משמש למענה לפנייה בלבד.</p>
     <p>למניעת ספאם וכפילויות, כתובת הרשת מעובדת בשרת והופכת למזהה חד־כיווני עם מפתח סודי. Upstash Redis שומר מזהים, מונים ומצב שליחה למשך עד 24 שעות, בלי תוכן המשוב, כתובת האימייל או כתובת הרשת המקורית. Vercel ו־Resend מעבדים גם מידע תפעולי בהתאם למדיניות שלהם. עותקי המשוב בתיבת הדואר נשמרים לצורך טיפול בפנייה; אין מחיקה אוטומטית מתיבת הדואר מטעם האתר. אפשר לבקש בירור או מחיקה באמצעות טופס המשוב. אין לצרף סיסמאות או מידע רגיש שאינו נחוץ לדיווח.</p></section>
@@ -50,7 +51,7 @@ function preserveInitialCourse(event:MouseEvent<HTMLDivElement>){
  const link=event.target.closest<HTMLAnchorElement>('a[href]');
  if(!link||link.target||link.hasAttribute('download'))return;
  const target=new URL(link.href),course=new URLSearchParams(window.location.search).get('course');
- if(target.origin!==window.location.origin||!['/','/about','/feedback'].includes(target.pathname)||target.searchParams.has('course')||!course||!validCourseNumber(course))return;
+ if(target.origin!==window.location.origin||!['/','/about','/feedback','/planner'].includes(target.pathname)||target.searchParams.has('course')||!course||!validCourseNumber(course))return;
  event.preventDefault();target.searchParams.set('course',course);navigateApp(target.pathname+target.search+target.hash);
 }
 
@@ -75,6 +76,7 @@ function InitialFooter({progress=false}:{progress?:boolean}){
 }
 /** Route-specific first paint in the real application layout, shared with the loading application. */
 export function StaticPublicPage({route,onHelp}:{route:AppRoute|'not-found';onHelp?:()=>void}){
+ if(route==='planner')return <div className="app-shell planner-shell" dir="rtl"><AppHeader view="planner" courses={[]} allCourses={[]} filtered={false} disabled searchAll={false} onSearchAllChange={noop} onSelect={noop} addedCourseIds={[]}/><main className="planner-loading"><h1>תכנון התואר</h1><p role="status">טוענים את התכנון והקורסים…</p><noscript>יש להפעיל JavaScript כדי לתכנן סמסטרים ולשמור התקדמות אקדמית.</noscript><a href="/about">אודות BranchQuest</a></main><InitialFooter/></div>;
  if(route==='tree')return <div className="app-shell initial-explorer-shell" dir="rtl" onClickCapture={preserveInitialCourse}>
   <AppHeader courses={[]} allCourses={[]} filtered={false} disabled searchAll={false} onSearchAllChange={noop} onSelect={noop} addedCourseIds={[]} onHelp={onHelp}/>
   <main className="workspace">

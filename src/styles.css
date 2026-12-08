@@ -255,3 +255,26 @@ span.initial-desktop-action{display:contents}
 @media(min-width:641px) and (max-width:1100px){.map-heading{gap:7px}.map-heading p,.map-heading-icon{display:none}.map-actions{gap:5px}.map-actions button{padding-inline:8px}}
 
 .about-topics{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;max-width:680px;margin:18px 0 25px;font-size:13px}.about-content>section{width:100%;max-width:680px;scroll-margin-top:18px;text-align:start}.about-content section h2{font-size:18px;line-height:1.6;margin:20px 0 8px}.about-content section p,.about-content li{font-size:15px;line-height:1.9;color:var(--text-secondary)}.about-content section p{margin:8px 0 16px}.about-content li{margin-bottom:8px}.about-content ol{padding-inline-start:24px}.about-content section[lang="en"]{text-align:left}@media(max-width:640px){.about-content section h2{font-size:16px}}
+
+/* Shared main-view navigation also appears in prerendered HTML. */
+.app-view-nav{display:flex;flex-shrink:0;align-items:center;gap:3px;padding:3px;border:1px solid var(--border-subtle,#e7e0ee);background:var(--surface-subtle,#f8f6fb);border-radius:9px}
+.app-view-nav a{padding:7px 10px;border-radius:6px;white-space:nowrap;font-size:12px;color:var(--text-secondary,#766785);text-decoration:none}
+.app-view-nav a[aria-current=page]{background:var(--surface-panel,#fff);color:var(--accent-text,#7651b5);box-shadow:0 1px 4px var(--shadow-soft,#30203f12)}
+.app-view-nav a:focus-visible{outline:3px solid var(--focus-ring,#ad95d1);outline-offset:2px}
+.app-header .desktop-course-search{min-width:130px}
+.tree-academic-badge{position:absolute;inset-inline-end:12px;bottom:39px;font-size:8px;padding:1px 5px;border-radius:4px;background:var(--surface-panel,#fff);border:1px solid var(--border-subtle,#e8e0ed);color:var(--success-text,#477a65);max-width:125px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;z-index:2}
+.planner-shell{height:auto;min-height:100dvh;overflow:visible;background:var(--surface-page,#faf8fd)}
+.planner-loading{padding:42px 24px;min-height:65vh;flex:1;color:var(--text-primary,#51455f);text-align:center}.planner-loading h1{font-size:27px;font-weight:500}.planner-loading p{color:var(--text-secondary,#80718f)}
+@media(max-width:1100px) and (min-width:641px){.app-header .technion-tag,.app-header .header-divider,.app-header .help-button span{display:none}.app-header{gap:15px}}
+@media(max-width:640px){.app-header{flex-wrap:wrap!important;height:auto!important;min-height:104px!important;padding-top:7px!important;padding-bottom:4px!important;gap:5px!important}.app-view-nav{order:4;width:100%;justify-content:center;min-height:35px}.app-view-nav a{flex:1;text-align:center;padding:8px 9px}.app-header .header-actions{margin-inline-start:auto}.tree-academic-badge{font-size:8px}}
+
+.academic-save-warning{padding:8px 18px;background:var(--warning-surface,#fff8e9);color:var(--warning-text,#916c32);font-size:11px;line-height:1.7}.academic-save-warning a{text-decoration:underline;margin-inline-start:9px}
+
+@media(min-width:641px) and (max-width:1100px){
+ .app-header{gap:12px;padding-inline:16px}.app-header .brand{min-width:170px;gap:8px}.app-header .brand strong{font-size:18px}.app-header .brand small{font-size:8px}.app-header .search-container{min-width:110px;max-width:none;flex:1}.app-header .app-view-nav a{font-size:10px;padding:6px}.app-header .header-actions{gap:10px;flex-shrink:0}.app-header .help-button{padding:0}
+}
+
+/* Numeric search text and full course IDs must never compete with decorative controls. */
+.search-field>.search-input{flex:1 1 0;width:0;min-width:8.5ch}.search-field>.search-icon,.search-field>.search-clear,.search-field>.search-hint{flex-shrink:0}.search-input[dir=ltr]{text-align:left;unicode-bidi:plaintext}.search-result-number{flex-shrink:0;min-width:8.5ch;white-space:nowrap;unicode-bidi:isolate;text-align:center;font-size:11px}.search-result-content{min-width:0;flex:1}.search-result-arrow,.search-result-added{flex-shrink:0}
+@media(min-width:641px) and (max-width:1100px){.app-header .search-hint{display:none}}
+@media(max-width:640px){.search-result-number{font-size:11px}.mobile-search-panel .search-field>.search-input{min-width:8.5ch}}

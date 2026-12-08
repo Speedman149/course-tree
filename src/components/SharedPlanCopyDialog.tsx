@@ -1,0 +1,13 @@
+import {useState} from 'react';
+import ImportDialog from './ImportDialog';
+import type {CourseIndex} from '../lib/graph';
+import {ACADEMIC_KEY,decodeAcademic,emptyAcademic,type AcademicState} from '../lib/academic';
+import {mergePlan,type PlanEnvelope} from '../lib/planner-transfer';
+import {navigateApp} from '../lib/navigation';
+function readRecipient():AcademicState{const raw=localStorage.getItem(ACADEMIC_KEY);return raw?decodeAcademic(raw):{...emptyAcademic(),semesters:[],currentSemester:null};}
+/** Mounted only after Copy. Reading or cancelling never initializes/migrates a planner. */
+export default function SharedPlanCopyDialog({incoming,index,onClose}:{incoming:PlanEnvelope;index:CourseIndex;onClose:()=>void}){
+ const [recipient]=useState(()=>{try{return readRecipient();}catch{return null;}}),[replace,setReplace]=useState(false),[error,setError]=useState('');
+ const copy=()=>{try{const raw=localStorage.getItem(ACADEMIC_KEY),latest=readRecipient(),merged=mergePlan(latest,incoming,replace,index);if(raw&&JSON.parse(raw).version===1&&localStorage.getItem('course-tree.academic.v1-backup')===null)localStorage.setItem('course-tree.academic.v1-backup',raw);localStorage.setItem(ACADEMIC_KEY,JSON.stringify(merged));navigateApp('/planner');}catch{setError('לא ניתן להעתיק: האחסון אינו זמין, התכנון השמור אינו קריא או שהעותק חורג מהמגבלות. התכנון הקיים לא הוחלף.');}};
+ return <ImportDialog title="העתקת תוכנית לתכנון שלי" onClose={onClose} footer={<div className="cheesefork-footer-actions"><button onClick={onClose}>ביטול</button><button className="cheesefork-primary" disabled={!recipient} onClick={copy}>אישור העתקת התוכנית</button></div>}><p>התוכנית המשותפת כוללת {incoming.plan.semesters.length} סמסטרים ו־{incoming.plan.entries.length} רשומות בתכנון בלבד.</p>{recipient?<><p>בתכנון שלכם יש {recipient.semesters.length} סמסטרים ו־{recipient.entries.length} רשומות. העותק יתווסף לתכנון; רשומות זהות באותו סמסטר לא יוכפלו.</p><label className="planner-check"><input type="checkbox" checked={replace} onChange={e=>setReplace(e.target.checked)}/>החלפת הקורסים שלי במצב מתוכנן, במקום הוספה</label>{replace&&<p className="planner-warning">האישור יסיר את התכנון הקיים, למעט משאלות, ויחליף אותו בסידור המשותף. סמסטרים קיימים והיסטוריה אקדמית יישמרו.</p>}<p>השלמות, לימודים נוכחיים, ניסיונות, פטורים וציונים שלכם יישמרו. הבחירה שלכם בתואר ובקטלוג לא תשתנה. קורסי החבר לא יסומנו כהשלמות שלכם.</p></>:<p role="alert" className="planner-warning">התכנון השמור אינו קריא. עברו לתכנון האישי והורידו עותק לשחזור לפני העתקה.</p>}{error&&<p role="alert" className="cheesefork-error">{error}</p>}</ImportDialog>;
+}

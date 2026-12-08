@@ -26,7 +26,7 @@ export function feedbackPageURL(input:string):string {
     if(input.length>8192)return '';
     const url=new URL(input);if(!['https:','http:'].includes(url.protocol))return '';
     const requested=url.pathname.replace(/\/$/,'');
-    const path=['/feedback','/about'].includes(requested)?requested:'/';
+    const path=['/feedback','/about','/planner'].includes(requested)?requested:'/';
     const clean=new URL(path,url.origin);
     for(const key of ['course','courseId']){const id=url.searchParams.get(key);if(id&&validCourseNumber(id))clean.searchParams.set(key,id);}
     if(path==='/'&&['#/about','#/feedback'].includes(url.hash))clean.hash=url.hash;
@@ -36,7 +36,7 @@ export function feedbackPageURL(input:string):string {
 /** Keep report context tied to its browser history entry, including Back/Forward. */
 export function feedbackHistoryOrigin(state:unknown):FeedbackOrigin|null {
   const origin=(state as {feedbackOrigin?:Partial<FeedbackOrigin>}|null)?.feedbackOrigin;
-  if(!origin||typeof origin.pageUrl!=='string'||!['tree','about','feedback'].includes(origin.route??''))return null;
+  if(!origin||typeof origin.pageUrl!=='string'||!['tree','about','feedback','planner'].includes(origin.route??''))return null;
   return {pageUrl:feedbackPageURL(origin.pageUrl),route:origin.route!,
     ...(typeof origin.startingCourseId==='string'&&validCourseNumber(origin.startingCourseId)?{startingCourseId:origin.startingCourseId}:{}),
     ...(typeof origin.relevantCourseId==='string'&&validCourseNumber(origin.relevantCourseId)?{relevantCourseId:origin.relevantCourseId}:{}),

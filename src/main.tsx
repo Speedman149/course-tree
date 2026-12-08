@@ -4,5 +4,5 @@ import {upgradeLegacyRoute, type AppRoute} from './lib/navigation';
 upgradeLegacyRoute();
 const container=document.getElementById('root')!;
 const savedRoute=container.dataset.initialRoute;
-const initialRoute:AppRoute=savedRoute==='about'||savedRoute==='feedback'?savedRoute:'tree';
+const initialRoute:AppRoute|'preview'=savedRoute==='about'||savedRoute==='feedback'||savedRoute==='planner'||savedRoute==='preview'?savedRoute:'tree';
 hydrateRoot(container,<ApplicationRoot initialRoute={initialRoute}/>,{identifierPrefix:'branchquest-'});

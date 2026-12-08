@@ -19,8 +19,8 @@ async function contained(page:Page,bottom:number){const box=await panel(page).bo
 
 for(const width of [390,320])test(`mobile defaults to only the search icon with no reserved search row at ${width}px`,async({page},testInfo)=>{
  await page.setViewportSize({width,height:1000});await ready(page);await expect(toggle(page)).toBeInViewport();await expect(toggle(page)).toHaveAttribute('aria-expanded','false');await expect(page.getByRole('combobox')).toHaveCount(0);await expect(panel(page)).toHaveCount(0);
- const header=await page.locator('.app-header').boundingBox();const graph=await page.locator('.graph-canvas').boundingBox();expect(header!.height).toBe(65);await expect(page.locator('.added-courses')).toHaveCount(0);
- // Collapsed search adds no row: the canvas follows the current responsive toolbar.
+ const header=await page.locator('.app-header').boundingBox();const graph=await page.locator('.graph-canvas').boundingBox();const navigation=await page.getByRole('navigation',{name:'תצוגת היישום'}).boundingBox();expect(navigation!.height).toBeGreaterThanOrEqual(35);expect(header!.height-navigation!.height).toBeLessThanOrEqual(65);expect(header!.height).toBeLessThanOrEqual(105);await expect(page.locator('.added-courses')).toHaveCount(0);
+ // The requested main-view navigation has its own compact row. Collapsed search adds no row: the canvas follows the current responsive toolbar.
  const toolbar=await page.locator('.map-toolbar').boundingBox();
  expect(graph!.height-before[width]['.graph-canvas'].height).toBeGreaterThan(0);expect(graph!.y).toBeCloseTo(toolbar!.y+toolbar!.height,1);
  for(const key of ['x','width'] as const)expect(graph![key],`mobile graph.${key}`).toBeCloseTo(before[width]['.graph-canvas'][key],1);
@@ -59,18 +59,18 @@ test('resizing restores desktop search and returns to collapsed mobile without c
 
 for(const width of [1440,641])test(`desktop header accommodates the theme control and preserves search and graph geometry at ${width}px`,async({page},testInfo)=>{
  await page.setViewportSize({width,height:1000});await page.goto('/?course=02340247');await expect(root(page)).toHaveText('02340247');await page.evaluate(()=>document.fonts.ready);await expect(page.getByRole('combobox',{name:'חיפוש קורס לפי מספר או שם',exact:true})).toBeVisible();await expect(toggle(page)).toBeHidden();
- // The new 33px theme button and 6px icon gap intentionally occupy one header slot.
+ // The theme keeps its slot; main-view navigation now shares the header with usable search.
  const theme=await page.locator('.app-header .theme-toggle').boundingBox();expect(theme!.width).toBe(33);expect(await page.locator('.header-icon-actions').evaluate(el=>getComputedStyle(el).columnGap)).toBe('6px');const themeSlot=39;
  for(const selector of ['.app-header','.brand','.header-actions','.search-container']){
   const expected={...before[width][selector]};
   if(selector==='.header-actions')expected.width+=themeSlot;
   if(selector==='.search-container'&&width===641){expected.width-=themeSlot;expected.x+=themeSlot;}
-  const box=await page.locator(selector).boundingBox();for(const key of ['x','y','width','height'] as const)expect(box![key],`${selector}.${key}`).toBeCloseTo(expected[key],1);
+  const box=await page.locator(selector).boundingBox();if(selector!=='.search-container'&&width===1440){for(const key of ['x','y','width','height'] as const)expect(box![key],`${selector}.${key}`).toBeCloseTo(expected[key],1);}else{expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width);if(selector==='.search-container')expect(box!.width).toBeGreaterThan(width===1440?350:110);}
  }
  // Brand/header height and graph geometry remain exact; only the intentional theme slot is budgeted.
  const graph=await page.locator('.graph-canvas').boundingBox();const footer=await page.locator('.site-footer').boundingBox();
  for(const key of ['x','width'] as const)expect(graph![key],`desktop graph.${key}`).toBeCloseTo(before[width]['.graph-canvas'][key],1);
- expect(graph!.y).toBeCloseTo(before[width]['.graph-canvas'].y,1);expect(graph!.height).toBeLessThanOrEqual(before[width]['.graph-canvas'].height);
+ if(width===1440){expect(graph!.y).toBeCloseTo(before[width]['.graph-canvas'].y,1);expect(graph!.height).toBeLessThanOrEqual(before[width]['.graph-canvas'].height);}else{expect(graph!.y).toBeLessThanOrEqual(before[width]['.graph-canvas'].y+1);expect(graph!.y).toBeGreaterThanOrEqual((await page.locator('.app-header').boundingBox())!.height);}
  expect(graph!.height).toBeGreaterThanOrEqual(before[width]['.graph-canvas'].height-footer!.height);expect(graph!.y+graph!.height).toBeLessThanOrEqual(footer!.y);
  await page.getByRole('combobox',{name:'חיפוש קורס לפי מספר או שם',exact:true}).fill('234114');await expect(page.getByRole('option').filter({hasText:'02340114'})).toBeVisible();await page.locator('.app-header').screenshot({path:testInfo.outputPath(`desktop-${width}.png`)});
 });

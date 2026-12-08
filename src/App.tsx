@@ -2,6 +2,8 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { Background, BackgroundVariant, MarkerType, ReactFlow, useReactFlow, useViewport, type Edge } from '@xyflow/react';
 import { ArrowDownLeft, ArrowLeft, ArrowRight, Check, ChevronLeft, CircleHelp, Database, ExternalLink, Focus, GitBranch, Layers, Menu, Minus, Move, Plus, RotateCcw, Search, ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
 import MobileCourseSearch from './components/MobileCourseSearch';
+const DegreePlanner = lazy(()=>import('./components/DegreePlanner'));
+const AcademicCourseEditor = lazy(()=>import('./components/AcademicCourseEditor'));
 const FeedbackPage = lazy(() => import('./components/FeedbackPage'));
 const FilterPanel = lazy(() => import('./components/FilterPanel'));
 const CheeseforkImport = lazy(() => import('./components/CheeseforkImport'));
@@ -12,11 +14,14 @@ import type {ImportDestination, ImportOutcome} from './lib/cheesefork';
 import ImportLoading from './components/ImportLoading';
 import { createCourseVisibility, getCatalogRoles, getFacultyOptions } from './lib/filters';
 import CourseNode, { ExplorerContext, type CourseFlowNode } from './components/CourseNode';
-import { buildCourseIndex, buildDependents, buildGraph, collectRequirements, forwardConnectionId, graphRoots, resolveCourseId } from './lib/graph';
+import { buildDependents, buildGraph, collectRequirements, forwardConnectionId, graphRoots, resolveCourseId } from './lib/graph';
 import { manualPathSources, collapsibleFrontier, explorationReducer, initialExploration } from './lib/exploration';
 import { layoutCourseGraph, COURSE_WIDTH as WIDTH, COURSE_HEIGHT as HEIGHT } from './lib/layout';
 import type { Course, CourseDataset, CatalogDataset } from './types';
 import { useProgress } from './lib/use-progress';
+import {importAcademicTranscript} from './lib/academic-transcript';
+import {useAcademic} from './lib/use-academic';
+import {academicBadges,fulfilledCourseIds,newId} from './lib/academic';
 import { appRoute, navigateApp, upgradeLegacyRoute } from './lib/navigation';
 import {updatePageMetadata} from './lib/seo';
 import { feedbackPageURL, feedbackHistoryOrigin, validCourseNumber, type FeedbackOrigin } from './lib/feedback';
@@ -24,7 +29,7 @@ import type { Progress } from './lib/progress';
 import { courseAppearance, MARKED_COURSE_COLOR } from './lib/faculty-colors';
 import ForwardBranchEdge from './components/ForwardBranchEdge';
 import SiteFooter, { AboutPage } from './components/SiteFooter';
-import { readDatasetJSON, validateCourseDataset, validateCatalogDataset } from './lib/data-validation';
+import {loadCourses,loadCatalogs,courseSnapshot} from './lib/course-data-store';
 import { officialSourceURL } from './lib/urls';
 import { evaluatePrerequisites } from './lib/prerequisite-satisfaction';
 import HelpGuide from './components/HelpGuide';
@@ -41,6 +46,9 @@ const nodeTypes = { course: CourseNode };
 const edgeTypes = { branch: ForwardBranchEdge };
 
 export default function App() {
+  const academic=useAcademic();
+  const [plannerCourseRequest,setPlannerCourseRequest]=useState<{courseId:string;sequence:number}|null>(null);
+  const [academicEditor,setAcademicEditor]=useState<{courseId:string;entryId?:string}|null>(null);
   const [dataset, setDataset] = useState<CourseDataset | null>(null);
   const [catalogs, setCatalogs] = useState<CatalogDataset | null>(null);
   const [catalogError, setCatalogError] = useState(false);
@@ -87,7 +95,7 @@ export default function App() {
     setMobileToolsOpen(false); setImportOpen(true);
   }, [mobile]);
   const openTranscript=useCallback(()=>{importReturnFocus.current=mobile?mobileToolsTrigger.current:document.querySelector('.added-courses-trigger');setMobileToolsOpen(false);setTranscriptOpen(true);},[mobile]);
-  useEffect(() => {if (route !== 'tree'){setImportOpen(false);setTranscriptOpen(false);setMandatoryOpen(false);}}, [route]);
+  useEffect(() => {if (route !== 'tree'&&route!=='planner'){setImportOpen(false);setTranscriptOpen(false);setMandatoryOpen(false);}}, [route]);
   useEffect(() => {if (!mobile || route !== 'tree') setMobileToolsOpen(false);}, [mobile, route]);
   const [recent, setRecent] = useState<string[]>([]);
   const [fitRequested, setFitRequested] = useState(0);
@@ -100,35 +108,22 @@ export default function App() {
   const { fitView, zoomIn, zoomOut, setCenter, setViewport, getViewport } = useReactFlow<CourseFlowNode>();
   const { zoom } = useViewport();
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${import.meta.env.BASE_URL}data/courses.json`, { signal: controller.signal })
-      .then(readDatasetJSON).then(data => setDataset(validateCourseDataset(data)))
-      .catch(error => { if (error.name !== 'AbortError') setLoadError(true); });
-    return () => controller.abort();
-  }, []);
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${import.meta.env.BASE_URL}data/catalogs.json`, { signal: controller.signal })
-      .then(readDatasetJSON).then(data => setCatalogs(validateCatalogDataset(data)))
-      .catch(error => { if (error.name !== 'AbortError') setCatalogError(true); });
-    return () => controller.abort();
-  }, []);
-
-  const courses = useMemo(() => {
-    const original = dataset?.courses ?? [];
-    const ids = new Set(original.map(course => course.id));
-    return [...original, ...(catalogs?.referencedCourses ?? []).filter(course => !ids.has(course.id))];
-  }, [dataset, catalogs]);
+  useEffect(()=>{let active=true;void loadCourses().then(data=>{if(active)setDataset(data);}).catch(()=>{if(active)setLoadError(true);});return()=>{active=false;};},[]);
+  useEffect(()=>{let active=true;void loadCatalogs().then(data=>{if(active)setCatalogs(data);}).catch(()=>{if(active)setCatalogError(true);});return()=>{active=false;};},[]);
+  const snapshot=useMemo(()=>dataset?courseSnapshot(dataset,catalogs):null,[dataset,catalogs]);
+  const courses=useMemo(()=>snapshot?.courses??[],[snapshot]);
   const facultyOptions = useMemo(() => getFacultyOptions(courses), [courses]);
   const selectedFaculties = useMemo(() => facultySelection ?? new Set(facultyOptions.map(faculty => faculty.id)), [facultySelection, facultyOptions]);
   const activeCatalog = useMemo(() => catalogs?.programs.find(program => program.id === catalogId) ?? null, [catalogs, catalogId]);
   const isVisible = useMemo(() => createCourseVisibility(courses, selectedFaculties, activeCatalog), [courses, selectedFaculties, activeCatalog]);
   const filteredCourses = useMemo(() => courses.filter(course => isVisible(course.id)), [courses, isVisible]);
   const hasFilters = selectedFaculties.size !== facultyOptions.length || !!activeCatalog;
-  const index = useMemo(() => buildCourseIndex(courses), [courses]);
+  const index = useMemo(() => snapshot?.index??new Map(), [snapshot]);
+  const academicStatuses=useMemo(()=>academicBadges(academic.state,index),[academic.state,index]);
+  const filteredIds=useMemo(()=>new Set(filteredCourses.map(c=>c.id)),[filteredCourses]);
   const dependents = useMemo(() => buildDependents(courses), [courses]);
-  const prerequisiteSatisfaction = useMemo(() => new Map(courses.map(course => [course.id, evaluatePrerequisites(course, markedCourseIds)])), [courses, markedCourseIds]);
+  const academicFulfilled=useMemo(()=>fulfilledCourseIds(academic.state,index),[academic.state,index]);
+  const prerequisiteSatisfaction = useMemo(() => {const fulfilled=new Set([...markedCourseIds,...academicFulfilled]);return new Map(courses.map(course => [course.id, evaluatePrerequisites(course, fulfilled)]));}, [courses, markedCourseIds,academicFulfilled]);
   const knownCourseIds = useMemo(() => new Set([...index.keys(), ...dependents.keys()]), [index, dependents]);
   const progress = useMemo<Progress>(() => ({
     globalLayers: exploration.globalLayers, addedCourseIds, expandedForward: [...expandedForward].sort(), autoExpandedCourseIds: [...autoExpandedCourseIds].sort(), revealedForwardConnections: [...revealedForwardConnections].sort(), hiddenForwardConnections: [...hiddenForwardConnections].sort(),
@@ -424,12 +419,13 @@ export default function App() {
   const openMobileTools = () => {setFiltersOpen(false); setModal(null); setMobileToolsOpen(true);};
   if (route === 'feedback') return <Suspense fallback={<StaticPublicPage route="feedback"/>}><FeedbackPage treeCourseId={progressReady ? contextCourseId : undefined} origin={feedbackOrigin ?? { pageUrl: initialPage.current, route: 'feedback', startingCourseId: progressReady ? contextCourseId : undefined, ...(validCourseNumber(requestedReportCourse) ? { relevantCourseId: requestedReportCourse } : {}) }} courseId={feedbackOrigin?.relevantCourseId ?? (validCourseNumber(requestedReportCourse) ? requestedReportCourse : undefined)}/></Suspense>;
   if (route === 'about') return <AboutPage treeCourseId={progressReady ? contextCourseId : undefined}/>;
-  if ((!dataset||!progressReady)&&!loadError&&!modal) return <StaticPublicPage route="tree" onHelp={()=>setModal('help')}/>;
+  if ((!dataset||!progressReady)&&!loadError&&!modal) return <StaticPublicPage route={route} onHelp={()=>setModal('help')}/>;
 
-  return <div className="app-shell" dir="rtl" inert={mobileToolsOpen || importOpen || undefined} style={{'--marked-course':`var(--theme-mark-accent,${MARKED_COURSE_COLOR})`} as React.CSSProperties}>
-    <AppHeader courses={filteredCourses} allCourses={courses} filtered={hasFilters} disabled={!dataset||!progressReady} searchAll={searchAll} onSearchAllChange={setSearchAll} onSelect={addCourse} addedCourseIds={addedCourseIds} onHelp={()=>setModal('help')} onFeedback={()=>openFeedback()}/>
+  return <div className={`app-shell ${route==='planner'?'planner-shell':''}`} dir="rtl" inert={mobileToolsOpen || importOpen || transcriptOpen || mandatoryOpen || !!academicEditor || undefined} style={{'--marked-course':`var(--theme-mark-accent,${MARKED_COURSE_COLOR})`} as React.CSSProperties}>
+    <AppHeader view={route==='planner'?'planner':'tree'} courses={filteredCourses} allCourses={courses} filtered={hasFilters} disabled={!dataset||!progressReady} searchAll={searchAll} onSearchAllChange={setSearchAll} onSelect={route==='planner'?course=>setAcademicEditor({courseId:course.id}):addCourse} addedCourseIds={addedCourseIds} onHelp={()=>setModal('help')} onFeedback={()=>openFeedback()}/>
 
-    <main className="workspace">
+    {route==='tree'&&academic.error&&<div className="academic-save-warning" role="status">{academic.error} <a href="/planner" onClick={event=>{event.preventDefault();navigateApp('/planner');}}>גיבוי ושחזור התכנון</a></div>}
+    {route==='planner'?dataset?<Suspense fallback={<main className="planner-loading"><h1>תכנון התואר</h1><p role="status">טוענים את התכנון והקורסים…</p></main>}><DegreePlanner onCourseRequestHandled={()=>setPlannerCourseRequest(null)} courseRequest={plannerCourseRequest} index={index} filteredIds={filteredIds} catalog={activeCatalog} store={academic} onEdit={(courseId,entryId)=>setAcademicEditor({courseId,entryId})} onTree={id=>{addCourse(id);nextFocusSequence.current+=1;setFocusRequest({courseId:id,sequence:nextFocusSequence.current});navigateApp('/?course='+encodeURIComponent(id));}} onFilters={()=>setFiltersOpen(true)} onTranscript={openTranscript} onCheesefork={openImport} onSearch={()=>{document.querySelector<HTMLInputElement>('.planner-tools-panel .search-input')?.focus();}}/></Suspense>:<main className="planner-loading"><h1>תכנון התואר</h1><p role="alert">לא ניתן לטעון את המאגר. התכנון השמור לא השתנה.</p><button onClick={()=>location.reload()}>טעינה מחדש</button></main>:<main className="workspace">
       <aside className="sidebar">
         <ExplorerIntro/>
         <AddedCoursesSummary courses={index} addedCourseIds={addedCourseIds} onLocate={locateAddedCourse} onRemove={id=>setCourseAdded(id,false)}/>
@@ -445,7 +441,7 @@ export default function App() {
         <div className="graph-canvas">
           <MobileCourseSearch blocked={mobileToolsOpen || filtersOpen || importOpen || transcriptOpen || mandatoryOpen || !!modal} courses={filteredCourses} allCourses={courses} filtered={hasFilters} disabled={!dataset || !progressReady} searchAll={searchAll} onSearchAllChange={setSearchAll} onSelect={addCourse} addedCourseIds={addedCourseIds}/>
           {dataset && progressReady ? <>
-            <ExplorerContext.Provider value={{ courses: index, dependents, expandedForward:effectiveForward, activeForwardConnections, expandedBackward:effectiveBackward, addedCourseIds, setCourseAdded, collapseBackward, focusedCourseId, toggleForward, toggleBackward, catalogTerm: String(dataset.meta.latestTerm), isVisible, activeCatalog, catalogRoles, hasFilters, markedCourseIds, suppressCoursePanels: mobileToolsOpen || filtersOpen || importOpen || transcriptOpen || mandatoryOpen || !!modal, highlightSatisfiedPrerequisites, prerequisiteSatisfaction, toggleMarked, hiddenForwardConnections, hideForwardConnection, restoreForwardConnection, revealAllForwardConnections, reportCourse:openFeedback }}>
+            <ExplorerContext.Provider value={{ academicStatuses, onAcademicCourse:courseId=>setAcademicEditor({courseId}), courses: index, dependents, expandedForward:effectiveForward, activeForwardConnections, expandedBackward:effectiveBackward, addedCourseIds, setCourseAdded, collapseBackward, focusedCourseId, toggleForward, toggleBackward, catalogTerm: String(dataset.meta.latestTerm), isVisible, activeCatalog, catalogRoles, hasFilters, markedCourseIds, suppressCoursePanels: mobileToolsOpen || filtersOpen || importOpen || transcriptOpen || mandatoryOpen || !!modal || !!academicEditor, highlightSatisfiedPrerequisites, prerequisiteSatisfaction, toggleMarked, hiddenForwardConnections, hideForwardConnection, restoreForwardConnection, revealAllForwardConnections, reportCourse:openFeedback }}>
               <ReactFlow<CourseFlowNode> nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} minZoom={0.15} maxZoom={1.8} nodesConnectable={false} nodesDraggable={false} elementsSelectable={false} panOnDrag zoomOnDoubleClick={false} defaultViewport={viewportState??undefined} onMoveEnd={(_,viewport)=>setViewportState(viewport)} proOptions={{ hideAttribution: true }}>
                 <Background variant={BackgroundVariant.Dots} gap={22} size={1.1} color="var(--graph-grid)"/>
               </ReactFlow>
@@ -460,13 +456,15 @@ export default function App() {
         </div>
         <div className="map-footnote"><ShieldCheck size={15}/><p>{graph.truncated && <strong role="status">המפה גדולה מאוד, ולכן מוצג חלק ממנה. צמצמו ענפים או מסננים כדי להמשיך. </strong>}קשר במפה מציין דרישה לקורס. ייתכנו דרישות נוספות או חלופיות — בדקו את כלל הקדמים המלא בחלונית הקורס.</p><button onClick={() => setModal('data')}>פרטי המאגר<ExternalLink size={12}/></button></div>
       </section>
-    </main>
-    <SiteFooter markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} treeCourseId={contextCourseId} courses={index} markedCourseIds={markedCourseIds} addedCourseIds={addedCourseIds} visibleCourseIds={visibleCourseIds} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onImportCourses={progressReady ? openImport : undefined} onTranscriptImport={progressReady ? openTranscript : undefined} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} markedCount={markedCourseIds.size} storageAvailable={storageAvailable} onClearMarks={clearMarks} onResetProgress={resetProgress}/>
+    </main>}
+    {route==='planner'?<SiteFooter treeCourseId={contextCourseId}/>:<SiteFooter markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} treeCourseId={contextCourseId} courses={index} markedCourseIds={markedCourseIds} addedCourseIds={addedCourseIds} visibleCourseIds={visibleCourseIds} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onImportCourses={progressReady ? openImport : undefined} onTranscriptImport={progressReady ? openTranscript : undefined} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} markedCount={markedCourseIds.size} storageAvailable={storageAvailable} onClearMarks={clearMarks} onResetProgress={resetProgress}/>}
+
     {mobile && mobileToolsOpen && <MobileToolsDrawer markedCourseQuantities={markedCourseQuantities} onQuantityChange={changeMarkedQuantity} courses={index} addedCourseIds={addedCourseIds} markedCourseIds={markedCourseIds} visibleCourseIds={visibleCourseIds} highlightSatisfiedPrerequisites={highlightSatisfiedPrerequisites} storageAvailable={storageAvailable} onAddedChange={setCourseAdded} onLocateAddedCourse={locateAddedCourse} onFocusCourse={focusCourse} onImportCourses={progressReady ? openImport : undefined} onTranscriptImport={progressReady ? openTranscript : undefined} onClearAddedCourses={clearAddedCourses} onToggleMarked={toggleMarked} onHighlightChange={setHighlightSatisfiedPrerequisites} onExpandLayer={() => dispatch({type:'expandVisible',courseIds:graph.nodes.filter(node => !node.missing).map(node => node.id)})} onReduceLayer={reduceLayer} canReduceLayer={canReduceLayer} onResetBranches={resetBranches} onClearMarks={clearMarks} onResetProgress={resetProgress} onClose={closeMobileTools} triggerRef={mobileToolsTrigger} fallbackFocusRef={filtersTrigger}/>}
-    {transcriptOpen && <Suspense fallback={<ImportLoading onClose={closeTranscript}/>}><TranscriptImport courses={index} markings={markings} onConfirm={confirmTranscript} onClose={closeTranscript}/></Suspense>}
+    {academicEditor&&<Suspense fallback={<ImportLoading title="עריכת רשומה אקדמית" onClose={()=>setAcademicEditor(null)}/>}><AcademicCourseEditor key={academicEditor.courseId} courseId={academicEditor.courseId} entryId={academicEditor.entryId} index={index} catalog={activeCatalog} store={academic} onClose={()=>setAcademicEditor(null)}/></Suspense>}
+    {transcriptOpen && <Suspense fallback={<ImportLoading onClose={closeTranscript}/>}><TranscriptImport defaultAcademic={route==='planner'} onAcademicConfirm={(choices,selected)=>{const result=importAcademicTranscript(academic.state,choices,selected,index);if(!academic.send({type:'replace',state:result.state}))throw Error('Academic import rejected');return {added:result.added,updated:result.updated};}} courses={index} markings={markings} onConfirm={confirmTranscript} onClose={closeTranscript}/></Suspense>}
     {mandatoryOpen && activeCatalog && <Suspense fallback={<ImportLoading onClose={closeMandatory}/>}><MandatoryImport catalog={activeCatalog} courses={index} addedCourseIds={addedCourseIds} isVisible={isVisible} onConfirm={addMandatory} onClose={closeMandatory}/></Suspense>}
-    {importOpen && <Suspense fallback={<ImportLoading onClose={closeImport}/>}><CheeseforkImport courses={index} addedCourseIds={addedCourseIds} markedCourseIds={markedCourseIds} onConfirm={importCourses} onClose={closeImport} returnFocus={importReturnFocus.current}/></Suspense>}
-    {filtersOpen && <Suspense fallback={<div className="filter-loading" role="status">טוענים מסננים…</div>}><FilterPanel faculties={facultyOptions} selected={selectedFaculties} onFacultiesChange={setFacultySelection} catalogs={catalogs} catalogError={catalogError} activeCatalog={activeCatalog} onCatalogChange={id=>{setCatalogId(id);const program=catalogs?.programs.find(p=>p.id===id);if(program)setCatalogYear(program.catalogYear);}} tab={filterTab} onTabChange={setFilterTab} year={catalogYear} onYearChange={setCatalogYear} catalogFaculty={catalogFaculty} onCatalogFacultyChange={setCatalogFaculty} courses={index} onCourseSelect={addCourse} onMandatoryImport={()=>{setFiltersOpen(false);setMandatoryOpen(true);}} onClose={closeFilters}/></Suspense> }
+    {importOpen && <Suspense fallback={<ImportLoading onClose={closeImport}/>}><CheeseforkImport semesters={academic.state.semesters} currentSemester={academic.state.currentSemester} defaultPlanner={route==='planner'} onPlanConfirm={(ids,location)=>{const existing=new Set(academic.state.entries.filter(e=>e.location===location).map(e=>e.courseId)),additions=ids.filter(id=>!existing.has(id));if(!academic.send({type:'replace',state:{...academic.state,entries:[...academic.state.entries,...additions.map(courseId=>({id:newId(),courseId,location,status:'planned' as const,quantity:1}))]}}))throw Error('Academic import rejected');return {added:additions.length,marked:0,unchanged:ids.length-additions.length};}} courses={index} addedCourseIds={addedCourseIds} markedCourseIds={markedCourseIds} onConfirm={importCourses} onClose={closeImport} returnFocus={importReturnFocus.current}/></Suspense>}
+    {filtersOpen && <Suspense fallback={<div className="filter-loading" role="status">טוענים מסננים…</div>}><FilterPanel courseSelectionTarget={route==='planner'?'planner':'tree'} faculties={facultyOptions} selected={selectedFaculties} onFacultiesChange={setFacultySelection} catalogs={catalogs} catalogError={catalogError} activeCatalog={activeCatalog} onCatalogChange={id=>{setCatalogId(id);const program=catalogs?.programs.find(p=>p.id===id);if(program)setCatalogYear(program.catalogYear);}} tab={filterTab} onTabChange={setFilterTab} year={catalogYear} onYearChange={setCatalogYear} catalogFaculty={catalogFaculty} onCatalogFacultyChange={setCatalogFaculty} courses={index} onCourseSelect={route==='planner'?course=>setPlannerCourseRequest(previous=>({courseId:course.id,sequence:(previous?.sequence??0)+1})):addCourse} onMandatoryImport={()=>{setFiltersOpen(false);setMandatoryOpen(true);}} onClose={closeFilters}/></Suspense> }
     {modal && <div className={`modal-overlay${modal==='help'?' tutorial-overlay':''}`} onClick={e => { if (e.target === e.currentTarget) setModal(null); }}><div className={`modal ${modal === 'help' ? 'help-modal' : ''}`} role="dialog" aria-modal="true" aria-labelledby="modal-title" onKeyDown={event => {
       if (event.key !== 'Tab') return;
       const elements = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button,a[href],summary,input,select,textarea,[tabindex="0"]')).filter(el => !el.hasAttribute('disabled') && el.getClientRects().length > 0);

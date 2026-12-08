@@ -19,7 +19,9 @@ export function classifyGrade(raw: string, credits: number | null, threshold = 5
   const numericGrade = number ? Number(number[1] ?? number[2]) : null;
   const result = (completion: Completion) => ({completion, numericGrade});
   if (/^(?:exemption without (?:points|credits)|פטור ללא (?:ניקוד|נקודות)|p-)$/i.test(text)) return result(credits === 0 ? 'zero-exemption' : 'review');
+  if (/^(?:exemption|פטור)$/i.test(text) && credits !== null) return result(credits > 0 ? 'exemption' : 'zero-exemption');
   if (numericGrade !== null && numericGrade <= 100) {
+    if (/exemption|פטור/.test(text) && credits !== null) return result(credits > 0 ? 'exemption' : 'zero-exemption');
     if (numericGrade < threshold) return result('failed');
     return result(credits !== null && credits > 0 ? /exemption|פטור/.test(text) ? 'exemption' : 'passed' : 'review');
   }

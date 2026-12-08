@@ -42,7 +42,7 @@ const css=readFileSync(new URL('../src/theme.css',import.meta.url),'utf8');
 const rgb=(hex:string)=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
 const luminance=(c:number[])=>c.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
 const contrast=(a:number[],b:number[])=>{const x=luminance(a),y=luminance(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
-const value=(key:string)=>css.match(new RegExp('--'+key+':(#[0-9a-f]{6})(?:;|})','i'))![1];
+const value=(key:string)=>[...css.matchAll(new RegExp('--'+key+':(#[0-9a-f]{6})(?:;|})','gi'))].at(-1)![1];
 const oklab=(hex:string)=>{const [r,g,b]=rgb(hex).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),z=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return[.2104542553*l+.793617785*m-.0040720468*z,1.9779984951*l-2.428592205*m+.4505937099*z,.0259040371*l+.7827717662*m-.808675766*z];};
 const distance=(a:string,b:string)=>Math.hypot(...oklab(a).map((v,i)=>v-oklab(b)[i]));
 test('the twelve dark faculty colors are distinct, readable on tinted cards and separate from marked red',()=>{

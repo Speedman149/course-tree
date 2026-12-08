@@ -16,6 +16,22 @@
     {
       "source": "/feedback/",
       "destination": "/feedback/index.html"
+    },
+    {
+      "source": "/planner",
+      "destination": "/planner/index.html"
+    },
+    {
+      "source": "/planner/",
+      "destination": "/planner/index.html"
+    },
+    {
+      "source": "/planner/preview",
+      "destination": "/planner/preview/index.html"
+    },
+    {
+      "source": "/planner/preview/",
+      "destination": "/planner/preview/index.html"
     }
   ],
   "headers": [

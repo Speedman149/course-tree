@@ -33,7 +33,7 @@ for(const width of [320,360,375,390,430,640,641,1440])test(`responsive controls 
  if(width<=640){
   await expect(toolsTrigger(page)).toBeInViewport();await expect(toolsTrigger(page)).toHaveAttribute('aria-expanded','false');await expect(toolsPanel(page)).toHaveCount(0);
   await expect(page.locator('.saved-progress-controls')).toHaveCount(0);await expect(page.locator('.map-legend')).toHaveCount(0);await expect(page.getByRole('switch')).toHaveCount(0);
-  expect(graph!.height-baseline.graphHeight).toBeGreaterThan(35);expect(footer!.height).toBeLessThan(baseline.footerHeight-15);
+  const header=await page.locator('.app-header').boundingBox();const navigationCost=Math.max(0,header!.height-65);expect(graph!.height).toBeGreaterThan(baseline.graphHeight);expect(graph!.height-baseline.graphHeight+navigationCost).toBeGreaterThan(35);expect(footer!.height).toBeLessThan(baseline.footerHeight-15);
   await expect(page.getByRole('button',{name:'חיפוש קורסים',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'פתיחת מסנני המפה'})).toBeVisible();await expect(page.getByRole('button',{name:'התאמת המפה למסך'})).toBeVisible();
   const legal=page.locator('.mobile-site-disclaimer');await legal.locator('summary').click();await expect(legal.locator('.site-disclaimer')).toBeVisible();await expect(legal.locator('.site-disclaimer')).toHaveText(disclaimer);await expect(legal.locator('.site-disclaimer')).toHaveCSS('font-size','11px');await legal.locator('summary').click();
   await expect.poll(async()=>Math.abs((await page.locator('.graph-canvas').boundingBox())!.height-graph!.height)).toBeLessThan(1);
