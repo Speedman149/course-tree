@@ -1,3 +1,4 @@
+import {weightedGradeAverage} from './academic-average';
 import type {Course,CurriculumRequirement,DegreeCatalog,Requirement} from '../types';
 import {resolveCourseId,type CourseIndex} from './graph';
 import {academicCatalogRoles} from './academic-catalog';
@@ -21,6 +22,7 @@ export function createEligibilityEvaluator(state:AcademicState,index:CourseIndex
     const id=resolveCourseId(r.courseId,index)??r.courseId;
     const valid=(byCourse.get(id)??[]).filter(e=>{
      if(e.id===entry.id)return false;
+     if(exemption(e))return true;
      const s=semesters.get(e.location),inComparison=targetSemester?.active===false&&s&&semesterPeriod(s)===semesterPeriod(targetSemester);
      if(inComparison?e.location!==entry.location:!active.has(e.id))return false;
      // An exemption's transcript semester is an administrative placement, not when prior learning was taken.
@@ -99,8 +101,7 @@ export function duplicateCourseIds(state:AcademicState,index:CourseIndex){const 
 export function semesterSummary(state:AcademicState,location:string,index:CourseIndex){
  const rows=state.entries.filter(e=>e.location===location);
  const local:AcademicState={...state,semesters:state.semesters.map(s=>({...s,active:s.id===location||!state.semesters.some(t=>t.id===location&&semesterPeriod(t)===semesterPeriod(s))})),entries:rows};
- const entries=creditedEntries(local,index);let completedCredits=0,enrolledCredits=0,plannedCredits=0,unknown=0,weight=0,weighted=0;
+ const entries=creditedEntries(local,index);let completedCredits=0,enrolledCredits=0,plannedCredits=0,unknown=0;
  for(const e of entries){const credits=entryCredits(e,index);if(credits===undefined){unknown++;continue;}if(completed(e))completedCredits+=credits;else if(e.status==='in-progress')enrolledCredits+=credits;else plannedCredits+=credits;}
- for(const e of rows){if(e.grade===undefined||!['completed','failed'].includes(e.status))continue;const course=index.get(resolveCourseId(e.courseId,index)??e.courseId),credits=e.credits??course?.credits;if(credits!==undefined&&credits>0){weight+=credits;weighted+=e.grade*credits;}}
- return {count:rows.length,completedCredits,enrolledCredits,plannedCredits,unknown,average:weight>0?weighted/weight:undefined};
+ return {count:rows.length,completedCredits,enrolledCredits,plannedCredits,unknown,average:weightedGradeAverage(rows,index).average};
 }

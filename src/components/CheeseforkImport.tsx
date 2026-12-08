@@ -96,7 +96,7 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
     confirmed.current = true;
     try{setOutcome(destination==='planner'&&onPlanConfirm?onPlanConfirm(selectedIds,semesterId):onConfirm(selectedIds,destination==='planner'?'tree':destination));setLink('');setSchedule(null);setSelected(new Set());}catch{confirmed.current=false;setError('לא ניתן לייבא לתכנון: בדקו את האחסון ואת מגבלות התכנון. לא בוצע שינוי.');}
   };
-  return createPortal(<div className="modal-overlay cheesefork-overlay" style={bounds} onPointerDown={event => {if (event.target === event.currentTarget) onClose();}}>
+  return createPortal(<div className="modal-overlay cheesefork-overlay" style={bounds} onPointerDown={event=>{if(event.target===event.currentTarget)event.preventDefault();}}>
     <div ref={panel} className="modal cheesefork-modal nodrag nopan nowheel" role="dialog" aria-modal="true" aria-labelledby={titleId} dir="rtl" onKeyDown={event => {
       if (event.key === 'Escape') {event.preventDefault(); event.stopPropagation(); onClose(); return;}
       if (event.key !== 'Tab') return;

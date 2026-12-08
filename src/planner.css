@@ -37,3 +37,7 @@
 .planner-sensor-overlay .planner-drag-preview{position:relative;left:auto;top:auto;transform:none;width:min(240px,calc(100vw - 24px));max-width:100%;box-sizing:border-box}
 .planner-drag-handle{touch-action:none;user-select:none;-webkit-user-select:none}
 .planner-member-recognition{display:block;color:var(--accent-primary,#9c7cc6);font-size:11px;margin-inline-start:5px}
+
+.planner-cumulative-average small{font-size:10px;color:var(--text-secondary)}.planner-credit-stats{flex-wrap:wrap}
+
+.planner-exemption-average{display:inline-flex;flex-direction:column;gap:2px}.planner-exemption-policy{padding:0 10px}

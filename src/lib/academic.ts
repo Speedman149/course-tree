@@ -9,7 +9,7 @@ export type AcademicStatus=keyof typeof STATUS_LABELS;
 export type Season='winter'|'spring'|'summer';
 export const SEASONS:Record<Season,string>={winter:'חורף',spring:'אביב',summer:'קיץ'};
 export interface Semester {id:string;year:number;season:Season;name?:string;active?:boolean;alternative?:number}
-export interface AcademicEntry {id:string;courseId:string;status:AcademicStatus;location:string;quantity:number;credits?:number;groupId?:string;grade?:number;waivesPrerequisites?:boolean}
+export interface AcademicEntry {id:string;courseId:string;status:AcademicStatus;location:string;quantity:number;credits?:number;groupId?:string;grade?:number;waivesPrerequisites?:boolean;sourceSemester?:Pick<Semester,'year'|'season'>}
 export interface AcademicState {version:1|2;semesters:Semester[];currentSemester:string|null;entries:AcademicEntry[];legacyMigrated:boolean}
 export const newId=()=>crypto.randomUUID();
 /** year is the START of the academic year: winter 2026, spring/summer 2027 share 2026–2027. */
@@ -23,6 +23,7 @@ export function normalizeSemesters(semesters:readonly Semester[],current:string|
  return sorted.map(s=>{const group=groups.get(semesterPeriod(s))!,active=group.find(x=>x.active===true)??group.find(x=>x.id===current&&x.active!==false)??group.find(x=>x.active!==false)??group[0];return {...s,active:s.id===active.id,alternative:group.length>1?group.findIndex(x=>x.id===s.id)+1:undefined};});
 }
 export function activeEntry(state:AcademicState,entry:AcademicEntry):boolean{
+ if(exemption(entry))return entry.location!=='wishlist';
  if(!scheduled(entry))return true;const target=state.semesters.find(s=>s.id===entry.location);if(!target||target.active===false)return false;
  const group=state.semesters.filter(s=>samePeriod(s,target)),chosen=group.find(s=>s.active===true)??group.find(s=>s.id===state.currentSemester&&s.active!==false)??group.find(s=>s.active!==false)??group[0];return chosen.id===target.id;
 }
@@ -69,9 +70,10 @@ export function decodeAcademic(raw:string):AcademicState {
   if(!record(e)||!token(e.id)||entryIds.has(e.id)||typeof e.courseId!=='string'||!/^\d{6,8}$/.test(e.courseId)||!Object.hasOwn(STATUS_LABELS,String(e.status))||typeof e.location!=='string'||(!ids.has(e.location)&&!['wishlist','unassigned','exemptions'].includes(e.location))||!Number.isInteger(e.quantity)||Number(e.quantity)<1||Number(e.quantity)>8)throw Error('רשומת קורס לא תקינה');
   if(e.credits!==undefined&&(typeof e.credits!=='number'||!Number.isFinite(e.credits)||e.credits<0||e.credits>100))throw Error('ניקוד לא תקין');
   if(e.grade!==undefined&&(typeof e.grade!=='number'||!Number.isFinite(e.grade)||e.grade<0||e.grade>100))throw Error('ציון לא תקין');
+  if(e.sourceSemester!==undefined&&(!record(e.sourceSemester)||!Number.isInteger(e.sourceSemester.year)||Number(e.sourceSemester.year)<1950||Number(e.sourceSemester.year)>2200||!Object.hasOwn(SEASONS,String(e.sourceSemester.season))))throw Error('סמסטר מקור לא תקין');
   if(e.waivesPrerequisites!==undefined&&typeof e.waivesPrerequisites!=='boolean')throw Error('הכרה בקדמים לא תקינה');
   if(e.groupId!==undefined&&!token(e.groupId,250))throw Error('קבוצת דרישות לא תקינה');
-  entryIds.add(e.id);entries.push({id:e.id,courseId:e.courseId,status:e.status as AcademicStatus,location:e.location,quantity:Number(e.quantity),...(e.credits!==undefined?{credits:e.credits as number}:{}),...(e.groupId?{groupId:e.groupId as string}:{}),...(e.grade!==undefined?{grade:e.grade as number}:{}),...(e.waivesPrerequisites!==undefined?{waivesPrerequisites:e.waivesPrerequisites as boolean}:{})});
+  entryIds.add(e.id);entries.push({id:e.id,courseId:e.courseId,status:e.status as AcademicStatus,location:e.location,quantity:Number(e.quantity),...(e.credits!==undefined?{credits:e.credits as number}:{}),...(e.groupId?{groupId:e.groupId as string}:{}),...(e.grade!==undefined?{grade:e.grade as number}:{}),...(e.waivesPrerequisites!==undefined?{waivesPrerequisites:e.waivesPrerequisites as boolean}:{}),...(record(e.sourceSemester)?{sourceSemester:{year:Number(e.sourceSemester.year),season:e.sourceSemester.season as Season}}:{})});
  }
  if(v.currentSemester!==null&&(typeof v.currentSemester!=='string'||!ids.has(v.currentSemester)))throw Error('סמסטר נוכחי לא תקין');
  const sorted=normalizeSemesters(semesters,v.currentSemester as string|null),current=sorted.find(s=>s.id===v.currentSemester),currentSemester=current?.active===false?(sorted.find(s=>samePeriod(s,current)&&s.active)?.id??null):v.currentSemester as string|null;
@@ -98,6 +100,7 @@ export type AcademicAction=
  |{type:'replace';state:AcademicState}
  |{type:'clear-future'}
  |{type:'clear-semester';id:string}
+ |{type:'complete-semester';id:string}
  |{type:'activate-semester';id:string}
  |{type:'duplicate-semester';id:string;newSemesterId:string;entries:AcademicEntry[]}
  |{type:'reset'};
@@ -128,9 +131,10 @@ export function academicReducer(state:AcademicState,action:AcademicAction):Acade
    next={...state,semesters:[...normalizeSemesters(state.semesters,state.currentSemester),{...original,id:action.newSemesterId,active:false}],entries:[...state.entries,...action.entries]};break;
   }
   case 'current':{const target=state.semesters.find(s=>s.id===action.id);next={...state,currentSemester:action.id,semesters:target?state.semesters.map(s=>samePeriod(s,target)?{...s,active:s.id===target.id}:s):state.semesters};break;}
+  case 'complete-semester':if(!state.semesters.some(s=>s.id===action.id)||!state.entries.some(e=>e.location===action.id&&(e.status==='planned'||e.status==='in-progress')))return state;next={...state,entries:state.entries.map(e=>e.location===action.id&&(e.status==='planned'||e.status==='in-progress')?{...e,status:'completed' as const}:e)};break;
   case 'clear-semester':if(!state.semesters.some(s=>s.id===action.id)||!state.entries.some(e=>e.location===action.id))return state;next={...state,entries:state.entries.filter(e=>e.location!==action.id)};break;
   case 'clear-future':next={...state,entries:state.entries.filter(e=>e.status!=='planned'||e.location==='wishlist')};break;
-  case 'replace':next=action.state;break;
+  case 'replace':if(action.state===state)return state;next=action.state;break;
   case 'reset':next={version:2,semesters:[],currentSemester:null,entries:[],legacyMigrated:true};break;
  }
  // Validate mutations as well as file imports. A rejected operation cannot corrupt saved state.
@@ -147,8 +151,8 @@ export function entryCredits(e:AcademicEntry,index:CourseIndex):number|undefined
  * Confirmed recognition wins over projections; failed attempts remain in history. */
 export function creditedEntries(state:AcademicState,index:CourseIndex):AcademicEntry[]{
  const entries=[...state.entries].filter(e=>activeEntry(state,e)&&e.location!=='wishlist'&&e.status!=='review'&&e.status!=='failed'&&(completed(e)||scheduled(e))).sort((a,b)=>Number(completed(b))-Number(completed(a))||(completed(a)&&completed(b)?(entryCredits(b,index)??0)-(entryCredits(a,index)??0):0)||Number(b.status==='in-progress')-Number(a.status==='in-progress'));
- const counts=new Map<string,number>(),result:AcademicEntry[]=[];
- for(const e of entries){const course=entryCourse(e,index),id=course?.id??e.courseId,max=repeatRule(course)?.maxCountedOccurrences??1,used=counts.get(id)??0,quantity=Math.min(e.quantity,max-used);if(quantity>0){result.push({...e,quantity});counts.set(id,used+quantity);}}
+ const counts=new Map<string,number>(),exemptionOptions=new Map<string,string>(),result:AcademicEntry[]=[];
+ for(const e of entries){const course=entryCourse(e,index),id=course?.id??e.courseId,s=state.semesters.find(s=>s.id===e.location);if(exemption(e)&&(e.sourceSemester||s)){const origin=e.sourceSemester??s!;const key=JSON.stringify([id,semesterPeriod({...origin,id:'origin'})]),owner=exemptionOptions.get(key);if(owner&&owner!==e.location)continue;exemptionOptions.set(key,e.location);}const max=repeatRule(course)?.maxCountedOccurrences??1,used=counts.get(id)??0,quantity=Math.min(e.quantity,max-used);if(quantity>0){result.push({...e,quantity});counts.set(id,used+quantity);}}
  return result;
 }
 export function academicBadges(state:AcademicState,index:CourseIndex):Map<string,string>{

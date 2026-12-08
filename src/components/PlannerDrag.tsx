@@ -76,10 +76,10 @@ export function PlannerDropZone({as,location,children,...props}:{as:'section'|'d
  const {ref}=useDroppable({id:'location:'+location,disabled:!location});const Element=as;
  return <Element {...props} ref={ref} data-drop-location={location}>{children}</Element>;
 }
-export function PlannerSecondaryList({location,destination,title,count,children}:{location:string;destination:string;title:string;count:number;children:ReactNode}){
+export function PlannerSecondaryList({location,destination,title,count,summaryNote,children}:{location:string;destination:string;title:string;count:number;summaryNote?:ReactNode;children:ReactNode}){
  const [open,setOpen]=useState(false);
  return <PlannerDropZone as="details" location={location==='completed'?undefined:destination} className="planner-secondary-list" onToggle={event=>setOpen((event.currentTarget as HTMLDetailsElement).open)}>
- <summary><span>{location==='wishlist'?<Heart size={15}/>:location==='exemptions'?<ShieldCheck size={15}/>:<BookOpen size={15}/>}<strong>{title}</strong><bdi>{count}</bdi></span>{location==='wishlist'&&<small>עניין אישי · לא נספר לתואר</small>}{location==='exemptions'&&<small>פטור מקורס מזוהה מוכר גם ללא נקודות</small>}{location==='completed'&&<small>היסטוריה אקדמית · משותפת לעץ</small>}</summary>
+ <summary><span>{location==='wishlist'?<Heart size={15}/>:location==='exemptions'?<ShieldCheck size={15}/>:<BookOpen size={15}/>}<strong>{title}</strong><bdi>{count}</bdi></span>{location==='wishlist'&&<small>עניין אישי · לא נספר לתואר</small>}{location==='exemptions'&&<small>{summaryNote??'פטור מקורס מזוהה מוכר גם ללא נקודות'}</small>}{location==='completed'&&<small>היסטוריה אקדמית · משותפת לעץ</small>}</summary>
  {open&&children}
  </PlannerDropZone>;
 }

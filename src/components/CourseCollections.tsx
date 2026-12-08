@@ -1,3 +1,4 @@
+import {useDismissible} from '../lib/use-dismissible';
 import {useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {Check, Download, FileUp, Focus, ListPlus, Minus, Plus, Search, X} from 'lucide-react';
@@ -74,26 +75,9 @@ function CollectionPopover({label, title, trigger, triggerClassName = '', prefer
   useEffect(() => {
     if (!open) return;
     const frame = requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('input,button')?.focus({preventScroll: true}));
-    const outside = (event: Event) => {
-      if (!panelRef.current?.contains(event.target as Node) && !triggerRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        close();
-      }
-    };
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('focusin', outside);
-    document.addEventListener('keydown', escape);
-    return () => {
-      cancelAnimationFrame(frame);
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('focusin', outside);
-      document.removeEventListener('keydown', escape);
-    };
+    return()=>cancelAnimationFrame(frame);
   }, [open]);
+  useDismissible(open,[triggerRef,panelRef],()=>setOpen(false),()=>triggerRef.current?.focus({preventScroll:true}));
 
   return <span className="collection-control">
     <button

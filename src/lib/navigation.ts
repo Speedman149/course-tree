@@ -18,7 +18,7 @@ export function navigateApp(path:string,state:Record<string,unknown>={}){
 }
 /** Upgrade old fragment links without a reload, retaining query parameters and history state. */
 export function upgradeLegacyRoute() {
-  if(window.location.pathname.replace(/\/$/,'')==='/planner'&&window.location.hash.startsWith('#plan=')){const target=new URL(window.location.href);target.pathname='/planner/preview';window.history.replaceState(window.history.state,'',target);return;}
+  if(window.location.pathname.replace(/\/$/,'')==='/planner'&&/^#(?:plan=|v=)/.test(window.location.hash)){const target=new URL(window.location.href);target.pathname='/planner/preview';window.history.replaceState(window.history.state,'',target);return;}
   if (window.location.pathname !== '/' || !['#/about','#/feedback'].includes(window.location.hash)) return;
   const target = new URL(window.location.href);
   target.pathname = target.hash === '#/about' ? '/about' : '/feedback';
@@ -26,4 +26,4 @@ export function upgradeLegacyRoute() {
   window.history.replaceState(window.history.state,'',target);
 }
 
-export function isSharedPreview(location:Pick<Location,'pathname'|'hash'>):boolean {return location.pathname.replace(/\/$/,'')==='/planner/preview'||(location.pathname.replace(/\/$/,'')==='/planner'&&location.hash.startsWith('#plan='));}
+export function isSharedPreview(location:Pick<Location,'pathname'|'hash'>):boolean {return location.pathname.replace(/\/$/,'')==='/planner/preview'||(location.pathname.replace(/\/$/,'')==='/planner'&&/^#(?:plan=|v=)/.test(location.hash));}

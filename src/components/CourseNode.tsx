@@ -1,3 +1,4 @@
+import {useDismissible} from '../lib/use-dismissible';
 import { officialSourceURL } from '../lib/urls';
 import type { CSSProperties } from 'react';
 import { courseAppearance ,facultyDisplayColor} from '../lib/faculty-colors';
@@ -99,14 +100,8 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
     if (!panelHeld) closeTimer.current = setTimeout(() => { setOpen(false);  }, 200);
   };
   const close = () => { setPanelHeld(false); setOpen(false);  };
-  useEffect(() => {
-    if (!open) return;
-    const handler = (event: KeyboardEvent) => { if (event.key === 'Escape') close(); };
-    const outside = (event: PointerEvent) => { if (!cardRef.current?.contains(event.target as HTMLElement) && !panelRef.current?.contains(event.target as HTMLElement)) close(); };
-    window.addEventListener('keydown', handler);
-    window.addEventListener('pointerdown', outside);
-    return () => { window.removeEventListener('keydown', handler); window.removeEventListener('pointerdown', outside); };
-  }, [open]);
+  useDismissible(open,[cardRef,panelRef],close,()=>cardRef.current?.querySelector<HTMLElement>('.node-info')?.focus({preventScroll:true}));
+
   useEffect(() => {if (explorer.suppressCoursePanels) {setOpen(false); setPanelHeld(false); if (closeTimer.current) clearTimeout(closeTimer.current);}}, [explorer.suppressCoursePanels]);
   useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
   const finishBranchReveal = () => {
@@ -136,7 +131,7 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
         <div className="node-controls"><button className={`mark-button nodrag nopan ${marked?'is-marked':''}`} aria-label={`סימון אישי של ${item.courseId}`} aria-pressed={marked} title={marked?'ביטול סימון אישי':'סימון אישי — אינו אישור השלמה'} onPointerDown={event=>event.stopPropagation()} onClick={event=>{event.stopPropagation();close();explorer.toggleMarked(item.courseId);}}><Check size={15}/></button>
         {(visibleChildren.length > 0 || (expanded && children.length > 0)) && !item.missing ? <button className={`expand-button nodrag nopan ${expanded ? 'is-expanded' : ''}`} aria-label={`${expanded ? 'כיווץ' : 'הרחבת'} קורסי המשך של ${course?.name ?? item.courseId}`} aria-expanded={expanded} onClick={() => explorer.toggleForward(id)}>{expanded ? <Minus size={15}/> : <Plus size={15}/>}<span>{visibleChildren.length}</span></button> : <span className="leaf-label">{hiddenChildren ? `${hiddenChildren} המשכים מוסתרים` : 'סוף הענף'}</span>}</div>
       </div>
-      {remainingBranches.length>0 && !item.missing && <details className="branch-restores nodrag nopan nowheel" onPointerDown={event=>event.stopPropagation()} onClick={event=>event.stopPropagation()} onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();event.currentTarget.open=false;}}}>
+      {remainingBranches.length>0 && !item.missing && <details data-dismiss-menu="" className="branch-restores nodrag nopan nowheel" onPointerDown={event=>event.stopPropagation()} onClick={event=>{event.stopPropagation();if((event.target as Element).closest('button,a')){event.currentTarget.open=false;if(event.detail===0)event.currentTarget.querySelector<HTMLElement>('summary')?.focus({preventScroll:true});}}} onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();event.currentTarget.open=false;}}}>
         <summary aria-label={`הצגת ענפים מוסתרים של ${item.courseId}`}><Plus size={12}/>הצגת ענפים ({remainingBranches.length})</summary>
         <div className="branch-restore-list">{remainingBranches.map(child=>{const connection=forwardConnectionId(id,child.courseId,child.relation);return <button key={connection} data-restore-connection={connection} aria-label={`החזרת הענף ${child.courseId} דרך ${item.courseId}`} title={explorer.courses.get(child.courseId)?.name} onClick={()=>{close();explorer.restoreForwardConnection(connection,id);finishBranchReveal();}}><Plus size={13}/><span><b dir="ltr">{child.courseId}</b> {explorer.courses.get(child.courseId)?.name??'קורס המשך'}</span></button>;})}<button className="branch-reveal-all" aria-label={`הצגת כל הענפים של ${item.courseId}`} onClick={()=>{close();explorer.revealAllForwardConnections(id);finishBranchReveal();}}><Plus size={13}/>הצג את כל הענפים</button></div>
       </details>}

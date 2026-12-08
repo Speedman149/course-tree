@@ -1,3 +1,4 @@
+import {useDismissible} from '../lib/use-dismissible';
 import { officialSourceURL } from '../lib/urls';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
@@ -90,20 +91,7 @@ export default function CourseSearch({ courses, allCourses, onSelect, disabled =
 
   useEffect(() => { setActiveIndex(0); }, [query, index]);
 
-  useEffect(() => {
-    function onPointerDown(event: PointerEvent) {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
-    }
-    function onFocusIn(event: FocusEvent) {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
-    }
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('focusin', onFocusIn);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('focusin', onFocusIn);
-    };
-  }, []);
+  useDismissible(open,[inputRef,rootRef],()=>setOpen(false));
 
   useEffect(() => {
     if (open) listRef.current?.querySelector<HTMLElement>(`[data-result-index="${activeIndex}"]`)?.scrollIntoView({ block: 'nearest' });

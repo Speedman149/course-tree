@@ -1,3 +1,4 @@
+import {compactShareHash,decodeCompactShare} from './planner-share-codec';
 import {decodeAcademic,completed,scheduled,normalizeSemesters,samePeriod,newId,type AcademicState} from './academic';
 import type {DegreeCatalog} from '../types';
 import {resolveCourseId,type CourseIndex} from './graph';
@@ -13,7 +14,7 @@ export function parsePlan(raw:string):PlanEnvelope {
  if(raw.length>1_000_000)throw Error('קובץ התכנון גדול מדי');const v=JSON.parse(raw);
  if(!v||v.format!=='branchquest-plan'||v.version!==1||!['share','backup'].includes(v.kind)||typeof v.catalogId!=='string'||v.catalogId.length>250)throw Error('קובץ תכנון לא נתמך');
  const plan=decodeAcademic(JSON.stringify(v.plan));
- if(v.kind==='share'&&plan.entries.some(e=>e.status!=='planned'||!scheduled(e)||e.grade!==undefined||e.credits!==undefined||e.waivesPrerequisites!==undefined||e.groupId!==undefined))throw Error('קישור שיתוף כולל מידע מעבר לתכנון עתידי');
+ if(v.kind==='share'&&plan.entries.some(e=>e.status!=='planned'||!scheduled(e)||e.grade!==undefined||e.credits!==undefined||e.waivesPrerequisites!==undefined||e.groupId!==undefined||e.sourceSemester!==undefined))throw Error('קישור שיתוף כולל מידע מעבר לתכנון עתידי');
  let program:SharedProgram|undefined;
  if(v.program!==undefined){const p=v.program;if(!p||typeof p!=='object'||['officialName','degreeType','catalogYear'].some(k=>typeof p[k]!=='string'||p[k].length>300||/[\u0000-\u001f]/.test(p[k]))||(p.track!==undefined&&(typeof p.track!=='string'||p.track.length>300||/[\u0000-\u001f]/.test(p.track)))||!Array.isArray(p.facultyIds)||p.facultyIds.length>20||p.facultyIds.some((id:unknown)=>typeof id!=='string'||!/^[-\w]{1,80}$/.test(id)))throw Error('פרטי תוכנית לא תקינים');program={officialName:p.officialName,degreeType:p.degreeType,catalogYear:p.catalogYear,facultyIds:p.facultyIds,...(p.track?{track:p.track}:{})};}
  return {format:v.format,version:1,kind:v.kind,catalogId:v.catalogId,plan,...(program?{program}:{})};
@@ -21,11 +22,10 @@ export function parsePlan(raw:string):PlanEnvelope {
 /** Bounded plain UTF-8 payload. No remote service, source identifiers or automatic import. */
 export function sharedPlanURL(envelope:PlanEnvelope,origin:string):string {
  if(envelope.kind!=='share')throw Error('רק תכנון עתידי ניתן לשיתוף בקישור');
- const bytes=new TextEncoder().encode(JSON.stringify(parsePlan(JSON.stringify(envelope)))),encoded=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
- if(encoded.length>6000)throw Error('התכנון גדול לקישור אמין. הורידו קובץ שיתוף במקום.');
- return `${origin}/planner/preview#plan=${encoded}`;
+ return `${origin}/planner/preview${compactShareHash(parsePlan(JSON.stringify(envelope)))}`;
 }
 export function planFromHash(hash:string):PlanEnvelope|null {
+ if(hash.startsWith('#v='))return decodeCompactShare(hash);
  if(!hash.startsWith('#plan='))return null;const encoded=hash.slice(6);if(encoded.length>6000||!/^[\w-]+$/.test(encoded))throw Error('קישור תכנון פגום או גדול מדי');
  const binary=atob(encoded.replace(/-/g,'+').replace(/_/g,'/')),raw=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(binary,c=>c.charCodeAt(0)));
  const envelope=parsePlan(raw);if(envelope.kind!=='share')throw Error('גיבוי אישי אינו נתמך בקישור שיתוף');return envelope;
