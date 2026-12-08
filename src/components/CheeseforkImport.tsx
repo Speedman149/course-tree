@@ -108,7 +108,7 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
       <header className="cheesefork-heading"><Download size={21}/><h2 id={titleId}>ייבוא מ־Cheesefork</h2><button className="icon-button" type="button" aria-label="סגירת הייבוא" onClick={onClose}><X size={20}/></button></header>
       <div className="cheesefork-body">
         {outcome ? <div className="cheesefork-success" role="status" tabIndex={-1} data-preview-focus>
-          <Check size={28}/><h3>הייבוא הושלם</h3><p>{destination==='planner'?'נוספו לתכנון':'נוספו לעץ'}: {outcome.added} · סומנו: {outcome.marked}</p>{outcome.unchanged > 0 && <p>{outcome.unchanged} קורסים כבר היו ביעד שבחרתם ונשמרו ללא שינוי.</p>}
+          <Check size={28}/><h3>{outcome.pending?'נפתחה בדיקת כפילויות — נדרשת הכרעה לפני השמירה':'הייבוא הושלם'}</h3>{!outcome.pending&&<p>{destination==='planner'?'נוספו לתכנון':'נוספו לעץ'}: {outcome.added} · סומנו: {outcome.marked}</p>}{outcome.unchanged > 0 && <p>{outcome.unchanged} קורסים כבר היו ביעד שבחרתם ונשמרו ללא שינוי.</p>}
           <p>הסימון הוא אישי ואינו מעיד על השלמת קורסים.</p>
         </div> : !schedule ? <>
           <p>ב־Cheesefork פתחו את תפריט שיתוף המערכת, צרו קישור שיתוף והעתיקו אותו לכאן. ייתכן שתידרש שם התחברות כדי ליצור את הקישור.</p>

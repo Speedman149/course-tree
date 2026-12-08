@@ -12,7 +12,7 @@ const messages:Record<Eligibility,string>={confirmed:'דרישות הקדם מס
 export function createEligibilityEvaluator(state:AcademicState,index:CourseIndex){
  const semesters=new Map(state.semesters.map(s=>[s.id,s])),active=new Set(state.entries.filter(e=>activeEntry(state,e)).map(e=>e.id));
  const byCourse=new Map<string,AcademicEntry[]>(),cache=new Map<string,EligibilityResult>();
- for(const e of state.entries){if(e.location==='wishlist'||e.status==='failed'||e.status==='review')continue;const id=resolveCourseId(e.courseId,index)??e.courseId,rows=byCourse.get(id)??[];rows.push(e);byCourse.set(id,rows);}
+ for(const e of state.entries){if(e.archived||e.location==='wishlist'||e.status==='failed'||e.status==='review')continue;const id=resolveCourseId(e.courseId,index)??e.courseId,rows=byCourse.get(id)??[];rows.push(e);byCourse.set(id,rows);}
  const order=(location:string)=>{const s=semesters.get(location);return s?semesterPeriod(s):-1;};
  return (course:Course|undefined,entry:AcademicEntry):EligibilityResult=>{
   const key=JSON.stringify([course?.id,entry.id,entry.location]),cached=cache.get(key);if(cached)return cached;
@@ -99,7 +99,7 @@ export function duplicateCourseIds(state:AcademicState,index:CourseIndex){const 
 
 /** A column previews its own option, without combining alternative arrangements. */
 export function semesterSummary(state:AcademicState,location:string,index:CourseIndex){
- const rows=state.entries.filter(e=>e.location===location);
+ const rows=state.entries.filter(e=>!e.archived&&e.location===location);
  const local:AcademicState={...state,semesters:state.semesters.map(s=>({...s,active:s.id===location||!state.semesters.some(t=>t.id===location&&semesterPeriod(t)===semesterPeriod(s))})),entries:rows};
  const entries=creditedEntries(local,index);let completedCredits=0,enrolledCredits=0,plannedCredits=0,unknown=0;
  for(const e of entries){const credits=entryCredits(e,index);if(credits===undefined){unknown++;continue;}if(completed(e))completedCredits+=credits;else if(e.status==='in-progress')enrolledCredits+=credits;else plannedCredits+=credits;}

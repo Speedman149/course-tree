@@ -206,3 +206,7 @@ test('mobile layout fits the screen and supports root search and prerequisite co
   await expect(panel).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('course hover does not dismiss an active search, while explicit information remains available',async({page})=>{await ready(page);const search=page.getByRole('combobox',{name:'חיפוש קורס לפי מספר או שם'});await search.fill('234114');await expect(page.getByRole('option').filter({hasText:'02340114'})).toHaveCount(1);const card=instance(page,'root').locator('.course-node');await card.hover();await expect(search).toBeFocused();await expect(page.getByRole('option').filter({hasText:'02340114'})).toHaveCount(1);await card.locator('.node-info').click();await expect(page.locator('.prerequisite-panel')).toBeVisible();});
+
+test('passive course help remains available after search suggestions close',async({page})=>{await ready(page);const search=page.getByRole('combobox',{name:'חיפוש קורס לפי מספר או שם'});await search.fill('234114');await search.press('Escape');await expect(search).toBeFocused();await expect(search).toHaveAttribute('aria-expanded','false');await page.mouse.move(0,0);await instance(page,'root').locator('.course-node').hover();await expect(page.locator('.prerequisite-panel')).toBeVisible();});

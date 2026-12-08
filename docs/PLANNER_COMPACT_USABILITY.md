@@ -1,5 +1,7 @@
 BranchQuest compact sharing and planner usability — 8 December 2026
 
+Subsequent academic correction: the missing-grade/retake policy and same-semester placement review are documented in [Academic averages and duplicate course placements](ACADEMIC_AVERAGES_AND_DUPLICATES.md). That report supersedes the earlier average-selection description; the earlier verification counts below describe their original implementation.
+
 Implemented locally on `feature/degree-planner-ux-sharing`, starting from `4cfe92504783869f63dff1ad073a1005c555fdbb`. The user requested committing and pushing this verified update to the existing branch. No merge or manual deployment is part of this action. The eight pre-existing local data/audit edits remain byte-for-byte unchanged, and both dependency manifests are unchanged.
 
 1. **Compact public sharing.** New URLs use `/planner/preview#v=2&d=<catalog-id>&s=<semesters>`. Each semester uses `year` plus `w`/`s`/`u`, followed by `:` and course IDs separated by `-`; `~` separates semesters. `!` marks an inactive alternative, and `*quantity` appears only above one. Optional `n<index>` fields preserve custom names and `c` preserves the current column. Semester indexes use base 36. Catalog and degree metadata resolve through the catalog ID. Leading zeroes, ordered placements, empty terms, years, seasons and active alternatives survive decoding. Preview IDs are temporary; actual copying uses the existing merge flow and fresh internal UUIDs.

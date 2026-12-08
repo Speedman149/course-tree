@@ -1,0 +1,1087 @@
+{
+  "controlledSyntheticRecords": true,
+  "note": "No original private transcript, grades or statuses are present in the supplied public link. Before results use the exact pre-task source snapshot; after results use the new diagnostic.",
+  "cases": [
+    {
+      "scenario": "later attempt without grade",
+      "phases": [
+        {
+          "phase": "initial",
+          "before": {
+            "records": [
+              {
+                "id": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "location": "w",
+                "quantity": 1,
+                "credits": 0,
+                "grade": 47
+              },
+              {
+                "id": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1
+              },
+              {
+                "id": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1
+              },
+              {
+                "id": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "location": "w",
+                "quantity": 1,
+                "grade": 90
+              }
+            ],
+            "audit": [
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "w",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "suppressed-by-later-visible-semester",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "selected-but-no-numerical-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "selected-but-no-numerical-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "gradeWeight": 4,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              }
+            ],
+            "averages": {
+              "cumulative": {
+                "average": 90,
+                "weight": 4,
+                "count": 1,
+                "ambiguous": 0,
+                "missingGrades": 2,
+                "missingWeights": 0
+              },
+              "exemptions": {
+                "weight": 0,
+                "count": 0,
+                "ambiguous": 0,
+                "missingGrades": 0,
+                "missingWeights": 0
+              }
+            }
+          },
+          "after": {
+            "cumulative": {
+              "average": 71.57142857142857,
+              "weight": 7,
+              "count": 2,
+              "ambiguous": 0,
+              "missingGrades": 2,
+              "missingWeights": 0
+            },
+            "exemptions": {
+              "weight": 0,
+              "count": 0,
+              "ambiguous": 0,
+              "missingGrades": 0,
+              "missingWeights": 0
+            },
+            "cumulativeAudit": [
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 141
+              },
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "missing-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "missing-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 4,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              }
+            ],
+            "exemptionAudit": []
+          }
+        },
+        {
+          "phase": "graded-moved-to-summer",
+          "before": {
+            "records": [
+              {
+                "id": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1
+              },
+              {
+                "id": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1
+              },
+              {
+                "id": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "location": "w",
+                "quantity": 1,
+                "grade": 90
+              },
+              {
+                "id": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "location": "u",
+                "quantity": 1,
+                "credits": 0,
+                "grade": 47
+              }
+            ],
+            "audit": [
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "suppressed-by-later-visible-semester",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "selected-but-no-numerical-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "gradeWeight": 4,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              },
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "u",
+                "gradeWeight": 3,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 141
+              }
+            ],
+            "averages": {
+              "cumulative": {
+                "average": 71.57142857142857,
+                "weight": 7,
+                "count": 2,
+                "ambiguous": 0,
+                "missingGrades": 1,
+                "missingWeights": 0
+              },
+              "exemptions": {
+                "weight": 0,
+                "count": 0,
+                "ambiguous": 0,
+                "missingGrades": 0,
+                "missingWeights": 0
+              }
+            }
+          },
+          "after": {
+            "cumulative": {
+              "average": 71.57142857142857,
+              "weight": 7,
+              "count": 2,
+              "ambiguous": 0,
+              "missingGrades": 2,
+              "missingWeights": 0
+            },
+            "exemptions": {
+              "weight": 0,
+              "count": 0,
+              "ambiguous": 0,
+              "missingGrades": 0,
+              "missingWeights": 0
+            },
+            "cumulativeAudit": [
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "missing-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "missing-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 4,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              },
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "u",
+                "attemptPeriod": 6075,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 141
+              }
+            ],
+            "exemptionAudit": []
+          }
+        },
+        {
+          "phase": "returned-to-winter",
+          "before": {
+            "records": [
+              {
+                "id": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1
+              },
+              {
+                "id": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1
+              },
+              {
+                "id": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "location": "w",
+                "quantity": 1,
+                "grade": 90
+              },
+              {
+                "id": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "location": "w",
+                "quantity": 1,
+                "credits": 0,
+                "grade": 47
+              }
+            ],
+            "audit": [
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "selected-but-no-numerical-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "selected-but-no-numerical-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "gradeWeight": 4,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              },
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "w",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "suppressed-by-later-visible-semester",
+                "effectiveWeight": 0,
+                "numerator": 0
+              }
+            ],
+            "averages": {
+              "cumulative": {
+                "average": 90,
+                "weight": 4,
+                "count": 1,
+                "ambiguous": 0,
+                "missingGrades": 2,
+                "missingWeights": 0
+              },
+              "exemptions": {
+                "weight": 0,
+                "count": 0,
+                "ambiguous": 0,
+                "missingGrades": 0,
+                "missingWeights": 0
+              }
+            }
+          },
+          "after": {
+            "cumulative": {
+              "average": 71.57142857142857,
+              "weight": 7,
+              "count": 2,
+              "ambiguous": 0,
+              "missingGrades": 2,
+              "missingWeights": 0
+            },
+            "exemptions": {
+              "weight": 0,
+              "count": 0,
+              "ambiguous": 0,
+              "missingGrades": 0,
+              "missingWeights": 0
+            },
+            "cumulativeAudit": [
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "missing-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "missing-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 4,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              },
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 141
+              }
+            ],
+            "exemptionAudit": []
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "later graded attempt 85",
+      "phases": [
+        {
+          "phase": "initial",
+          "before": {
+            "records": [
+              {
+                "id": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "location": "w",
+                "quantity": 1,
+                "credits": 0,
+                "grade": 47
+              },
+              {
+                "id": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1,
+                "grade": 85
+              },
+              {
+                "id": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1
+              },
+              {
+                "id": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "location": "w",
+                "quantity": 1,
+                "grade": 90
+              }
+            ],
+            "audit": [
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "w",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "suppressed-by-later-visible-semester",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "grade": 85,
+                "location": "s",
+                "gradeWeight": 3,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 255
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "selected-but-no-numerical-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "gradeWeight": 4,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              }
+            ],
+            "averages": {
+              "cumulative": {
+                "average": 87.85714285714286,
+                "weight": 7,
+                "count": 2,
+                "ambiguous": 0,
+                "missingGrades": 1,
+                "missingWeights": 0
+              },
+              "exemptions": {
+                "weight": 0,
+                "count": 0,
+                "ambiguous": 0,
+                "missingGrades": 0,
+                "missingWeights": 0
+              }
+            }
+          },
+          "after": {
+            "cumulative": {
+              "average": 87.85714285714286,
+              "weight": 7,
+              "count": 2,
+              "ambiguous": 0,
+              "missingGrades": 1,
+              "missingWeights": 0
+            },
+            "exemptions": {
+              "weight": 0,
+              "count": 0,
+              "ambiguous": 0,
+              "missingGrades": 0,
+              "missingWeights": 0
+            },
+            "cumulativeAudit": [
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "earlier-graded-attempt",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "grade": 85,
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 255
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "missing-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 4,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              }
+            ],
+            "exemptionAudit": []
+          }
+        },
+        {
+          "phase": "graded-moved-to-summer",
+          "before": {
+            "records": [
+              {
+                "id": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1,
+                "grade": 85
+              },
+              {
+                "id": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1
+              },
+              {
+                "id": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "location": "w",
+                "quantity": 1,
+                "grade": 90
+              },
+              {
+                "id": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "location": "u",
+                "quantity": 1,
+                "credits": 0,
+                "grade": 47
+              }
+            ],
+            "audit": [
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "grade": 85,
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "suppressed-by-later-visible-semester",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "selected-but-no-numerical-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "gradeWeight": 4,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              },
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "u",
+                "gradeWeight": 3,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 141
+              }
+            ],
+            "averages": {
+              "cumulative": {
+                "average": 71.57142857142857,
+                "weight": 7,
+                "count": 2,
+                "ambiguous": 0,
+                "missingGrades": 1,
+                "missingWeights": 0
+              },
+              "exemptions": {
+                "weight": 0,
+                "count": 0,
+                "ambiguous": 0,
+                "missingGrades": 0,
+                "missingWeights": 0
+              }
+            }
+          },
+          "after": {
+            "cumulative": {
+              "average": 87.85714285714286,
+              "weight": 7,
+              "count": 2,
+              "ambiguous": 0,
+              "missingGrades": 1,
+              "missingWeights": 0
+            },
+            "exemptions": {
+              "weight": 0,
+              "count": 0,
+              "ambiguous": 0,
+              "missingGrades": 0,
+              "missingWeights": 0
+            },
+            "cumulativeAudit": [
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "grade": 85,
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 255
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "missing-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 4,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              },
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "u",
+                "attemptPeriod": 6075,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "earlier-graded-attempt",
+                "effectiveWeight": 0,
+                "numerator": 0
+              }
+            ],
+            "exemptionAudit": []
+          }
+        },
+        {
+          "phase": "returned-to-winter",
+          "before": {
+            "records": [
+              {
+                "id": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1,
+                "grade": 85
+              },
+              {
+                "id": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "quantity": 1
+              },
+              {
+                "id": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "location": "w",
+                "quantity": 1,
+                "grade": 90
+              },
+              {
+                "id": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "location": "w",
+                "quantity": 1,
+                "credits": 0,
+                "grade": 47
+              }
+            ],
+            "audit": [
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "grade": 85,
+                "location": "s",
+                "gradeWeight": 3,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 255
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "selected-but-no-numerical-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "gradeWeight": 4,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              },
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "w",
+                "gradeWeight": 3,
+                "included": false,
+                "reason": "suppressed-by-later-visible-semester",
+                "effectiveWeight": 0,
+                "numerator": 0
+              }
+            ],
+            "averages": {
+              "cumulative": {
+                "average": 87.85714285714286,
+                "weight": 7,
+                "count": 2,
+                "ambiguous": 0,
+                "missingGrades": 1,
+                "missingWeights": 0
+              },
+              "exemptions": {
+                "weight": 0,
+                "count": 0,
+                "ambiguous": 0,
+                "missingGrades": 0,
+                "missingWeights": 0
+              }
+            }
+          },
+          "after": {
+            "cumulative": {
+              "average": 87.85714285714286,
+              "weight": 7,
+              "count": 2,
+              "ambiguous": 0,
+              "missingGrades": 1,
+              "missingWeights": 0
+            },
+            "exemptions": {
+              "weight": 0,
+              "count": 0,
+              "ambiguous": 0,
+              "missingGrades": 0,
+              "missingWeights": 0
+            },
+            "cumulativeAudit": [
+              {
+                "recordId": "later",
+                "courseId": "02340141",
+                "status": "completed",
+                "grade": 85,
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 3,
+                "numerator": 255
+              },
+              {
+                "recordId": "numeric-ungraded",
+                "courseId": "02340125",
+                "status": "completed",
+                "location": "s",
+                "attemptPeriod": 6076,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "missing-grade",
+                "effectiveWeight": 0,
+                "numerator": 0
+              },
+              {
+                "recordId": "a90",
+                "courseId": "00000001",
+                "status": "completed",
+                "grade": 90,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 4,
+                "quantity": 1,
+                "included": true,
+                "reason": "included",
+                "effectiveWeight": 4,
+                "numerator": 360
+              },
+              {
+                "recordId": "failed-47",
+                "courseId": "02340141",
+                "status": "failed",
+                "grade": 47,
+                "location": "w",
+                "attemptPeriod": 6075,
+                "gradeWeight": 3,
+                "quantity": 1,
+                "included": false,
+                "reason": "earlier-graded-attempt",
+                "effectiveWeight": 0,
+                "numerator": 0
+              }
+            ],
+            "exemptionAudit": []
+          }
+        }
+      ]
+    }
+  ]
+}

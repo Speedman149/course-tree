@@ -1,0 +1,105 @@
+{
+  "runtime": "v22.23.3",
+  "samples": 120,
+  "courseIndexSize": 2761,
+  "metrics": [
+    {
+      "records": 124,
+      "beforeBothAverages": {
+        "medianMs": 0.3073190000000068,
+        "p95Ms": 0.9173860000000218,
+        "maxMs": 1.661015999999961
+      },
+      "afterBothAverages": {
+        "medianMs": 0.303278999999975,
+        "p95Ms": 0.8987260000000106,
+        "maxMs": 1.146667999999977
+      },
+      "placementIndex": {
+        "medianMs": 0.08825000000001637,
+        "p95Ms": 0.12437599999998383,
+        "maxMs": 0.5608940000000189
+      },
+      "moveReducerAndConflictGuard": {
+        "medianMs": 0.5054169999999658,
+        "p95Ms": 1.1753219999999942,
+        "maxMs": 1.7316110000000435
+      }
+    },
+    {
+      "records": 3000,
+      "beforeBothAverages": {
+        "medianMs": 11.044207999999799,
+        "p95Ms": 13.819910000000164,
+        "maxMs": 14.939135999999962
+      },
+      "afterBothAverages": {
+        "medianMs": 10.011595999999827,
+        "p95Ms": 12.619178999999804,
+        "maxMs": 13.857222000000093
+      },
+      "placementIndex": {
+        "medianMs": 4.62915299999986,
+        "p95Ms": 6.328039000000899,
+        "maxMs": 7.5388450000000375
+      },
+      "moveReducerAndConflictGuard": {
+        "medianMs": 22.642072999999982,
+        "p95Ms": 30.039945999999873,
+        "maxMs": 38.79226800000015
+      }
+    }
+  ],
+  "date": "2026-12-08",
+  "scope": "Academic average and same-arrangement duplicate fix",
+  "baselineCommit": "10fafa6dcf99cf35b229a7f19603b8cb688cb35c",
+  "unitTests": 574,
+  "broadChromiumCases": 236,
+  "finalFocusedChromiumCases": 82,
+  "finalWebKitCases": 26,
+  "chromiumLargePlanDragCases": 2,
+  "webkitLargePlanDragCases": 1,
+  "browserDragMetrics": [
+    {
+      "log": "drag.log",
+      "touch": false,
+      "frames": 411,
+      "medianMs": 16.699999999999818,
+      "p95Ms": 33.399999999999636,
+      "maxMs": 116.69999999999891,
+      "writes": 1
+    },
+    {
+      "log": "drag.log",
+      "touch": true,
+      "frames": 528,
+      "medianMs": 16.699999999999818,
+      "p95Ms": 16.799999999999727,
+      "maxMs": 116.60000000000036,
+      "writes": 1
+    },
+    {
+      "log": "drag-webkit.log",
+      "touch": false,
+      "frames": 109,
+      "medianMs": 155,
+      "p95Ms": 334,
+      "maxMs": 376,
+      "writes": 1
+    }
+  ],
+  "protectedFilesUnchanged": [
+    "data/course-corrections.json",
+    "docs/branch-verification/results.json",
+    "docs/feature-verification/results.json",
+    "scripts/curriculum-audit/audit_engine.py",
+    "scripts/curriculum-audit/fetch_official.mjs",
+    "scripts/curriculum-audit/official_compare.py",
+    "scripts/curriculum-audit/run_audit.py",
+    "scripts/curriculum-audit/tests/test_audit.py",
+    "package.json",
+    "package-lock.json"
+  ],
+  "noCommitPushOrDeployment": true,
+  "note": "Focused runs overlap the broad suite; they must not be summed as distinct tests. Frame measurements are local headless emulation, not physical-device certification."
+}

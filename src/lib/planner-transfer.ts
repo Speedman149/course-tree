@@ -1,23 +1,24 @@
 import {compactShareHash,decodeCompactShare} from './planner-share-codec';
-import {decodeAcademic,completed,scheduled,normalizeSemesters,samePeriod,newId,type AcademicState} from './academic';
+import {publicShare,decodePublicPlan,validateShareSections,PUBLIC_SHARE_RECORD_LIMIT,type ShareSelection,type ShareSections} from './planner-public';
+import {defaultImportOptions,prepareShareImport,materializeShareImport} from './planner-import';
+import {decodeAcademic,scheduled,normalizeSemesters,samePeriod,newId,type AcademicEntry,type AcademicState} from './academic';
 import type {DegreeCatalog} from '../types';
 import {resolveCourseId,type CourseIndex} from './graph';
-import {repeatRule} from './repeatable-courses';
 export type SharedProgram=Pick<DegreeCatalog,'officialName'|'degreeType'|'catalogYear'|'track'|'facultyIds'>;
-export interface PlanEnvelope {format:'branchquest-plan';version:1;kind:'share'|'backup';catalogId:string;program?:SharedProgram;plan:AcademicState}
-export function planEnvelope(state:AcademicState,catalogId:string,kind:'share'|'backup',catalog?:DegreeCatalog|null):PlanEnvelope {
- const entries=kind==='backup'?state.entries:state.entries.filter(scheduled).map(e=>({id:e.id,courseId:e.courseId,status:'planned' as const,location:e.location,quantity:e.quantity}));
- const plan=decodeAcademic(JSON.stringify({...state,entries,legacyMigrated:true}));
- return {format:'branchquest-plan',version:1,kind,catalogId,plan,...(catalog?{program:{officialName:catalog.officialName,degreeType:catalog.degreeType,catalogYear:catalog.catalogYear,facultyIds:catalog.facultyIds,...(catalog.track?{track:catalog.track}:{})}}:{})};
+export interface PlanEnvelope {format:'branchquest-plan';version:1|2;kind:'share'|'backup';catalogId:string;program?:SharedProgram;plan:AcademicState;sections?:ShareSections}
+export function planEnvelope(state:AcademicState,catalogId:string,kind:'share'|'backup',catalog?:DegreeCatalog|null,selection:ShareSelection={},index?:CourseIndex):PlanEnvelope {
+ const envelope:PlanEnvelope=kind==='share'?publicShare(state,catalogId,selection,index):{format:'branchquest-plan',version:1,kind,catalogId,plan:decodeAcademic(JSON.stringify(state))};
+ return {...envelope,...(catalog?{program:{officialName:catalog.officialName,degreeType:catalog.degreeType,catalogYear:catalog.catalogYear,facultyIds:catalog.facultyIds,...(catalog.track?{track:catalog.track}:{})}}:{})};
 }
 export function parsePlan(raw:string):PlanEnvelope {
  if(raw.length>1_000_000)throw Error('קובץ התכנון גדול מדי');const v=JSON.parse(raw);
- if(!v||v.format!=='branchquest-plan'||v.version!==1||!['share','backup'].includes(v.kind)||typeof v.catalogId!=='string'||v.catalogId.length>250)throw Error('קובץ תכנון לא נתמך');
- const plan=decodeAcademic(JSON.stringify(v.plan));
- if(v.kind==='share'&&plan.entries.some(e=>e.status!=='planned'||!scheduled(e)||e.grade!==undefined||e.credits!==undefined||e.waivesPrerequisites!==undefined||e.groupId!==undefined||e.sourceSemester!==undefined))throw Error('קישור שיתוף כולל מידע מעבר לתכנון עתידי');
+ if(!v||v.format!=='branchquest-plan'||![1,2].includes(v.version)||!['share','backup'].includes(v.kind)||v.kind==='backup'&&v.version!==1||typeof v.catalogId!=='string'||v.catalogId.length>250)throw Error('קובץ תכנון לא נתמך');
+ const plan=v.kind==='share'&&v.version===2?decodePublicPlan(v.plan):decodeAcademic(JSON.stringify(v.plan)),sections=v.kind==='share'&&v.version===2?validateShareSections(v.sections):undefined;
+ if(plan.entries.length+(sections?.wishlist?.length??0)+(sections?.exemptions?.length??0)>PUBLIC_SHARE_RECORD_LIMIT)throw Error('יותר מדי קורסים בשיתוף');
+ if(v.kind==='share'&&plan.entries.some(e=>e.status!=='planned'||!scheduled(e)||e.grade!==undefined||e.credits!==undefined||e.waivesPrerequisites!==undefined||e.groupId!==undefined||e.sourceSemester!==undefined||e.attemptSemester!==undefined||e.archived!==undefined))throw Error('קישור שיתוף כולל מידע מעבר לתכנון עתידי');
  let program:SharedProgram|undefined;
  if(v.program!==undefined){const p=v.program;if(!p||typeof p!=='object'||['officialName','degreeType','catalogYear'].some(k=>typeof p[k]!=='string'||p[k].length>300||/[\u0000-\u001f]/.test(p[k]))||(p.track!==undefined&&(typeof p.track!=='string'||p.track.length>300||/[\u0000-\u001f]/.test(p.track)))||!Array.isArray(p.facultyIds)||p.facultyIds.length>20||p.facultyIds.some((id:unknown)=>typeof id!=='string'||!/^[-\w]{1,80}$/.test(id)))throw Error('פרטי תוכנית לא תקינים');program={officialName:p.officialName,degreeType:p.degreeType,catalogYear:p.catalogYear,facultyIds:p.facultyIds,...(p.track?{track:p.track}:{})};}
- return {format:v.format,version:1,kind:v.kind,catalogId:v.catalogId,plan,...(program?{program}:{})};
+ return {format:v.format,version:v.version,kind:v.kind,catalogId:v.catalogId,plan,...(program?{program}:{}),...(sections?{sections}:{})};
 }
 /** Bounded plain UTF-8 payload. No remote service, source identifiers or automatic import. */
 export function sharedPlanURL(envelope:PlanEnvelope,origin:string):string {
@@ -33,7 +34,8 @@ export function planFromHash(hash:string):PlanEnvelope|null {
 /** Adopt future arrangement while preserving the recipient's completions and attempts.
  * Import is additive by default. Replacement only removes explicitly planned records. */
 export function mergePlan(state:AcademicState,incoming:PlanEnvelope,replaceFuture=false,index?:CourseIndex):AcademicState {
- const entries=replaceFuture?state.entries.filter(e=>e.status!=='planned'||e.location==='wishlist'): [...state.entries],semesters=[...normalizeSemesters(state.semesters,state.currentSemester).map(s=>({...s}))],mapping=new Map<string,string>();
+ if(incoming.kind==='share'){const options=defaultImportOptions(incoming);if(replaceFuture)options.scope='all';return materializeShareImport(state,prepareShareImport(state,incoming,options,index));}
+ const entries=replaceFuture?state.entries.filter(e=>e.archived||e.status!=='planned'||e.location==='wishlist'): [...state.entries],semesters=[...normalizeSemesters(state.semesters,state.currentSemester).map(s=>({...s}))],mapping=new Map<string,string>();
  // Match option position within a period, never collapse two incoming alternatives into one.
  const used=new Set<string>();
  for(const s of normalizeSemesters(incoming.plan.semesters,incoming.plan.currentSemester)){
@@ -43,13 +45,20 @@ export function mergePlan(state:AcademicState,incoming:PlanEnvelope,replaceFutur
  // A shared arrangement defines which of its alternatives is active, while records remain a copy.
  for(const source of incoming.plan.semesters.filter(s=>s.active!==false)){const id=mapping.get(source.id),target=semesters.find(s=>s.id===id);const historicActive=semesters.find(s=>s.active&&target&&samePeriod(s,target)&&state.entries.some(e=>e.location===s.id&&e.status!=='planned'));if(target&&(!historicActive||historicActive.id===target.id))for(const s of semesters)if(samePeriod(s,target))s.active=s.id===id;}
 
- const canonical=(id:string)=>index?(resolveCourseId(id,index)??id):id,position=(id:string,location:string)=>JSON.stringify([canonical(id),location]),represented=new Map<string,number>(),requested=new Map<string,number>();
- for(const row of entries)if(completed(row)||row.status==='in-progress'||row.status==='planned'){const key=position(row.courseId,row.location);represented.set(key,(represented.get(key)??0)+row.quantity);}
- const fingerprints=new Set(entries.map(e=>JSON.stringify([e.courseId,e.status,e.location,e.quantity,e.credits])));
- for(const e of incoming.plan.entries){const courseId=incoming.kind==='share'?canonical(e.courseId):e.courseId,location=mapping.get(e.location)??e.location;
-  let quantity=e.quantity;
-  if(incoming.kind==='share'){const key=position(courseId,location),max=index?(repeatRule(index.get(courseId))?.maxCountedOccurrences??1):e.quantity,wanted=(requested.get(key)??0)+e.quantity,used=represented.get(key)??0;requested.set(key,wanted);quantity=Math.max(0,Math.min(max,wanted)-used);if(!quantity)continue;represented.set(key,used+quantity);}
-  const entry={...e,courseId,quantity,id:newId(),location},key=JSON.stringify([entry.courseId,entry.status,entry.location,entry.quantity,entry.credits]);if(incoming.kind==='share'||!fingerprints.has(key)){entries.push(entry);fingerprints.add(key);}else if(incoming.kind==='backup'&&entry.grade!==undefined){const at=entries.findIndex(e=>JSON.stringify([e.courseId,e.status,e.location,e.quantity,e.credits])===key);if(at>=0&&entries[at].grade===undefined)entries[at]={...entries[at],grade:entry.grade};}}
+ const termById=new Map(semesters.map(s=>[s.id,{year:s.year,season:s.season}]));
+ const fingerprint=(e:AcademicEntry)=>JSON.stringify([resolveCourseId(e.courseId,index??new Map())??e.courseId,e.status,e.location,e.quantity,e.credits,e.grade,e.groupId,e.waivesPrerequisites,e.attemptSemester??e.sourceSemester??(!['exempt-credit','exempt-zero'].includes(e.status)?termById.get(e.location):undefined)]);
+ const fingerprints=new Set(entries.map(fingerprint));
+ for(const e of incoming.plan.entries){const entry={...e,id:newId(),location:mapping.get(e.location)??e.location},key=fingerprint(entry);if(!fingerprints.has(key)){entries.push(entry);fingerprints.add(key);}}
  return decodeAcademic(JSON.stringify({...state,semesters,entries,currentSemester:state.currentSemester??(incoming.plan.currentSemester?mapping.get(incoming.plan.currentSemester)??null:null)}));
 }
 export function downloadPlan(text:string,filename:string){const url=URL.createObjectURL(new Blob([text],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+
+/** Public fallback files use ephemeral position IDs, never the sender's saved IDs.
+ * Compact JSON keeps the bounded arrangement + optional duplicate representation
+ * of an assigned exemption inside the existing 1 MB file limit. Backups stay v1. */
+export function serializeShareFile(envelope:PlanEnvelope):string {
+ if(envelope.kind!=='share')throw Error('גיבוי אישי אינו קובץ שיתוף');
+ const validated=parsePlan(JSON.stringify(envelope)),mapping=new Map(validated.plan.semesters.map((s,i)=>[s.id,'shared-s'+i]));
+ const plan={version:2,semesters:validated.plan.semesters.map(s=>({...s,id:mapping.get(s.id)!})),currentSemester:validated.plan.currentSemester?(mapping.get(validated.plan.currentSemester)??null):null,entries:validated.plan.entries.map((e,i)=>({id:'shared-e'+i,courseId:e.courseId,status:'planned',location:mapping.get(e.location)!,quantity:e.quantity}))};
+ const raw=JSON.stringify({...validated,version:2,plan});if(raw.length>1_000_000)throw Error('קובץ השיתוף גדול מדי. בחרו פחות סמסטרים או רשימות.');return raw;
+}

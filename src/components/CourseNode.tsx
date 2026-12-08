@@ -84,7 +84,11 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
   const highlight = explorer.highlightSatisfiedPrerequisites && !marked && satisfaction?.status === 'satisfied';
   const satisfactionLabel = satisfaction?.hasOrdinary ? 'כל הקדמים הרגילים מסומנים' : 'ללא קדמים רגילים לפי המידע במאגר';
 
-  const showPanel = () => {
+  const showPanel = (explicit=false) => {
+    // Hover help must not dismiss an active search/form after a graph layout shift.
+    // Explicit info-button activation still works, including browsers that retain input focus.
+    const active=document.activeElement;
+    if(!explicit&&active instanceof HTMLElement&&active.matches('input,textarea,select,[contenteditable="true"]')&&(!active.matches('[role="combobox"]')||active.getAttribute('aria-expanded')==='true')&&!cardRef.current?.contains(active))return;
     if (explorer.suppressCoursePanels) return;
     if (closeTimer.current) clearTimeout(closeTimer.current);
     const rect = cardRef.current?.getBoundingClientRect();
@@ -119,7 +123,7 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
   };
 
   return <>
-    <div ref={cardRef} data-expansion={expansion.status} data-faculty={appearance.id} data-marked={marked} data-prerequisite-status={explorer.highlightSatisfiedPrerequisites ? satisfaction?.status ?? 'unknown' : undefined} style={{'--faculty-accent':facultyDisplayColor(appearance.id)} as CSSProperties} className={`course-node ${highlight ? 'prerequisites-satisfied' : ''} ${marked ? 'user-marked' : ''} ${isConcurrent && item.relations.length === 1 ? 'concurrent' : 'strong'} ${isAdded ? 'is-added' : ''} ${explorer.focusedCourseId === item.courseId ? 'is-focused' : ''} ${isBackward ? 'backward-node' : ''} ${item.cycle ? 'cycle-node' : ''} ${isAdded && !explorer.isVisible(item.courseId) ? 'outside-filter-root' : ''}`} onMouseEnter={showPanel} onMouseLeave={hidePanel}>
+    <div ref={cardRef} data-expansion={expansion.status} data-faculty={appearance.id} data-marked={marked} data-prerequisite-status={explorer.highlightSatisfiedPrerequisites ? satisfaction?.status ?? 'unknown' : undefined} style={{'--faculty-accent':facultyDisplayColor(appearance.id)} as CSSProperties} className={`course-node ${highlight ? 'prerequisites-satisfied' : ''} ${marked ? 'user-marked' : ''} ${isConcurrent && item.relations.length === 1 ? 'concurrent' : 'strong'} ${isAdded ? 'is-added' : ''} ${explorer.focusedCourseId === item.courseId ? 'is-focused' : ''} ${isBackward ? 'backward-node' : ''} ${item.cycle ? 'cycle-node' : ''} ${isAdded && !explorer.isVisible(item.courseId) ? 'outside-filter-root' : ''}`} onMouseEnter={()=>showPanel()} onMouseLeave={hidePanel}>
       {highlight && <span className="prerequisite-satisfied-indicator" role="img" aria-label={satisfactionLabel} title={`${satisfactionLabel}. מקצועות צמודים ותנאי רישום נוספים אינם נבדקים.`}><Check size={15} aria-hidden="true"/></span>}
       <Handle type="target" position={Position.Right}/>
       <Handle type="source" position={Position.Left}/>
@@ -127,7 +131,7 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
       <div className="node-name">{course?.name ?? 'קורס ללא פרטים במאגר'}</div>
       <div className="node-meta"><span className="node-faculty-label" title={course?.faculties?.length?course.faculties.join(' · '):course?.faculty}>{appearance.label}</span>{course?.credits !== undefined && <span>{course.credits} נק׳</span>}</div>
       {explorer.academicStatuses?.has(item.courseId)&&<button className="tree-academic-badge nodrag nopan" title="תכנון סמסטר ומצב אקדמי" onClick={e=>{e.stopPropagation();close();explorer.onAcademicCourse?.(item.courseId);}}>{explorer.academicStatuses.get(item.courseId)}</button>}<div className="node-bottom">
-        <button className="node-info nodrag nopan" aria-label={`הצגת קדמים של ${course?.name ?? item.courseId}`} aria-expanded={open} onClick={() => { if (open && panelHeld) close(); else { setPanelHeld(true); showPanel(); } }}><Info size={13}/><span>{requirements.length ? `${requirements.length} קדמים ישירים` : course?.requirementsStatus === 'none' ? 'לא תועדו קדמים' : 'פרטי קדמים'}</span></button>
+        <button className="node-info nodrag nopan" aria-label={`הצגת קדמים של ${course?.name ?? item.courseId}`} aria-expanded={open} onClick={() => { if (open && panelHeld) close(); else { setPanelHeld(true); showPanel(true); } }}><Info size={13}/><span>{requirements.length ? `${requirements.length} קדמים ישירים` : course?.requirementsStatus === 'none' ? 'לא תועדו קדמים' : 'פרטי קדמים'}</span></button>
         <div className="node-controls"><button className={`mark-button nodrag nopan ${marked?'is-marked':''}`} aria-label={`סימון אישי של ${item.courseId}`} aria-pressed={marked} title={marked?'ביטול סימון אישי':'סימון אישי — אינו אישור השלמה'} onPointerDown={event=>event.stopPropagation()} onClick={event=>{event.stopPropagation();close();explorer.toggleMarked(item.courseId);}}><Check size={15}/></button>
         {(visibleChildren.length > 0 || (expanded && children.length > 0)) && !item.missing ? <button className={`expand-button nodrag nopan ${expanded ? 'is-expanded' : ''}`} aria-label={`${expanded ? 'כיווץ' : 'הרחבת'} קורסי המשך של ${course?.name ?? item.courseId}`} aria-expanded={expanded} onClick={() => explorer.toggleForward(id)}>{expanded ? <Minus size={15}/> : <Plus size={15}/>}<span>{visibleChildren.length}</span></button> : <span className="leaf-label">{hiddenChildren ? `${hiddenChildren} המשכים מוסתרים` : 'סוף הענף'}</span>}</div>
       </div>

@@ -24,7 +24,7 @@ export default function PlannerCourseDialog({courseId,entry,index,store,destinat
  const add=(where:string,status:AcademicStatus)=>{
   if(!compatibleLocation(status,where,state.semesters)){setError('בחרו מיקום מתאים למצב האקדמי.');return;}
 
-  if(state.entries.some(e=>(resolveCourseId(e.courseId,index)??e.courseId)===id&&e.location===where&&e.status===status)){setError('הקורס כבר נמצא ביעד הזה. אפשר לערוך את הרשומה הקיימת.');return;}
+  if(!state.semesters.some(s=>s.id===where)&&!rule&&state.entries.some(e=>!e.archived&&(resolveCourseId(e.courseId,index)??e.courseId)===id&&e.location===where&&e.status===status)){setError('הקורס כבר נמצא ביעד הזה. אפשר לערוך את הרשומה הקיימת.');return;}
   if(['completed','failed','exempt-zero','exempt-credit'].includes(status)&&grade!==''&&(!Number.isFinite(Number(grade))||Number(grade)<0||Number(grade)>100)){setError('הציון צריך להיות מספר בין 0 ל־100.');return;}
   if(['completed','exempt-credit'].includes(status)&&credits!==''&&(!Number.isFinite(Number(credits))||Number(credits)<0||Number(credits)>100)){setError('הניקוד צריך להיות מספר בין 0 ל־100.');return;}
   const row:AcademicEntry={id:newId(),courseId:id,quantity,location:where,status,...(status==='exempt-zero'?{credits:0}:['completed','exempt-credit'].includes(status)&&credits!==''?{credits:Number(credits)}:{}),...(['completed','failed','exempt-zero','exempt-credit'].includes(status)&&grade!==''?{grade:Number(grade)}:{})};

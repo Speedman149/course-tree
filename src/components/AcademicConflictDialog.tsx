@@ -1,0 +1,22 @@
+import {useMemo,useState} from 'react';
+import ImportDialog from './ImportDialog';
+import {STATUS_LABELS,entryCourse,exemption,semesterLabel,type AcademicEntry,type AcademicState} from '../lib/academic';
+import {gradeWeight} from '../lib/academic-average';
+import type {CourseIndex} from '../lib/graph';
+import type {PlacementConflict} from '../lib/academic-conflicts';
+import {downloadPlan,planEnvelope} from '../lib/planner-transfer';
+const plannerStyles=new URL('../planner.css',import.meta.url).href;
+interface Props {previous:AcademicState;candidate:AcademicState;conflicts:readonly PlacementConflict[];index:CourseIndex;existing?:boolean;onClose:()=>void;onConfirm:(choices:ReadonlyMap<string,string>)=>unknown;error?:string}
+export default function AcademicConflictDialog({previous,candidate,conflicts,index,existing=false,onClose,onConfirm,error}:Props){
+ const [choices,setChoices]=useState(()=>new Map(conflicts.map(c=>[c.key,c.incomingIds.at(-1)??c.rows[0].id]))),single=!existing&&conflicts.length===1&&conflicts[0].incomingIds.length===1&&conflicts[0].existingIds.length===1;
+ const selectedId=(c:PlacementConflict)=>c.rows.some(e=>e.id===choices.get(c.key))?choices.get(c.key)!:c.incomingIds.at(-1)??c.rows[0].id;
+ const previousEntries=useMemo(()=>new Map(previous.entries.map(e=>[e.id,e])),[previous]),previousLabels=useMemo(()=>new Map(previous.semesters.map(s=>[s.id,semesterLabel(s)])),[previous]),targetLabels=useMemo(()=>new Map(candidate.semesters.map(s=>[s.id,semesterLabel(s)])),[candidate]);
+ const row=(e:AcademicEntry)=>{const original=previousEntries.get(e.id),oldLocation=original&&original.location!==e.location?previousLabels.get(original.location)??({'wishlist':'רשימת משאלות','exemptions':'רשימת פטורים','unassigned':'ללא סמסטר'} as Record<string,string>)[original.location]:undefined,course=entryCourse(e,index),weight=gradeWeight(e,index,true);return <><strong>{course?.name??'קורס שאינו במאגר'}</strong><bdi>{course?.id??e.courseId}</bdi><span>{STATUS_LABELS[e.status]}</span><span>ציון: <bdi>{e.grade??'—'}</bdi></span><span>נק״ז למופע: <bdi>{e.credits??course?.credits??'—'}</bdi>{weight!==undefined&&<> · משקל ציון: <bdi>{weight}</bdi></>}</span>{exemption(e)&&<span>פטור מוכר; {e.status==='exempt-zero'?'ללא ניקוד':'עם ניקוד'}</span>}{(e.attemptSemester??e.sourceSemester)&&<span>סמסטר ניסיון: {semesterLabel({id:'attempt',...(e.attemptSemester??e.sourceSemester)!})}</span>}{e.sourceSemester&&e.attemptSemester&&<span>סמסטר במקור הייבוא: {semesterLabel({id:'source',...e.sourceSemester})}</span>}{e.quantity>1&&<span>כמות שמורה: {e.quantity}</span>}{oldLocation&&<span>מיקום קודם: {oldLocation}</span>}{e.groupId&&<span>שיוך: {e.groupId}</span>}{e.waivesPrerequisites!==undefined&&<span>נתון הכרה שמור: {e.waivesPrerequisites?'כן':'לא'}</span>}</>;};
+ const confirm=()=>onConfirm(new Map(conflicts.map(c=>[c.key,single?c.incomingIds[0]:selectedId(c)])));
+ return <ImportDialog title={existing?'בדיקת רשומות כפולות':'קורס זה כבר קיים בסמסטר'} closeLabel="סגירת בדיקת הכפילויות" onClose={onClose} footer={<div className="cheesefork-footer-actions"><button onClick={onClose}>ביטול</button>{single&&<button onClick={onClose}>שמירת הקורס הקיים</button>}<button className="cheesefork-primary" onClick={confirm}>{single?'החלפה בקורס החדש':'אישור הבחירות'}</button></div>}>
+ <link rel="stylesheet" href={plannerStyles} precedence="planner"/><p>בחרו רשומה אחת להצגה בכל סמסטר. קורסים בסמסטרים אחרים ובאפשרויות אחרות מותרים.</p><p className="planner-warning">רשומות שיוחלפו יישמרו בהיסטוריה לשחזור עם הציונים, הפטורים והניקוד שלהן. הן לא ייכללו בחישובים עד להחזרה מפורשת. אפשר לבטל את כל הפעולה.</p>
+ <div className="academic-conflicts">{conflicts.map(c=><fieldset key={c.key}><legend>{targetLabels.get(c.location)}</legend><div className="academic-conflict-options">{c.rows.map(e=><label key={e.id} className="academic-conflict-record"><span>{!single&&<input type="radio" name={'conflict-'+c.key} aria-label={`בחירת רשומה ${e.id}`} checked={selectedId(c)===e.id} onChange={()=>setChoices(old=>new Map(old).set(c.key,e.id))}/> }{c.existingIds.includes(e.id)?'הרשומה הקיימת':'הרשומה החדשה / המועברת'}</span>{row(e)}</label>)}</div></fieldset>)}</div>
+ <button className="planner-inline-button" onClick={()=>downloadPlan(JSON.stringify(planEnvelope(previous,'','backup'),null,2),'branchquest-before-conflict-resolution.json')}>הורדת גיבוי אישי לפני הבחירה</button>
+ {error&&<p role="alert" className="planner-warning">{error}</p>}
+ </ImportDialog>;
+}
