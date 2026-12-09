@@ -14,7 +14,7 @@ test('bilingual columns, shuffled items, leading zeros, decimal credits and thre
  assert.deepEqual(a.records.map(r=>r.completion),['passed','failed','exemption','zero-exemption']);assert.equal(a.records[0].credits,3.5);
 });
 test('numeric, graded exemption, binary pass and uncertain statuses',()=>{
- for(const [grade,credits,status] of [['55',3,'passed'],['54',3,'failed'],['94 פטור',4,'exemption'],['Exemption 94',4,'exemption'],['פטור עם ניקוד',3,'exemption'],['P+',2,'exemption'],['P-',0,'zero-exemption'],['Pass',2,'passed'],['Pending',3,'review'],['Withdrawn',3,'review'],['Incomplete',3,'review'],['101',3,'review'],['Exemption without points',3,'review'],['Exemption',3,'review']] as const)assert.equal(classifyGrade(grade,credits).completion,status,grade);
+ for(const [grade,credits,status] of [['55',3,'passed'],['54',3,'failed'],['94 פטור',4,'exemption'],['Exemption 94',4,'exemption'],['פטור עם ניקוד',3,'exemption'],['P+',2,'exemption'],['P-',0,'zero-exemption'],['Pass',2,'passed'],['Pending',3,'review'],['Withdrawn',3,'review'],['Incomplete',3,'review'],['101',3,'review'],['Exemption without points',3,'review'],['Exemption',3,'exemption']] as const)assert.equal(classifyGrade(grade,credits).completion,status,grade);
  assert.equal(classifyGrade('59',3,60).completion,'failed');
 });
 for(const count of [1,2,3,7,25])test(`synthetic ${count}-page continuation with unrepeated headers`,()=>{

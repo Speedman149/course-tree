@@ -120,20 +120,24 @@ export function restoreDirectConnections(hidden: ReadonlySet<string>, source: st
   return new Set([...hidden].filter(id => parseConnectionId(id)?.source !== source));
 }
 
-/** Resolve exact IDs and only unambiguous source aliases/leading-zero forms. */
+interface AliasLookup {size:number;ids:Map<string,string|null>}
+const aliasLookups=new WeakMap<CourseIndex,AliasLookup>();
+/** Course indexes are immutable per dataset. Resolve only unambiguous aliases in O(1).
+ * Exact source IDs always win; a different dataset/index gets a separate lookup. */
 export function resolveCourseId(query: string, index: CourseIndex): string | null {
   if (typeof query !== 'string' || query.length > 64) return null;
-  const trimmed = query.trim();
-  if (index.has(trimmed)) return trimmed;
-  if (!/^\d+$/.test(trimmed)) return null;
-  const normalized = trimmed.replace(/^0+(?=\d)/, '');
-  let result: string | null = null;
-  for (const [id, course] of index) {
-    if (![id, ...(course.aliases ?? [])].some(value => value.replace(/^0+(?=\d)/, '') === normalized)) continue;
-    if (result !== null) return null;
-    result = id;
+  const trimmed=query.trim();
+  if(index.has(trimmed))return trimmed;
+  if(!/^\d+$/.test(trimmed))return null;
+  let lookup=aliasLookups.get(index);
+  if(!lookup||lookup.size!==index.size){
+    const ids=new Map<string,string|null>();
+    for(const [id,course] of index)for(const value of new Set([id,...(course.aliases??[])].map(v=>v.replace(/^0+(?=\d)/,'')))){
+      if(!ids.has(value))ids.set(value,id);else if(ids.get(value)!==id)ids.set(value,null);
+    }
+    lookup={size:index.size,ids};aliasLookups.set(index,lookup);
   }
-  return result;
+  return lookup.ids.get(trimmed.replace(/^0+(?=\d)/,''))??null;
 }
 
 interface CycleCache { dependents: DependentsIndex; ids: Set<string> }

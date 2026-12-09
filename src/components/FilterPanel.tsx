@@ -18,6 +18,7 @@ interface Props {
   catalogFaculty:string;onCatalogFacultyChange:(id:string)=>void;
   courses: ReadonlyMap<string, Course>;
   onCourseSelect: (course: Course) => void;
+  courseSelectionTarget?:'tree'|'planner';
   onClose: () => void;
   onMandatoryImport: () => void;
 }
@@ -29,7 +30,7 @@ const categoryNames: Record<ProgramCategory, string> = {
 const programTitle = (catalog: DegreeCatalog) => catalog.track && !catalog.officialName.includes(catalog.track) ? `${catalog.officialName} — ${catalog.track}` : catalog.officialName;
 const coverageLabel = (catalog: DegreeCatalog) => catalog.coverage.status === 'inventory-only' ? 'תכנית מתועדת — תכנית הלימודים טרם אומתה' : catalog.coverage.status === 'partial' ? 'מידע חלקי — ראו פרטים' : 'רשימות מפורשות מאומתות';
 
-export default function FilterPanel({ faculties, selected, onFacultiesChange, catalogs, catalogError, activeCatalog, onCatalogChange, tab, onTabChange:setTab, year, onYearChange:setYear, catalogFaculty, onCatalogFacultyChange:setCatalogFaculty, courses, onCourseSelect, onClose, onMandatoryImport }: Props) {
+export default function FilterPanel({ faculties, selected, onFacultiesChange, catalogs, catalogError, activeCatalog, onCatalogChange, tab, onTabChange:setTab, year, onYearChange:setYear, catalogFaculty, onCatalogFacultyChange:setCatalogFaculty, courses, onCourseSelect, onClose, onMandatoryImport,courseSelectionTarget='tree' }: Props) {
   const [query, setQuery] = useState('');
   const [facultyQuery, setFacultyQuery] = useState('');
   const yearInitialized = useRef(!!activeCatalog || !!catalogs);
@@ -103,7 +104,7 @@ export default function FilterPanel({ faculties, selected, onFacultiesChange, ca
             })}</div>
             {catalogOptions.length === 0 && <p className="filter-empty">לא נמצאו תארים בסינון הזה. נסו שנה או פקולטה אחרת.</p>}
             {activeCatalog && activeCatalog.coverage.status !== 'inventory-only' && <button type="button" className="mandatory-course-action" onClick={onMandatoryImport}><ListPlus size={16}/>הוסף קורסי חובה לעץ</button>}
-            {activeCatalog && <CatalogDetails catalog={activeCatalog} dataset={catalogs} courses={courses} onCourseSelect={course => { onCourseSelect(course); onClose(); }}/>}
+            {activeCatalog && <CatalogDetails courseSelectionTarget={courseSelectionTarget} catalog={activeCatalog} dataset={catalogs} courses={courses} onCourseSelect={course => { onCourseSelect(course); onClose(); }}/>}
           </> : <p className="filter-warning">{catalogError ? 'מאגר התארים לא נטען. סינון הפקולטות והמפה הכללית זמינים.' : 'טוענים את מאגר התארים…'}</p>}
         </div>}
       </div>
@@ -112,7 +113,7 @@ export default function FilterPanel({ faculties, selected, onFacultiesChange, ca
   </div>;
 }
 
-function CatalogDetails({ catalog, dataset, courses, onCourseSelect }: { catalog: DegreeCatalog; dataset: CatalogDataset; courses: ReadonlyMap<string, Course>; onCourseSelect: (course: Course) => void }) {
+function CatalogDetails({ catalog, dataset, courses, onCourseSelect,courseSelectionTarget='tree' }: {courseSelectionTarget?:'tree'|'planner'; catalog: DegreeCatalog; dataset: CatalogDataset; courses: ReadonlyMap<string, Course>; onCourseSelect: (course: Course) => void }) {
   const [courseQuery, setCourseQuery] = useState('');
   useEffect(() => setCourseQuery(''), [catalog.id]);
   const eligibleCourses = useMemo(() => catalog.coverage.status === 'inventory-only' ? [] : [...courses.values()].filter(course => getCatalogRoles(course.id, catalog, courses).length > 0).sort((a, b) => a.id.localeCompare(b.id)), [catalog, courses]);
@@ -128,7 +129,7 @@ function CatalogDetails({ catalog, dataset, courses, onCourseSelect }: { catalog
     {catalog.coverage.notes.map((note, i) => <p className="catalog-note" key={i}>{note}</p>)}
     {(catalog.coverage.mandatoryComplete !== undefined || catalog.coverage.electivesComplete !== undefined) && <p className="catalog-note">חובה: {catalog.coverage.mandatoryComplete ? 'יובאה במלואה' : 'טרם הושלמה'} · בחירה: {catalog.coverage.electivesComplete ? 'יובאה במלואה' : 'טרם הושלמה'}{catalog.coverage.visuallyVerified ? ' · טבלאות נבדקו חזותית' : ''}</p>}
     {catalog.coverage.status !== 'inventory-only' && <>
-      <details className="program-course-browser" open><summary>קורסים בתכנית הזו <span>{eligibleCourses.length}</span></summary><p className="catalog-note">כל הקורסים הידועים ברשימות ובכללים שניתן לבדוק, ללא תלות בפקולטות המסומנות או בהגעה אליהם מהקורס הנבחר. בחירת קורס פותחת עבורו עץ חדש.</p><label className="filter-search"><Search size={15}/><input aria-label="חיפוש קורסים בתכנית" placeholder="מספר או שם קורס…" value={courseQuery} onChange={event => setCourseQuery(event.target.value)}/></label><p className="catalog-result-count">{matchingCourses.length} קורסים נמצאו</p><div className="program-courses" role="list" aria-label="קורסים בתכנית">{matchingCourses.map(course => <div className="program-course-row" key={course.id} role="listitem"><button aria-label={`בחירת ${course.id} לעץ חדש`} onClick={() => onCourseSelect(course)}><span dir="ltr">{course.id}</span><strong>{course.name}</strong><small>{course.credits !== undefined ? `${course.credits} נק׳ · ` : ''}{explicitIds.has(course.id) ? 'רשימה מפורשת' : 'לפי כלל זכאות מתועד'}</small></button><a href={officialSourceURL(course.source.url)} target="_blank" rel="noopener noreferrer" aria-label={`מידע רשמי על ${course.id}`} title="מידע רשמי על הקורס"><ExternalLink size={13}/></a></div>)}</div>{matchingCourses.length === 0 && <p className="filter-empty">אין קורסים התואמים לחיפוש ברשימות המיובאות.</p>}</details>
+      <details className="program-course-browser" open><summary>קורסים בתכנית הזו <span>{eligibleCourses.length}</span></summary><p className="catalog-note">כל הקורסים הידועים ברשימות ובכללים שניתן לבדוק, ללא תלות בפקולטות המסומנות או בהגעה אליהם מהקורס הנבחר. {courseSelectionTarget==='planner'?'בחירת קורס מציגה פרטים ויעד להוספה לתכנון.':'בחירת קורס פותחת עבורו עץ חדש.'}</p><label className="filter-search"><Search size={15}/><input aria-label="חיפוש קורסים בתכנית" placeholder="מספר או שם קורס…" value={courseQuery} onChange={event => setCourseQuery(event.target.value)}/></label><p className="catalog-result-count">{matchingCourses.length} קורסים נמצאו</p><div className="program-courses" role="list" aria-label="קורסים בתכנית">{matchingCourses.map(course => <div className="program-course-row" key={course.id} role="listitem"><button aria-label={courseSelectionTarget==='planner'?`פרטי ${course.id} בתכנון`:`בחירת ${course.id} לעץ חדש`} onClick={() => onCourseSelect(course)}><span dir="ltr">{course.id}</span><strong>{course.name}</strong><small>{course.credits !== undefined ? `${course.credits} נק׳ · ` : ''}{explicitIds.has(course.id) ? 'רשימה מפורשת' : 'לפי כלל זכאות מתועד'}</small></button><a href={officialSourceURL(course.source.url)} target="_blank" rel="noopener noreferrer" aria-label={`מידע רשמי על ${course.id}`} title="מידע רשמי על הקורס"><ExternalLink size={13}/></a></div>)}</div>{matchingCourses.length === 0 && <p className="filter-empty">אין קורסים התואמים לחיפוש ברשימות המיובאות.</p>}</details>
       <details><summary>חובה מפורשת <span>{catalog.mandatoryCourseIds.length}</span></summary>{list(catalog.mandatoryCourseIds, catalog.sourceRefs)}</details>
       {catalog.electiveGroups.map(group => <details key={group.id}><summary>{group.name}<span>{group.courseIds.length}{group.rules.some(r => r.automatic) ? ' + כלל' : ''}</span></summary>{group.creditsMin !== undefined && <p>מינימום {group.creditsMin} נקודות, בכפוף לתנאי הקבוצה.</p>}{group.minimumCourses !== undefined && <p>לפחות {group.minimumCourses} קורסים.</p>}{group.maximumCredits !== undefined && <p>לכל היותר {group.maximumCredits} נקודות.</p>}{group.requiredCourseIds?.length ? <p>קורסים מחייבים בתוך הקבוצה: {group.requiredCourseIds.join(', ')}</p> : null}{group.conditions.map((condition, i) => <p key={i}>{condition}</p>)}{group.rules.map(rule => <p className="catalog-rule" key={rule.id}>{rule.description}{!rule.automatic && ' · כלל פתוח: אינו מוסיף קורסים אוטומטית למסנן.'}{rule.sourceUrls?.map(url => <a className="catalog-source" key={url} href={officialSourceURL(url)} target="_blank" rel="noopener noreferrer">פרסום רשמי נוסף<ExternalLink size={11}/></a>)}</p>)}{list(group.courseIds, group.sourceRefs)}{group.sourceRefs.map((ref, i) => <a className="catalog-source" href={sourceLink(ref)} key={i} target="_blank" rel="noopener noreferrer">מקור רשמי · {pageLabel(ref)}<ExternalLink size={11}/></a>)}</details>)}
     </>}

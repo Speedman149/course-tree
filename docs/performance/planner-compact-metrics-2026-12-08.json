@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "timezone": "Asia/Jerusalem",
+  "branch": "feature/degree-planner-ux-sharing",
+  "baseCommit": "4cfe92504783869f63dff1ad073a1005c555fdbb",
+  "urlLengths": [
+    {
+      "name": "8 courses / 4 semesters",
+      "before": 2628,
+      "beforeFits": true,
+      "after": 171,
+      "reductionPercent": 93.5
+    },
+    {
+      "name": "20 courses / 4 semesters",
+      "before": 5028,
+      "beforeFits": true,
+      "after": 279,
+      "reductionPercent": 94.5
+    },
+    {
+      "name": "40 courses / 6 semesters",
+      "before": 9268,
+      "beforeFits": false,
+      "after": 471,
+      "reductionPercent": 94.9
+    },
+    {
+      "name": "60 courses / 8 semesters",
+      "before": 13508,
+      "beforeFits": false,
+      "after": 663,
+      "reductionPercent": 95.1
+    },
+    {
+      "name": "complex: empty, names, inactive alternative and quantity",
+      "before": 3207,
+      "beforeFits": true,
+      "after": 351,
+      "reductionPercent": 89.1
+    }
+  ],
+  "sharing": {
+    "newFormatVersion": 2,
+    "legacyBase64LinksSupported": true,
+    "privateJSONEnvelopeVersion": 1,
+    "fragmentLimit": 6000,
+    "fileLimitBytes": 1000000,
+    "gradesOrProvenanceIncluded": false
+  },
+  "verification": {
+    "unitTests": 487,
+    "productionBuild": true,
+    "previewBuild": true,
+    "typeScript": true,
+    "seoPublicPages": 4,
+    "privatePreviewChecks": true,
+    "existingChromiumRegressions": 184,
+    "existingRegressionNote": "178 initial passes plus six cases passed in an eight-case targeted rerun; four initial trace directory collisions and two obsolete expectations were resolved.",
+    "newChromiumCases": 17,
+    "newWebkitCases": 17,
+    "chromiumLargePlanDragCases": 2,
+    "webkitLargePlanDragCases": 1,
+    "renderedContrastStates": 16,
+    "renderedContrastFailures": 0,
+    "screenshotsVisuallyInspected": 6,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1440,
+      390
+    ],
+    "mobileEmulation": true,
+    "physicalDevicesTested": false
+  },
+  "performance": {
+    "environment": "WSL Ubuntu, Node 22.23.3; local headless browsers",
+    "microbenchmarks": [
+      {
+        "name": "60-course compact encode and decode",
+        "samples": 100,
+        "medianMs": 0.355,
+        "p95Ms": 0.799,
+        "maxMs": 4.934
+      },
+      {
+        "name": "124-record cumulative average",
+        "samples": 100,
+        "medianMs": 0.227,
+        "p95Ms": 0.348,
+        "maxMs": 0.808
+      },
+      {
+        "name": "3000-record cumulative average",
+        "samples": 100,
+        "medianMs": 1.974,
+        "p95Ms": 3.564,
+        "maxMs": 3.981
+      }
+    ],
+    "protectedExistingUserFilesUnchanged": true,
+    "dependenciesUnchanged": true,
+    "chromiumDrag": [
+      {
+        "touch": false,
+        "frames": 386,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "maxMs": 83.39999999999964,
+        "writes": 1
+      },
+      {
+        "touch": true,
+        "frames": 518,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.700000000000728,
+        "maxMs": 99.89999999999964,
+        "writes": 1
+      }
+    ],
+    "webkitDrag": [
+      {
+        "touch": false,
+        "frames": 114,
+        "medianMs": 120,
+        "p95Ms": 262,
+        "maxMs": 367,
+        "writes": 1
+      }
+    ],
+    "menuAcademicWrites": 0,
+    "bulkCompletionAcademicWrites": 1,
+    "unchangedTranscriptReimportAcademicWrites": 0,
+    "dragAcademicWritesBeforeDrop": 0,
+    "averageMemoizedBy": [
+      "academic state",
+      "course index"
+    ],
+    "notes": [
+      "Warmed local Node microbenchmarks, 100 samples; not device guarantees.",
+      "18-semester real-data drag fixture, approximately 120 courses.",
+      "Headless WebKit remains slower under stress; historical local runs also showed substantial slowdown."
+    ]
+  },
+  "noNewDependencies": true,
+  "protectedExistingUserFilesUnchanged": true,
+  "currentUpdate": {
+    "delivery": "User requested commit and push to the existing branch after verification.",
+    "branch": "feature/degree-planner-ux-sharing",
+    "manualDeployment": false
+  },
+  "averageFollowUp": {
+    "date": "2026-12-08",
+    "policy": "Local cumulative and exemption estimates include graded positive-credit exemptions; semester policy unchanged. Inactive placements excluded. Awarded override, otherwise existing catalog default for credit exemptions. Zero-credit and ungraded exemptions excluded.",
+    "unitTests": 499,
+    "newUnitRegressions": 12,
+    "chromiumCases": 69,
+    "webkitCases": 7,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1440,
+      390
+    ],
+    "newRenderedContrastStates": 4,
+    "newRenderedContrastFailures": 0,
+    "screenshotsVisuallyInspected": 2,
+    "bothEstimatesMemoizedTogether": true,
+    "localMicrobenchmarks": [
+      {
+        "name": "124 records",
+        "samples": 100,
+        "medianMs": 0.179,
+        "p95Ms": 1.425
+      },
+      {
+        "name": "3000 records",
+        "samples": 100,
+        "medianMs": 3.044,
+        "p95Ms": 6.086
+      }
+    ],
+    "sharingAndAnalyticsUnchanged": true,
+    "degreeCreditCalculationsUnchanged": true,
+    "protectedUserFilesUnchanged": true,
+    "dependenciesUnchanged": true,
+    "deployed": false
+  }
+}

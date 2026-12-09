@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "timezone": "Asia/Jerusalem",
+  "branch": "feature/degree-planner-ux-sharing",
+  "baseCommit": "10fafa6dcf99cf35b229a7f19603b8cb688cb35c",
+  "formats": {
+    "newLinks": 3,
+    "oldCompactLinksSupported": 2,
+    "legacyBase64Supported": true,
+    "newPublicFiles": 2,
+    "privateBackups": 1,
+    "fragmentLimitCharacters": 6000,
+    "fileLimitBytes": 1000000,
+    "semesterLimit": 64,
+    "academicRecordLimit": 3000,
+    "publicRepresentationLimit": 6000
+  },
+  "urlSizes": {
+    "sizes": [
+      {
+        "name": "8 courses / 4 semesters",
+        "legacyBase64URL": 2628,
+        "previousCompactV2URL": 171,
+        "currentCompactV3URL": 171
+      },
+      {
+        "name": "20 courses / 4 semesters",
+        "legacyBase64URL": 5028,
+        "previousCompactV2URL": 279,
+        "currentCompactV3URL": 279
+      },
+      {
+        "name": "40 courses / 6 semesters",
+        "legacyBase64URL": 9268,
+        "previousCompactV2URL": 471,
+        "currentCompactV3URL": 471
+      },
+      {
+        "name": "60 courses / 8 semesters",
+        "legacyBase64URL": 13508,
+        "previousCompactV2URL": 663,
+        "currentCompactV3URL": 663
+      },
+      {
+        "name": "complex: empty, names, inactive alternative and quantity",
+        "legacyBase64URL": 3207,
+        "previousCompactV2URL": 351,
+        "currentCompactV3URL": 351
+      }
+    ],
+    "selections": [
+      {
+        "name": "60 courses plus 5 wishlist and 3 exemptions",
+        "urlCharacters": 742,
+        "publicFileBytes": 7025
+      },
+      {
+        "name": "one selected semester",
+        "urlCharacters": 153,
+        "publicFileBytes": 1159
+      },
+      {
+        "name": "wishlist only (5 courses)",
+        "urlCharacters": 116,
+        "publicFileBytes": 534
+      },
+      {
+        "name": "exemptions only (3 courses)",
+        "urlCharacters": 101,
+        "publicFileBytes": 508
+      }
+    ]
+  },
+  "verification": {
+    "unitTests": 539,
+    "newSharingUnitRegressions": 40,
+    "existingChromiumRegressions": 205,
+    "newChromiumSharingCases": 28,
+    "newChromiumExplorerCases": 2,
+    "chromiumDragCases": 2,
+    "distinctSelectedChromiumCases": 237,
+    "newWebkitSharingCases": 28,
+    "webkitTreeCases": 4,
+    "webkitDragCases": 1,
+    "distinctSelectedWebkitCases": 33,
+    "executionNote": "205-case broad run: 200 initial passes; four old catalog-copy sentence checks passed after restoring explicit copy, and one search regression passed after the hover fix. Eighteen focused sharing checks passed (nine cases repeated twice). The final 26-case sharing suite passed in each engine, plus two 320px boundary cases per engine. Final tree suites passed 10 Chromium and four WebKit cases.",
+    "typeScriptAndProductionBuild": true,
+    "seoPublicPages": 4,
+    "privatePreviewChecks": true,
+    "renderedContrastStateThemeWidthCombinations": 20,
+    "renderedContrastExecutions": 40,
+    "renderedContrastFailures": 0,
+    "screenshotsVisuallyInspected": 10,
+    "widths": [
+      320,
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "physicalDevicesTested": false
+  },
+  "performance": {
+    "microbenchmarks": {
+      "environment": "WSL Ubuntu, Node 22.23.3, warmed local samples; browser suites idle",
+      "existingRecords": 2800,
+      "publicCourses": 3318,
+      "results": [
+        {
+          "name": "120-course mixed share encode and decode",
+          "samples": 60,
+          "medianMs": 0.574,
+          "p95Ms": 1.264,
+          "maxMs": 8.917
+        },
+        {
+          "name": "120-course mixed import preview into empty planner",
+          "samples": 60,
+          "medianMs": 0.549,
+          "p95Ms": 0.801,
+          "maxMs": 1.196
+        },
+        {
+          "name": "120-course mixed import preview with 2800 existing records",
+          "samples": 60,
+          "medianMs": 11.44,
+          "p95Ms": 19.345,
+          "maxMs": 20.869
+        }
+      ],
+      "largeResult": {
+        "records": 2915,
+        "plannedAdded": 85,
+        "wishlistAdded": 20,
+        "exemptionsAdded": 10
+      },
+      "urlCharacters": 1241
+    },
+    "realBrowserChromium": [
+      {
+        "confirmationToPlannerMs": 1147,
+        "urlCharacters": 1239
+      }
+    ],
+    "realBrowserWebkit": [
+      {
+        "confirmationToPlannerMs": 1376,
+        "urlCharacters": 1239
+      }
+    ],
+    "chromiumDrag": [
+      {
+        "touch": false,
+        "frames": 409,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 33.30000000000018,
+        "maxMs": 66.60000000000036,
+        "writes": 1
+      },
+      {
+        "touch": true,
+        "frames": 510,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.800000000000182,
+        "maxMs": 83.39999999999964,
+        "writes": 1
+      }
+    ],
+    "webkitDrag": [
+      {
+        "touch": false,
+        "frames": 82,
+        "medianMs": 181,
+        "p95Ms": 233,
+        "maxMs": 339,
+        "writes": 1
+      }
+    ],
+    "importAcademicWrites": 1,
+    "importUndoFrames": 1,
+    "configurationAcademicWrites": 0,
+    "dragAcademicWritesBeforeDrop": 0,
+    "dragAcademicWritesAfterDrop": 1,
+    "note": "Local headless/Node measurements, not device performance guarantees. WebKit drag is correct but slow in the local stress environment."
+  },
+  "preservation": {
+    "protectedExistingUserFiles": 8,
+    "protectedExistingUserFilesUnchanged": true,
+    "dependenciesUnchanged": true,
+    "academicModelAndCreditAverageTranscriptModulesUnchanged": true,
+    "treeAndCatalogPreferencesPreserved": true,
+    "publicGradesAndCreditOverridesExcluded": true,
+    "publicSavedIDsExcluded": true
+  },
+  "delivery": {
+    "committed": false,
+    "pushed": false,
+    "merged": false,
+    "deployed": false
+  }
+}

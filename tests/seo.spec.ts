@@ -14,7 +14,7 @@ async function primaryDomain(page:Page){
   await route.fulfill({response});
  });
 }
-for(const route of ['tree','about','feedback'] as const)test(`public ${route} metadata and meaningful content exist without JavaScript`,async({browser,baseURL},info)=>{
+for(const route of ['tree','planner','about','feedback'] as const)test(`public ${route} metadata and meaningful content exist without JavaScript`,async({browser,baseURL},info)=>{
  const context=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:320,height:720}});const page=await context.newPage();
  const response=await page.goto(PUBLIC_PAGES[route].path);expect(response?.status()).toBe(200);
  await expect(page).toHaveTitle(PUBLIC_PAGES[route].title);await expect(page.locator('html')).toHaveAttribute('lang','he');await expect(page.locator('html')).toHaveAttribute('dir','rtl');
@@ -29,7 +29,7 @@ for(const route of ['tree','about','feedback'] as const)test(`public ${route} me
  await page.screenshot({path:info.outputPath(`static-${route}-320.png`),fullPage:true});await context.close();
 });
 test('production pages allow Googlebot and non-primary hosts receive noindex headers',async({request})=>{
- for(const path of ['/','/about','/feedback']){
+ for(const path of ['/','/planner','/about','/feedback']){
   const response=await request.get(path,{headers:{host:'branchquest.app','user-agent':'Googlebot'}});expect(response.status()).toBe(200);expect(response.headers()['x-robots-tag']).toBeUndefined();expect(await response.text()).toContain('name="robots" content="index,follow,max-image-preview:large"');
   for(const host of ['branchquest-git-test.vercel.app','staging.branchquest.app','localhost','branchquestXapp','branchquest.app.evil.example']){
    const preview=await request.get(path,{headers:{host}});expect(preview.status()).toBe(200);expect(preview.headers()['x-robots-tag']).toContain('noindex');
@@ -38,7 +38,7 @@ test('production pages allow Googlebot and non-primary hosts receive noindex hea
 });
 test('sitemap, robots, sharing image and real 404 responses are served correctly',async({request,page})=>{
  const sitemap=await request.get('/sitemap.xml');expect(sitemap.status()).toBe(200);expect(sitemap.headers()['content-type']).toContain('application/xml');
- const urls=[...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);expect(urls).toEqual(['https://branchquest.app/','https://branchquest.app/about','https://branchquest.app/feedback']);
+ const urls=[...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);expect(urls).toEqual(['https://branchquest.app/','https://branchquest.app/planner','https://branchquest.app/about','https://branchquest.app/feedback']);
  const robots=await request.get('/robots.txt');expect(robots.status()).toBe(200);expect(await robots.text()).toContain('Allow: /');expect(await robots.text()).toContain('Sitemap: https://branchquest.app/sitemap.xml');
  const image=await request.get('/og-image.png');expect(image.status()).toBe(200);expect(image.headers()['content-type']).toContain('image/png');const bytes=await image.body();expect(bytes.readUInt32BE(16)).toBe(1200);expect(bytes.readUInt32BE(20)).toBe(630);
  const missing=await page.goto('/missing-public-page');expect(missing?.status()).toBe(404);await expect(page.getByRole('heading',{name:'העמוד לא נמצא'})).toBeVisible();await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow');await expect(page.locator('script[type="module"]')).toHaveCount(0);await expect(page.locator('.react-flow')).toHaveCount(0);

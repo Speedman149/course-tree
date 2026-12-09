@@ -1,0 +1,3 @@
+import type {ReactNode} from 'react';
+import ThemeToggle from './ThemeToggle';
+export default function SharedPreviewShell({children}:{children?:ReactNode}){return <div className="shared-preview" dir="rtl"><header className="shared-preview-brand"><a className="about-brand" href="/" dir="ltr">BranchQuest<span>.</span></a><div className="about-header-actions"><ThemeToggle/><a className="about-back" href="/planner">חזרה ל־BranchQuest ←</a></div></header>{children??<main className="shared-preview-main"><h1>תצוגת תוכנית משותפת</h1><p role="status">טוענים את סידור הסמסטרים…</p><noscript>יש להפעיל JavaScript לצפייה בקישור השיתוף.</noscript></main>}</div>;}

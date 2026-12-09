@@ -1,3 +1,4 @@
+import {useDismissible} from '../lib/use-dismissible';
 import { officialSourceURL } from '../lib/urls';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
@@ -14,6 +15,8 @@ interface CourseSearchProps {
   searchAll:boolean;
   onSearchAllChange:(all:boolean)=>void;
   addedCourseIds?: readonly string[];
+  selectionHint?:string;
+  previewOnSelect?:boolean;
 }
 
 interface IndexedCourse {
@@ -32,7 +35,8 @@ function normalizeNumber(value: string) {
   return value.replace(/^0+(?=\d)/, '');
 }
 
-export default function CourseSearch({ courses, allCourses, onSelect, disabled = false, filtered = false, searchAll, onSearchAllChange, addedCourseIds = [] }: CourseSearchProps) {
+export default function CourseSearch({ courses, allCourses, onSelect, disabled = false, filtered = false, searchAll, onSearchAllChange, addedCourseIds = [],selectionHint,previewOnSelect=false }: CourseSearchProps) {
+  const ignoreReturnFocus=useRef(false);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -87,20 +91,7 @@ export default function CourseSearch({ courses, allCourses, onSelect, disabled =
 
   useEffect(() => { setActiveIndex(0); }, [query, index]);
 
-  useEffect(() => {
-    function onPointerDown(event: PointerEvent) {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
-    }
-    function onFocusIn(event: FocusEvent) {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
-    }
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('focusin', onFocusIn);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('focusin', onFocusIn);
-    };
-  }, []);
+  useDismissible(open,[inputRef,rootRef],()=>setOpen(false));
 
   useEffect(() => {
     if (open) listRef.current?.querySelector<HTMLElement>(`[data-result-index="${activeIndex}"]`)?.scrollIntoView({ block: 'nearest' });
@@ -111,6 +102,7 @@ export default function CourseSearch({ courses, allCourses, onSelect, disabled =
     setQuery('');
     setActiveIndex(0);
     inputRef.current?.focus();
+    ignoreReturnFocus.current=previewOnSelect;
     setOpen(false);
   }
 
@@ -142,7 +134,7 @@ export default function CourseSearch({ courses, allCourses, onSelect, disabled =
         <input
           ref={inputRef}
           className="search-input" maxLength={1000}
-          type="text"
+          type="text" dir={/^[\d\s-]+$/.test(query)&&query.trim()?'ltr':'rtl'}
           role="combobox"
           aria-label="חיפוש קורס לפי מספר או שם"
           aria-autocomplete="list"
@@ -155,7 +147,7 @@ export default function CourseSearch({ courses, allCourses, onSelect, disabled =
           value={query}
           disabled={disabled}
           onChange={(event) => { setQuery(event.target.value); setOpen(true); }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {if(ignoreReturnFocus.current){ignoreReturnFocus.current=false;return;}setOpen(true);}}
           onKeyDown={onKeyDown}
         />
         {query ? (
@@ -182,14 +174,14 @@ export default function CourseSearch({ courses, allCourses, onSelect, disabled =
                 onClick={() => select(course)}
               >
                 <span className="search-result-icon" style={{color:facultyDisplayColor(courseAppearance(course).id)}}><BookOpen size={17} aria-hidden="true" /></span>
-                <span className="search-result-content"><span className="search-result-name" title={course.name}>{course.name}</span><span className="search-result-faculty">{course.faculty}</span>{allScope && !visibleIds.has(course.id) && <span className="search-result-outside-filter">מחוץ לסינון · יישאר זמין בעץ</span>}</span>
+                <span className="search-result-content"><span className="search-result-name" title={course.name}>{course.name}</span><span className="search-result-faculty">{course.faculty}{previewOnSelect&&<span className="search-result-credits"> · {course.credits??'—'} נק״ז</span>}</span>{allScope && !visibleIds.has(course.id) && <span className="search-result-outside-filter">{previewOnSelect?'מחוץ לסינון · ניתן להוסיף לתכנון':'מחוץ לסינון · יישאר זמין בעץ'}</span>}</span>
                 <a className="search-result-number" dir="ltr" href={officialSourceURL(course.source.url)} target="_blank" rel="noopener noreferrer" aria-label={`פרטי קורס ${course.id} בקטלוג`} onClick={event => event.stopPropagation()}>{course.id}</a>
                 {addedIds.has(course.id) ? <span className="search-result-added" title="כבר נוסף לעץ — בחירה תמקד את הקורס"><Check size={15} aria-hidden="true"/><span>נוסף</span></span> : <ArrowLeft className="search-result-arrow" size={15} aria-hidden="true" />}
               </div>
             ))}
           </div>
           {!results.length && <div className="search-empty"><Search size={24} aria-hidden="true" /><strong>לא נמצאו קורסים</strong><span>{filtered && !allScope ? 'אין קורסים מתאימים למסננים. אפשר לחפש בכל הקורסים או לנסות חיפוש אחר.' : 'נסו מספר קורס אחר או חלק מהשם בעברית.'}</span></div>}
-          <div className="search-footer"><span>{'בחירה מוסיפה לעץ · קורס שכבר נוסף ימוקד במפה'}</span><span className="search-keyboard-hint">↑ ↓ לניווט · Enter לבחירה</span></div>
+          <div className="search-footer"><span>{selectionHint??'בחירה מוסיפה לעץ · קורס שכבר נוסף ימוקד במפה'}</span><span className="search-keyboard-hint">↑ ↓ לניווט · Enter לבחירה</span></div>
         </div>
       )}
       <span className="search-sr-only" role="status" aria-live="polite">{open && query.trim() ? `${results.length}${results.length === 30 ? ' או יותר' : ''} קורסים נמצאו` : ''}</span>

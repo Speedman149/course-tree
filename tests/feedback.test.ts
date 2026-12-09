@@ -38,7 +38,7 @@ test('direct feedback and existing About routing stay independent',()=>{
 });
 test('Vercel serves page-specific public documents and leaves assets/data routes untouched',()=>{
  const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
- assert.deepEqual(config.rewrites,[{source:'/about',destination:'/about/index.html'},{source:'/about/',destination:'/about/index.html'},{source:'/feedback',destination:'/feedback/index.html'},{source:'/feedback/',destination:'/feedback/index.html'}]);
+ assert.deepEqual(config.rewrites,[{source:'/about',destination:'/about/index.html'},{source:'/about/',destination:'/about/index.html'},{source:'/feedback',destination:'/feedback/index.html'},{source:'/feedback/',destination:'/feedback/index.html'},{source:'/planner',destination:'/planner/index.html'},{source:'/planner/',destination:'/planner/index.html'},{source:'/planner/preview',destination:'/planner/preview/index.html'},{source:'/planner/preview/',destination:'/planner/preview/index.html'}]);
 });
 
 test('history report context is validated independently of graph progress',()=>{

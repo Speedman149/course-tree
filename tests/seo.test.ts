@@ -22,25 +22,25 @@ test('BranchQuest working homepage and About metadata remain unchanged in the co
 test('public page canonicals, OG and Twitter metadata are distinct, stable and free of personal state',()=>{
  assert.equal(canonicalURL('tree'),'https://branchquest.app/');assert.equal(canonicalURL('about'),'https://branchquest.app/about');assert.equal(canonicalURL('feedback'),'https://branchquest.app/feedback');
  const titles=new Set();
- for(const route of ['tree','about','feedback'] as const){
+ for(const route of ['tree','planner','about','feedback'] as const){
   const head=renderMetadata(route,true);titles.add(PUBLIC_PAGES[route].title);
   assert.equal((head.match(/<title>/g)??[]).length,1);assert.equal((head.match(/rel="canonical"/g)??[]).length,1);
   assert.match(head,/og:site_name" content="BranchQuest/);assert.match(head,/twitter:card" content="summary_large_image/);
   assert.match(head,/content="index,follow,max-image-preview:large"/);assert.doesNotMatch(head,/noindex|keywords|course=|courseId=|token=|preview\.vercel/);
   assert.match(renderMetadata(route,false),/content="noindex,nofollow"/);
  }
- assert.equal(titles.size,3);
+ assert.equal(titles.size,4);
 });
 test('indexability is explicit and preview/custom environments cannot be overridden to production',()=>{
  for(const env of [{},{VERCEL_ENV:'preview'},{VERCEL_ENV:'development'},{VERCEL_TARGET_ENV:'staging'},{VERCEL_ENV:'preview',BRANCHQUEST_DEPLOYMENT_ENV:'production'},{VERCEL_ENV:'preview',VERCEL_TARGET_ENV:'production'},{VERCEL_ENV:'production',VERCEL_TARGET_ENV:'staging'}])assert.equal(indexableBuild(env),false);
  for(const env of [{VERCEL_ENV:'production'},{VERCEL_ENV:'production',VERCEL_TARGET_ENV:'production'},{BRANCHQUEST_DEPLOYMENT_ENV:'production'}])assert.equal(indexableBuild(env),true);
 });
-test('sitemap exposes exactly the three existing public pages and robots allows their assets to be crawled',()=>{
- assert.deepEqual([...renderSitemap().matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),['https://branchquest.app/','https://branchquest.app/about','https://branchquest.app/feedback']);
+test('sitemap exposes the existing public pages plus the native planner and robots allows their assets to be crawled',()=>{
+ assert.deepEqual([...renderSitemap().matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),['https://branchquest.app/','https://branchquest.app/planner','https://branchquest.app/about','https://branchquest.app/feedback']);
  assert.match(ROBOTS_TXT,/User-agent: \*\nAllow: \//);assert.match(ROBOTS_TXT,/Sitemap: https:\/\/branchquest\.app\/sitemap\.xml/);assert.doesNotMatch(ROBOTS_TXT,/Disallow: \//);
 });
 test('pre-rendered public content is visible semantic Hebrew HTML with honest project context',()=>{
- for(const route of ['tree','about','feedback'] as const){
+ for(const route of ['tree','planner','about','feedback'] as const){
   const html=renderToStaticMarkup(createElement(StaticPublicPage,{route}));
   assert.equal((html.match(/<h1[ >]/g)??[]).length,1);assert.match(html,/<main/);assert.match(html,/BranchQuest/);
   assert.match(html,/is not affiliated with or endorsed by the Technion/);assert.doesNotMatch(html,/display:none|idk seems|aggregateRating|reviewCount/);

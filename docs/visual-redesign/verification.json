@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-09",
+  "build": "passed TypeScript, Vite, public SEO and private preview artifact checks",
+  "unit": {
+    "passed": 582,
+    "failed": 0,
+    "skipped": 0
+  },
+  "chromiumBroad": {
+    "startTime": "2026-12-08T23:26:26.761Z",
+    "duration": 2196625.996,
+    "expected": 407,
+    "skipped": 0,
+    "unexpected": 16,
+    "flaky": 0
+  },
+  "chromiumFocused": {
+    "startTime": "2026-12-09T08:55:29.441Z",
+    "duration": 188217.24599999998,
+    "expected": 43,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "chromiumFinalUI": {
+    "startTime": "2026-12-09T09:10:29.362Z",
+    "duration": 84224.81,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "webkitFinalUI": {
+    "startTime": "2026-12-09T09:11:54.454Z",
+    "duration": 88106.534,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "isolatedColdRefresh": {
+    "startTime": "2026-12-09T08:44:26.123Z",
+    "duration": 102910.31,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "baselineColdRefresh": {
+    "startTime": "2026-12-09T08:41:38.285Z",
+    "duration": 107932.151,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "interpretation": "Every initial broad-sweep failure has subsequent passing coverage. The focused 43/44 run remaining search-field selector was corrected and all27 new UI/history cases passed. Final polish was not followed by another full uninterrupted424-case run.",
+  "protectedFileHashesMatch": {
+    "public/data/courses.json": true,
+    "public/data/catalogs.json": true,
+    "package.json": true,
+    "package-lock.json": true,
+    "src/lib/academic.ts": true,
+    "src/lib/academic-average.ts": true,
+    "src/lib/planner-engine.ts": true,
+    "src/lib/academic-conflicts.ts": true,
+    "src/lib/use-academic.ts": true,
+    "src/lib/planner-import.ts": true,
+    "src/lib/planner-transfer.ts": true,
+    "src/lib/planner-share-codec.ts": true,
+    "src/lib/academic-transcript.ts": true,
+    "src/lib/cheesefork.ts": true,
+    "src/components/PlannerDrag.tsx": true
+  },
+  "screenshots": {
+    "records": 28,
+    "semesters": 6,
+    "publicCourses": true,
+    "syntheticAcademicRecords": true,
+    "errors": []
+  },
+  "screenshotsInspected": [
+    "board-1440-light.png",
+    "board-320-dark.png",
+    "board-390-light.png",
+    "comparison-desktop.png",
+    "destination-1440-light.png",
+    "destination-320-dark.png",
+    "destination-390-light.png",
+    "duplicate-desktop.png",
+    "progress-desktop.png",
+    "wishlist-desktop.png"
+  ],
+  "academicData": "Fresh isolated contexts and synthetic academic records only; no real saved browser plan edited.",
+  "deployment": "No commit, push, merge or deployment.",
+  "finalViewportChromium": {
+    "startTime": "2026-12-09T09:20:54.809Z",
+    "duration": 14054.177000000001,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalViewportWebkit": {
+    "startTime": "2026-12-09T09:21:09.465Z",
+    "duration": 15201.616,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalTileGeometry": "All miniature rows inside their parent semester tiles at the inspected 320/390/1440 layouts; zero exceptions.",
+  "performanceScope": "Production timing preceded the last few-pixel tile-text containment CSS fix; viewport and real-course geometry checks repeated after it."
+}

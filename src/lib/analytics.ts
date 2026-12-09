@@ -7,7 +7,7 @@ export function redactAnalyticsEvent(event: BeforeSendEvent): BeforeSendEvent | 
     const url = new URL(event.url);
     if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
     const path = url.pathname.replace(/\/$/, '');
-    url.pathname = ['/feedback','/about'].includes(path) ? path : '/';
+    url.pathname = ['/feedback','/about','/planner'].includes(path) ? path : '/';
     url.search = '';
     url.hash = '';
     return { ...event, url: url.href };

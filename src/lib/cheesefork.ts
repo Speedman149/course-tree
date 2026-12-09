@@ -2,7 +2,7 @@ import type {Course} from '../types';
 import {resolveCourseId, type CourseIndex} from './graph';
 
 export type ImportDestination = 'tree' | 'marked' | 'both';
-export interface ImportOutcome {added: number; marked: number; unchanged: number}
+export interface ImportOutcome {added: number; marked: number; unchanged: number; pending?:boolean}
 export interface SharedSchedule {semester: string; courseIds: string[]}
 export interface ScheduleCourse {course: Course; sourceIds: string[]}
 export type ImportErrorCode = 'link' | 'unavailable' | 'network' | 'timeout' | 'limited' | 'format';

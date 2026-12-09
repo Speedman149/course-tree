@@ -53,10 +53,10 @@ test('degree catalog includes complete lists, excludes unrelated successors, and
 
 test('catalog and faculty filters intersect while backward prerequisite exploration stays unfiltered',async({page})=>{
  await ready(page,'02340141');await open(page);await faculty(page,['מדעי המחשב']);await catalog(page,'מדעי המחשב — מסלול כללי תלת־שנתי');await close(page);
- await page.locator('.course-node.is-added .node-info').click();
+ await page.locator('.react-flow__node[data-id="02340141"] .node-info').focus();await page.keyboard.press('Enter');
  const mathRequirement=collectRequirements(courses.get('02340141')!.requirements).find(req=>courses.get(req.courseId)?.faculty==='הפקולטה למתמטיקה')!;
  expect(mathRequirement).toBeTruthy();const required=courses.get(mathRequirement.courseId)!;
- await expect(page.locator('.prerequisite-panel')).toContainText('מחוץ לסינון');
+ await expect(page.locator('.prerequisite-panel')).toHaveCount(1);await expect(page.locator('.prerequisite-panel')).toContainText('מחוץ לסינון');
  await page.getByRole('button',{name:`הרחבת קדם ${required.name}`,exact:true}).click();
  const backward=page.locator(`.react-flow__node[data-id="${required.id}"]`);await expect(backward).toHaveCount(1);await expect(backward.locator('.course-node')).toHaveClass(/backward-node/);
  await page.keyboard.press('Escape');await page.getByRole('button',{name:'התאמת המפה למסך',exact:true}).click();
