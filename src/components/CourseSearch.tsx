@@ -174,7 +174,7 @@ export default function CourseSearch({ courses, allCourses, onSelect, disabled =
                 onClick={() => select(course)}
               >
                 <span className="search-result-icon" style={{color:facultyDisplayColor(courseAppearance(course).id)}}><BookOpen size={17} aria-hidden="true" /></span>
-                <span className="search-result-content"><span className="search-result-name" title={course.name}>{course.name}</span><span className="search-result-faculty">{course.faculty}</span>{allScope && !visibleIds.has(course.id) && <span className="search-result-outside-filter">{previewOnSelect?'מחוץ לסינון · ניתן להוסיף לתכנון':'מחוץ לסינון · יישאר זמין בעץ'}</span>}</span>
+                <span className="search-result-content"><span className="search-result-name" title={course.name}>{course.name}</span><span className="search-result-faculty">{course.faculty}{previewOnSelect&&<span className="search-result-credits"> · {course.credits??'—'} נק״ז</span>}</span>{allScope && !visibleIds.has(course.id) && <span className="search-result-outside-filter">{previewOnSelect?'מחוץ לסינון · ניתן להוסיף לתכנון':'מחוץ לסינון · יישאר זמין בעץ'}</span>}</span>
                 <a className="search-result-number" dir="ltr" href={officialSourceURL(course.source.url)} target="_blank" rel="noopener noreferrer" aria-label={`פרטי קורס ${course.id} בקטלוג`} onClick={event => event.stopPropagation()}>{course.id}</a>
                 {addedIds.has(course.id) ? <span className="search-result-added" title="כבר נוסף לעץ — בחירה תמקד את הקורס"><Check size={15} aria-hidden="true"/><span>נוסף</span></span> : <ArrowLeft className="search-result-arrow" size={15} aria-hidden="true" />}
               </div>

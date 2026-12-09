@@ -1,3 +1,4 @@
+import {showSemester,closeBrowsingPanel} from './visual-planner';
 import {expect,type Page,type Locator} from '@playwright/test';
 import type {AcademicState} from '../../src/lib/academic';
 export const A='00000001',B='00000002',C='00000003',D='00000004',E='00000005';
@@ -12,9 +13,9 @@ export async function setup(page:Page,width=1440,theme='light',state:AcademicSta
  await page.addInitScript(({state,theme,A})=>{if(sessionStorage.getItem('refinement-seed'))return;sessionStorage.setItem('refinement-seed','yes');localStorage.setItem('branchquest.theme',theme);localStorage.setItem('course-tree.academic',JSON.stringify(state));localStorage.setItem('course-tree.progress',JSON.stringify({version:7,progress:{addedCourseIds:[A],expandedForward:[A],autoExpandedCourseIds:[A],markedCourseIds:[A],facultyIds:['cs'],catalogId:'synthetic',catalogYear:'2026-2027',catalogFaculty:'cs',filterTab:'catalog',viewport:{x:40,y:100,zoom:.7}}}));},{state,theme,A});
  await page.goto('/planner');await expect(page.locator('.planner-workspace h1')).toBeVisible();
 }
-export async function openTools(page:Page){const tools=page.locator('.planner-actions-menu');if(!await tools.evaluate((e:HTMLDetailsElement)=>e.open))await tools.locator(':scope>summary').click();return tools;}
-export const list=(page:Page,title:string)=>page.locator('.planner-secondary-list').filter({has:page.locator('summary strong').filter({hasText:title})});
-export async function searchCourse(page:Page,id:string,destination?:string){if(destination)await page.locator(`[data-semester="${destination}"]`).getByRole('button',{name:'הוספת קורס',exact:true}).click();const input=page.locator('.planner-search-bar').getByRole('combobox',{name:'חיפוש קורס לפי מספר או שם',exact:true});await input.fill(id);await page.getByRole('option').filter({hasText:id}).first().click();return page.getByRole('dialog');}
+export async function openTools(page:Page){await closeBrowsingPanel(page);const tools=page.locator('.planner-actions-menu');if(!await tools.evaluate((e:HTMLDetailsElement)=>e.open))await tools.locator(':scope>summary').click();return tools;}
+export const list=(page:Page,title:string)=>page.locator('.planner-side-panel').filter({has:page.getByRole('heading',{name:title,exact:true})});
+export async function searchCourse(page:Page,id:string,destination?:string){await closeBrowsingPanel(page);if(destination){await showSemester(page,destination);await page.locator(`[data-semester="${destination}"] .semester-header-plus`).click();}const input=page.locator(destination?'.planner-context-search input.search-input':'.planner-search-bar input.search-input');await input.fill(id);await page.getByRole('option').filter({hasText:id}).first().click();return page.getByRole('dialog').last();}
 
 /** Actual OS-level browser mouse input, not synthetic drag events or academic state changes. */
 export async function pointerDrag(page:Page,source:Locator,target:Locator,position?:{x:number;y:number}){

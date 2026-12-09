@@ -1,7 +1,12 @@
 import {useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent} from 'react';
+import {lockOverlayScroll} from '../lib/overlay-scroll';
 import {createPortal} from 'react-dom';
 import {Check, Download, ExternalLink, LoaderCircle, X} from 'lucide-react';
-import {semesterLabel as academicSemesterLabel,type Semester} from '../lib/academic';
+import type {AcademicState,Semester} from '../lib/academic';
+import PlannerDestinationPicker from './PlannerDestinationPicker';
+import {CourseIdentity} from './PlannerCourseCard';
+import ImportChangeSummary from './ImportChangeSummary';
+const visualStyles=new URL('../planner-visual.css',import.meta.url).href;
 import type {CourseIndex} from '../lib/graph';
 import {creditTotalFormat, summarizeMarkedCredits} from '../lib/marked-credits';
 import {CheeseforkError, matchScheduleCourses, retrieveSchedule, semesterLabel, type ImportDestination, type ImportOutcome, type SharedSchedule} from '../lib/cheesefork';
@@ -13,7 +18,7 @@ interface Props {
   onConfirm: (ids: readonly string[], destination: ImportDestination) => ImportOutcome;
   onClose: () => void;
   returnFocus: HTMLElement | null;
-  semesters?:Semester[]; currentSemester?:string|null; defaultPlanner?:boolean; onPlanConfirm?:(ids:readonly string[],semesterId:string)=>ImportOutcome;
+  academicState?:AcademicState; semesters?:Semester[]; currentSemester?:string|null; defaultPlanner?:boolean; onPlanConfirm?:(ids:readonly string[],semesterId:string)=>ImportOutcome;
 }
 const errors = {
   link: 'הקישור אינו קישור שיתוף תקין של Cheesefork. בדקו שהוא כולל semester ו־uid.',
@@ -25,7 +30,7 @@ const errors = {
 };
 
 /** Lazy, one-time import. External identifiers are never saved or sent to analytics. */
-export default function CheeseforkImport({courses, addedCourseIds, markedCourseIds, onConfirm, onClose, returnFocus,semesters=[],currentSemester,defaultPlanner=false,onPlanConfirm}: Props) {
+export default function CheeseforkImport({courses, addedCourseIds, markedCourseIds, onConfirm, onClose, returnFocus,academicState,semesters=[],currentSemester,defaultPlanner=false,onPlanConfirm}: Props) {
   const titleId = useId(), inputId = useId();
   const panel = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
   const controller = useRef<AbortController | null>(null), busy = useRef(false), confirmed = useRef(false);
@@ -56,11 +61,10 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
     if (document.activeElement === input.current) input.current?.scrollIntoView({block: 'nearest', inline: 'nearest'});
   }, [bounds]);
   useEffect(() => {
-    const savedOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = lockOverlayScroll();
     const frame = requestAnimationFrame(() => {input.current?.focus({preventScroll: true}); input.current?.scrollIntoView({block: 'nearest', inline: 'nearest'});});
     return () => {
-      controller.current?.abort(); cancelAnimationFrame(frame); document.body.style.overflow = savedOverflow;
+      controller.current?.abort(); cancelAnimationFrame(frame); releaseScroll();
       requestAnimationFrame(() => {if (returnFocus?.isConnected) returnFocus.focus({preventScroll: true});});
     };
   }, [returnFocus]);
@@ -105,7 +109,7 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
       if (event.shiftKey && (active === first || !elements.includes(active as HTMLElement))) {event.preventDefault(); last?.focus();}
       else if (!event.shiftKey && (active === last || !elements.includes(active as HTMLElement))) {event.preventDefault(); first?.focus();}
     }}>
-      <header className="cheesefork-heading"><Download size={21}/><h2 id={titleId}>ייבוא מ־Cheesefork</h2><button className="icon-button" type="button" aria-label="סגירת הייבוא" onClick={onClose}><X size={20}/></button></header>
+      <link rel="stylesheet" href={visualStyles} precedence="planner-visual"/><header className="cheesefork-heading"><Download size={21}/><h2 id={titleId}>ייבוא מ־Cheesefork</h2><button className="icon-button" type="button" aria-label="סגירת הייבוא" onClick={onClose}><X size={20}/></button></header>
       <div className="cheesefork-body">
         {outcome ? <div className="cheesefork-success" role="status" tabIndex={-1} data-preview-focus>
           <Check size={28}/><h3>{outcome.pending?'נפתחה בדיקת כפילויות — נדרשת הכרעה לפני השמירה':'הייבוא הושלם'}</h3>{!outcome.pending&&<p>{destination==='planner'?'נוספו לתכנון':'נוספו לעץ'}: {outcome.added} · סומנו: {outcome.marked}</p>}{outcome.unchanged > 0 && <p>{outcome.unchanged} קורסים כבר היו ביעד שבחרתם ונשמרו ללא שינוי.</p>}
@@ -126,14 +130,14 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
           {!schedule.courseIds.length && <p role="status" className="cheesefork-empty">לא נמצאו קורסים במערכת המשותפת. לא בוצעו שינויים.</p>}
           {preview.matched.length > 0 && <>
             <div className="cheesefork-select-actions"><span>{preview.matched.length} קורסים זוהו</span><button type="button" onClick={() => setSelected(new Set(preview.matched.map(({course}) => course.id)))}>בחירת הכול</button><button type="button" onClick={() => setSelected(new Set())}>ניקוי בחירה</button></div>
-            <div className="cheesefork-courses" role="group" aria-label="בחירת קורסים לייבוא">{preview.matched.map(({course, sourceIds}) => <label className="cheesefork-course" key={course.id}>
+            <ImportChangeSummary added={selectedIds.length} skipped={preview.unknown.length} addedLabel="נבחרו לייבוא"/><div className="cheesefork-courses visual-import-courses" role="group" aria-label="בחירת קורסים לייבוא">{preview.matched.map(({course, sourceIds}) => <label className={`cheesefork-course ${selected.has(course.id)?'is-selected':''}`} key={course.id}>
               <input type="checkbox" checked={selected.has(course.id)} aria-label={`ייבוא ${course.id}`} onChange={event => {const checked = event.target.checked; setSelected(previous => {const next = new Set(previous); if (checked) next.add(course.id); else next.delete(course.id); return next;});}}/>
-              <span><strong>{course.name}</strong><small><bdi>{course.id}</bdi>{sourceIds.some(id => id !== course.id) && <> · מספר בקישור: <bdi>{sourceIds.filter(id => id !== course.id).join(', ')}</bdi></>}</small>{(addedCourseIds.includes(course.id) || markedCourseIds.has(course.id)) && <small className="cheesefork-existing">{[addedCourseIds.includes(course.id) && 'כבר בעץ', markedCourseIds.has(course.id) && 'כבר מסומן'].filter(Boolean).join(' · ')}</small>}</span>
+              <CourseIdentity course={course} courseId={course.id}><small>{sourceIds.some(id => id !== course.id) && <> · מספר בקישור: <bdi>{sourceIds.filter(id => id !== course.id).join(', ')}</bdi></>}</small>{(addedCourseIds.includes(course.id) || markedCourseIds.has(course.id)) && <small className="cheesefork-existing">{[addedCourseIds.includes(course.id) && 'כבר בעץ', markedCourseIds.has(course.id) && 'כבר מסומן'].filter(Boolean).join(' · ')}</small>}</CourseIdentity>
               <span className="cheesefork-course-credits">{typeof course.credits === 'number' && Number.isFinite(course.credits) && course.credits >= 0 ? <><bdi>{creditTotalFormat.format(course.credits)}</bdi> נק״ז</> : 'נק״ז לא ידוע'}</span>
             </label>)}</div>
           </>}
           {preview.unknown.length > 0 && <div className="cheesefork-unknown" role="status"><strong>{preview.unknown.length} קורסים לא נמצאו במאגר וידולגו</strong><p>{preview.unknown.map(id => <bdi key={id}>{id} </bdi>)}</p><p>לא ייווצרו עבורם קורסים או קשרים חדשים.</p></div>}
-          {preview.matched.length > 0 && <fieldset className="cheesefork-destinations"><legend>לאן לייבא?</legend>{onPlanConfirm&&<><label><input type="radio" name="cheesefork-destination" value="planner" checked={destination==='planner'} onChange={()=>setDestination('planner')}/>הוספה לתכנון (ללא אישור השלמה)</label>{destination==='planner'&&<label className="planner-field">סמסטר יעד<select aria-label="סמסטר יעד לייבוא" value={semesterId} onChange={e=>setSemesterId(e.target.value)}><option value="unassigned">ללא סמסטר</option>{semesters.map(s=><option key={s.id} value={s.id}>{academicSemesterLabel(s)}</option>)}</select></label>}</>}{([['tree', 'הוספה לעץ הקורסים'], ['marked', 'הוספה לרשימת המסומנים'], ['both', 'הוספה לשניהם']] as const).map(([value, label]) => <label key={value}><input type="radio" name="cheesefork-destination" value={value} checked={destination === value} onChange={() => setDestination(value)}/>{label}</label>)}<p className="cheesefork-note">הוספה למסומנים יוצרת סימון אישי בלבד, לא אישור שהקורסים הושלמו. כמויות של קורסים חוזרים שכבר סומנו יישמרו.</p></fieldset>}
+          {preview.matched.length > 0 && <fieldset className="cheesefork-destinations"><legend>לאן לייבא?</legend>{onPlanConfirm&&<><label><input type="radio" name="cheesefork-destination" value="planner" checked={destination==='planner'} onChange={()=>setDestination('planner')}/>הוספה לתכנון (ללא אישור השלמה)</label>{destination==='planner'&&<PlannerDestinationPicker state={academicState??{version:2,semesters,currentSemester:currentSemester??null,entries:[],legacyMigrated:true}} index={courses} independent={['unassigned']} value={semesterId} onChange={setSemesterId} label="סמסטר יעד לייבוא" action="ייבוא לכאן"/>}</>}{([['tree', 'הוספה לעץ הקורסים'], ['marked', 'הוספה לרשימת המסומנים'], ['both', 'הוספה לשניהם']] as const).map(([value, label]) => <label key={value}><input type="radio" name="cheesefork-destination" value={value} checked={destination === value} onChange={() => setDestination(value)}/>{label}</label>)}<p className="cheesefork-note">הוספה למסומנים יוצרת סימון אישי בלבד, לא אישור שהקורסים הושלמו. כמויות של קורסים חוזרים שכבר סומנו יישמרו.</p></fieldset>}
         </>}
       </div>
       {error&&schedule&&<p role="alert" className="cheesefork-error">{error}</p>}<footer className="cheesefork-footer">
