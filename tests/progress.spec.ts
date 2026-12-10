@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import {expect,test as base,type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {PROGRESS_KEY,PROGRESS_VERSION} from '../src/lib/progress';
@@ -12,7 +13,7 @@ async function ready(page:Page,root='02340247') {await page.goto(`/?course=${roo
 async function fit(page:Page){await page.keyboard.press('Escape');await page.getByRole('button',{name:'התאמת המפה למסך',exact:true}).click();}
 async function mark(page:Page,id?:string){await fit(page);await node(page,id).locator('.mark-button').click();}
 async function seed(page:Page,raw:string){await page.addInitScript(({key,raw})=>{if(!sessionStorage.getItem('seeded-progress')){localStorage.setItem(key,raw);sessionStorage.setItem('seeded-progress','yes');}},{key:PROGRESS_KEY,raw});}
-async function openFilters(page:Page){await page.getByRole('button',{name:'פתיחת מסנני המפה'}).click();}
+async function openFilters(page:Page){await workspaceFilter(page).click();}
 async function closeFilters(page:Page){await page.getByRole('button',{name:'הצגת המפה',exact:true}).click();}
 
 test('session restores root, catalog, faculties, forward/backward expansions, red markings and viewport',async({page,context})=>{
@@ -102,7 +103,7 @@ test('mobile footer, one-line credit and direct About refresh preserve explorati
  await page.setViewportSize({width:390,height:844});await ready(page,'02340218');await mark(page);
  const credit=page.getByText('Developed by Chupchick',{exact:true});await expect(credit).toBeVisible();await expect(credit).toHaveCSS('white-space','nowrap');
  const fits=await credit.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth,height:el.getBoundingClientRect().height,line:parseFloat(getComputedStyle(el).lineHeight)}));expect(fits.width).toBeLessThanOrEqual(fits.client);expect(fits.height).toBeLessThanOrEqual(fits.line+1);
- await expect(page.locator('.site-disclaimer')).toHaveText('BranchQuest is an independent student project and is not affiliated with or endorsed by the Technion. Always verify degree requirements using official sources.');
+ await expect(page.locator('.mobile-site-disclaimer')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:testInfo.outputPath('mobile-marked-tree.png')});
  await page.getByRole('link',{name:'אודות / About',exact:true}).click();await expect(page).toHaveURL(/\/about(?:\?[^#]*)?$/);await expect(page.getByRole('heading',{name:'דרישות קדם ומפת קורסים בטכניון'})).toBeVisible();await page.reload();await expect(page.getByRole('heading',{name:'אודות / About'})).toBeVisible();
  await page.screenshot({path:testInfo.outputPath('mobile-about.png')});await page.getByRole('link',{name:'חזרה למפת הקורסים ←',exact:true}).click();await expect(node(page).locator('.course-link')).toHaveText('02340218');await expect(node(page).locator('.mark-button')).toHaveAttribute('aria-pressed','true');
@@ -136,7 +137,7 @@ for(const viewport of [{width:320,height:568},{width:844,height:390}])test(`comp
  await page.setViewportSize(viewport);await ready(page,'01040067');
  const geometry=await page.evaluate(()=>{const note=document.querySelector('.map-footnote')!.getBoundingClientRect();const footer=document.querySelector('.site-footer')!.getBoundingClientRect();return{noteBottom:note.bottom,footerTop:footer.top};});expect(geometry.noteBottom).toBeLessThanOrEqual(geometry.footerTop+1);
  await page.locator('.canvas-controls').scrollIntoViewIfNeeded();await expect(page.getByRole('button',{name:'הגדלת המפה',exact:true})).toBeInViewport();
- await page.locator('.site-footer').scrollIntoViewIfNeeded();await expect(page.getByText('Developed by Chupchick',{exact:true})).toBeInViewport();if(await page.locator('.mobile-site-disclaimer').count())await page.locator('.mobile-site-disclaimer summary').click();await expect(page.locator('.site-disclaimer')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.locator('.site-footer').scrollIntoViewIfNeeded();await expect(page.getByText('Developed by Chupchick',{exact:true})).toBeInViewport();if(await page.locator('.mobile-site-disclaimer').count())await page.locator('.mobile-site-disclaimer summary').click();await expect(page.locator('.mobile-site-disclaimer')).toHaveCount(0);await page.getByRole('button',{name:'מקרא המפה'}).click();await expect(page.getByRole('dialog',{name:'מקרא המפה'})).toContainText('מקצוע צמוד');await page.getByRole('button',{name:'סגירת המקרא'}).click();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 test('four ordered pins, canonical hidden edges, shared expansion and markings restore from the primary URL', async ({ page }) => {
   const pins = ['00140855', '02340114', '01040031', '01140051'];

@@ -1,0 +1,108 @@
+{
+  "environment": "Headless Chromium host CPU, 390x844 touch/DPR1, local production builds, one browser workload, no CPU/network throttle. Five warmed cancelled handle drags per fixture; frame intervals are host observations, not phone FPS.",
+  "fixtures": [
+    {
+      "name": "representative-35",
+      "records": 35,
+      "samples": [
+        {
+          "frames": 102,
+          "medianMs": 16.699999999999818,
+          "p95Ms": 16.799999999999955,
+          "maxMs": 16.800000000000182,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        },
+        {
+          "frames": 97,
+          "medianMs": 16.699999999999818,
+          "p95Ms": 16.799999999999272,
+          "maxMs": 33.30000000000018,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        },
+        {
+          "frames": 98,
+          "medianMs": 16.699999999999818,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 33.30000000000018,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        },
+        {
+          "frames": 97,
+          "medianMs": 16.699999999999818,
+          "p95Ms": 16.799999999999272,
+          "maxMs": 16.800000000000182,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        },
+        {
+          "frames": 97,
+          "medianMs": 16.69999999999891,
+          "p95Ms": 16.700000000000728,
+          "maxMs": 16.80000000000109,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        }
+      ]
+    },
+    {
+      "name": "larger-124",
+      "records": 124,
+      "samples": [
+        {
+          "frames": 102,
+          "medianMs": 16.699999999999818,
+          "p95Ms": 16.700000000000273,
+          "maxMs": 49.90000000000009,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        },
+        {
+          "frames": 96,
+          "medianMs": 16.699999999999818,
+          "p95Ms": 16.700000000000728,
+          "maxMs": 83.39999999999964,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        },
+        {
+          "frames": 99,
+          "medianMs": 16.699999999999818,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 100,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        },
+        {
+          "frames": 99,
+          "medianMs": 16.699999999999818,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 66.69999999999982,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        },
+        {
+          "frames": 96,
+          "medianMs": 16.69999999999891,
+          "p95Ms": 16.700000000000728,
+          "maxMs": 50,
+          "writesDuring": 0,
+          "writesAfterCancel": 0,
+          "stateUnchanged": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

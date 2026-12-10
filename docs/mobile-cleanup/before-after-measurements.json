@@ -1,0 +1,74 @@
+[
+  {
+    "label": "before",
+    "route": "planner",
+    "course": {
+      "top": 322.6875,
+      "height": 129
+    },
+    "graph": null,
+    "header": {
+      "top": 0,
+      "height": 56
+    },
+    "navigation": {
+      "top": 776,
+      "height": 68
+    },
+    "font": "14px"
+  },
+  {
+    "label": "before",
+    "route": "tree",
+    "course": null,
+    "graph": {
+      "top": 168,
+      "height": 479.625
+    },
+    "header": {
+      "top": 0,
+      "height": 56
+    },
+    "navigation": {
+      "top": 776,
+      "height": 68
+    },
+    "font": "14px"
+  },
+  {
+    "label": "after",
+    "route": "planner",
+    "course": {
+      "top": 267.5,
+      "height": 129
+    },
+    "graph": null,
+    "header": {
+      "top": 0,
+      "height": 56
+    },
+    "navigation": {
+      "top": 776,
+      "height": 68
+    },
+    "font": "14px"
+  },
+  {
+    "label": "after",
+    "route": "tree",
+    "course": null,
+    "graph": {
+      "top": 114,
+      "height": 627
+    },
+    "header": {
+      "top": 0,
+      "height": 56
+    },
+    "navigation": {
+      "top": 776,
+      "height": 68
+    },
+    "font": "14px"
+  }
+]

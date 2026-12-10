@@ -65,9 +65,9 @@ test('invalid and unsupported URLs never issue a request; errors and empty/unkno
  for(const ids of [[],[UNKNOWN]]){await mock(page,documentFor(ids));await retrieve(page);await expect(panel.getByRole('button',{name:'אישור הייבוא',exact:true})).toHaveCount(0);await panel.getByRole('button',{name:'קישור אחר',exact:true}).click();await page.unroute('https://firestore.googleapis.com/**');}
  await panel.getByRole('button',{name:'סגירת הייבוא',exact:true}).click();expect(await saved(page)).toEqual(before);
 });
-test('closing during loading cancels the request and keyboard focus returns to the collection trigger',async({page})=>{
+test('closing during loading cancels the request and keyboard focus returns to the import action in its parent collection',async({page})=>{
  let requestStarted=false;await page.route('https://firestore.googleapis.com/**',async route=>{requestStarted=true;await new Promise(resolve=>setTimeout(resolve,1200));await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(documentFor())}).catch(()=>{});});
- await ready(page);const before=await saved(page);const panel=await openImport(page);await retrieve(page);await expect(panel.getByRole('button',{name:/טוענים את המערכת/})).toBeDisabled();await expect.poll(()=>requestStarted).toBe(true);await page.keyboard.press('Escape');await expect(panel).toHaveCount(0);await expect(page.locator('.added-courses-trigger')).toBeFocused();expect(await saved(page)).toEqual(before);
+ await ready(page);const before=await saved(page);const panel=await openImport(page);await retrieve(page);await expect(panel.getByRole('button',{name:/טוענים את המערכת/})).toBeDisabled();await expect.poll(()=>requestStarted).toBe(true);await page.keyboard.press('Escape');await expect(panel).toHaveCount(0);await expect(page.locator('.course-collection-popover').getByRole('button',{name:'ייבוא מ־Cheesefork',exact:true})).toBeFocused();expect(await saved(page)).toEqual(before);
 });
 test('mobile visual viewport resize/offset keeps URL input and close control accessible, traps focus and restores tools',async({page})=>{
  await ready(page,320,'dark');const before=await saved(page);const panel=await openImport(page);
@@ -75,7 +75,7 @@ test('mobile visual viewport resize/offset keeps URL input and close control acc
  const box=await panel.boundingBox();expect(box!.y).toBeGreaterThanOrEqual(80);expect(box!.y+box!.height).toBeLessThanOrEqual(380);await expect(panel.getByLabel('קישור למערכת משותפת')).toBeVisible();await expect(panel.getByRole('button',{name:'סגירת הייבוא',exact:true})).toBeInViewport();
  await expect.poll(()=>panel.getByLabel('קישור למערכת משותפת').evaluate(el=>{const input=el.getBoundingClientRect(),body=el.closest('.cheesefork-body')!.getBoundingClientRect();return input.top>=body.top&&input.bottom<=body.bottom;})).toBe(true);
  for(let i=0;i<12;i++){await page.keyboard.press('Tab');expect(await panel.evaluate(el=>el.contains(document.activeElement))).toBe(true);}
- await panel.getByRole('button',{name:'סגירת הייבוא',exact:true}).click();await expect(page.getByRole('button',{name:'פעולות עץ',exact:true})).toBeFocused();expect(await saved(page)).toEqual(before);
+ await panel.getByRole('button',{name:'סגירת הייבוא',exact:true}).click();await expect(page.locator('.mobile-tools-panel').getByRole('button',{name:'ייבוא מ־Cheesefork',exact:true})).toBeFocused();expect(await saved(page)).toEqual(before);
 });
 test('legacy semester and old course IDs resolve without changing catalog year',async({page})=>{
  await mock(page,documentFor(['234114','234218'],'201801'));await ready(page);const before=await saved(page),panel=await openImport(page);await retrieve(page,LINK.replace('202601','201801'));await expect(panel.getByRole('heading',{name:'סמסטר חורף 2018–2019',exact:true})).toBeVisible();await expect(panel.getByRole('checkbox',{name:'ייבוא '+B,exact:true})).toBeChecked();await expect(panel.locator('.cheesefork-course')).toHaveCount(2);expect(await saved(page)).toEqual(before);
@@ -91,7 +91,7 @@ test('Vite development server also supports the same one-time preview',async({pa
 test('slow lazy loading is visible, cancellable and makes no Firestore request',async({page})=>{
  let release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve;});const requests=await mock(page);
  await page.route('**/CheeseforkImport-*.js',async route=>{await gate;await route.continue();});await ready(page);const before=await saved(page),collection=await openCollection(page,'added');
- await collection.getByRole('button',{name:'ייבוא מ־Cheesefork',exact:true}).click();await expect(dialog(page).getByRole('status')).toHaveText('פותחים את הייבוא…');await page.keyboard.press('Escape');await expect(dialog(page)).toHaveCount(0);release();expect(requests).toHaveLength(0);expect(await saved(page)).toEqual(before);await expect(page.locator('.added-courses-trigger')).toBeFocused();
+ await collection.getByRole('button',{name:'ייבוא מ־Cheesefork',exact:true}).click();await expect(dialog(page).getByRole('status')).toHaveText('פותחים את הייבוא…');await page.keyboard.press('Escape');await expect(dialog(page)).toHaveCount(0);release();expect(requests).toHaveLength(0);expect(await saved(page)).toEqual(before);await expect(page.locator('.course-collection-popover').getByRole('button',{name:'ייבוא מ־Cheesefork',exact:true})).toBeFocused();
 });
 
 test('keyboard-scrolled form resets preview scroll so the semester remains visible',async({page})=>{

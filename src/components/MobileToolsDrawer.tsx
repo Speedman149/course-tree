@@ -1,5 +1,7 @@
 import {useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject} from 'react';
 import {useTaskNavigation} from '../lib/mobile-task-navigation';
+import {useTaskLayer} from '../lib/task-layers';
+import {lockOverlayScroll} from '../lib/overlay-scroll';
 import {createPortal} from 'react-dom';
 import {Check, ChevronDown, Layers, Minus, ListPlus, RotateCcw, Settings2, X} from 'lucide-react';
 import type {Course} from '../types';
@@ -41,6 +43,7 @@ export default function MobileToolsDrawer(props: Props) {
   const {onClose, triggerRef, fallbackFocusRef} = props;
   useTaskNavigation(true,onClose);
   const panelRef = useRef<HTMLElement>(null);
+  const layer=useRef<HTMLDivElement>(null),{covered,style:layerStyle}=useTaskLayer(layer);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [bounds, setBounds] = useState<CSSProperties>({});
   useLayoutEffect(() => {
@@ -61,20 +64,16 @@ export default function MobileToolsDrawer(props: Props) {
     };
   }, []);
   useEffect(() => {
-    const {scrollX, scrollY} = window;
-    const body = document.body;
-    const saved = {position: body.style.position, top: body.style.top, left: body.style.left, width: body.style.width, overflow: body.style.overflow};
-    Object.assign(body.style, {position: 'fixed', top: `${-scrollY}px`, left: `${-scrollX}px`, width: '100%', overflow: 'hidden'});
+    const release=lockOverlayScroll(true);
     const frame = requestAnimationFrame(() => closeRef.current?.focus({preventScroll: true}));
     return () => {
       cancelAnimationFrame(frame);
-      Object.assign(body.style, saved);
-      window.scrollTo(scrollX, scrollY);
+      release();
       requestAnimationFrame(() => (triggerRef.current ?? fallbackFocusRef.current)?.focus({preventScroll: true}));
     };
   }, [triggerRef, fallbackFocusRef]);
 
-  return createPortal(<div className="mobile-tools-backdrop" onPointerDown={event => {if (event.target === event.currentTarget) onClose();}}>
+  return createPortal(<div ref={layer} style={layerStyle} inert={covered||undefined} aria-hidden={covered||undefined} className="mobile-tools-backdrop" onPointerDown={event => {if (event.target === event.currentTarget) onClose();}}>
     <aside ref={panelRef} id="mobile-tools-drawer" className="mobile-tools-panel" role="dialog" aria-modal="true" aria-labelledby="mobile-tools-title" dir="rtl" style={{...bounds, '--marked-course': MARKED_COURSE_COLOR} as CSSProperties} onKeyDown={event => {
       if (event.key === 'Escape') {event.preventDefault(); event.stopPropagation(); onClose(); return;}
       if (event.key !== 'Tab') return;

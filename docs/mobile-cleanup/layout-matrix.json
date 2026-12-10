@@ -1,0 +1,2542 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "theme": "light",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 500,
+      "width": 320,
+      "height": 68
+    },
+    "board": {
+      "x": 10,
+      "y": 149,
+      "width": 300,
+      "height": 469.5
+    },
+    "primaryCourse": {
+      "x": 46,
+      "y": 303.5,
+      "width": 256,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 28,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 176,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 73,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "theme": "light",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 500,
+      "width": 320,
+      "height": 68
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 300,
+      "height": 351
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 28,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 176,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 73,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "theme": "dark",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 500,
+      "width": 320,
+      "height": 68
+    },
+    "board": {
+      "x": 10,
+      "y": 149,
+      "width": 300,
+      "height": 469.5
+    },
+    "primaryCourse": {
+      "x": 46,
+      "y": 303.5,
+      "width": 256,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 28,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 176,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 73,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "theme": "dark",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 500,
+      "width": 320,
+      "height": 68
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 300,
+      "height": 351
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 28,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 176,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 73,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 73,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "theme": "light",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 732,
+      "width": 360,
+      "height": 68
+    },
+    "board": {
+      "x": 10,
+      "y": 149,
+      "width": 340,
+      "height": 624.5
+    },
+    "primaryCourse": {
+      "x": 46,
+      "y": 303.5,
+      "width": 296,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 28,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 216,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 83,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "theme": "light",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 732,
+      "width": 360,
+      "height": 68
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 340,
+      "height": 583
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 28,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 216,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 83,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "theme": "dark",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 732,
+      "width": 360,
+      "height": 68
+    },
+    "board": {
+      "x": 10,
+      "y": 149,
+      "width": 340,
+      "height": 624.5
+    },
+    "primaryCourse": {
+      "x": 46,
+      "y": 303.5,
+      "width": 296,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 28,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 216,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 83,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "theme": "dark",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 732,
+      "width": 360,
+      "height": 68
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 340,
+      "height": 583
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 28,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 216,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 83,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 83,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 776,
+      "width": 390,
+      "height": 68
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 370,
+      "height": 624.5
+    },
+    "primaryCourse": {
+      "x": 46,
+      "y": 267.5,
+      "width": 326,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 142.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 131.359375,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 776,
+      "width": 390,
+      "height": 68
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 370,
+      "height": 627
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 142.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 131.359375,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 776,
+      "width": 390,
+      "height": 68
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 370,
+      "height": 624.5
+    },
+    "primaryCourse": {
+      "x": 46,
+      "y": 267.5,
+      "width": 326,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 142.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 131.359375,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 776,
+      "width": 390,
+      "height": 68
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 370,
+      "height": 627
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 142.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 131.359375,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 90.5,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "theme": "light",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 430,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 864,
+      "width": 430,
+      "height": 68
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 410,
+      "height": 686
+    },
+    "primaryCourse": {
+      "x": 46,
+      "y": 267.5,
+      "width": 366,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 142.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 144.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "theme": "light",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 430,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 864,
+      "width": 430,
+      "height": 68
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 410,
+      "height": 715
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 142.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 144.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "theme": "dark",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 430,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 864,
+      "width": 430,
+      "height": 68
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 410,
+      "height": 686
+    },
+    "primaryCourse": {
+      "x": 46,
+      "y": 267.5,
+      "width": 366,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 142.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 146.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "theme": "dark",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 430,
+      "height": 56
+    },
+    "navigation": {
+      "x": 0,
+      "y": 864,
+      "width": 430,
+      "height": 68
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 410,
+      "height": 715
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 142.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 146.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 100.5,
+        "height": 59,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 650,
+    "height": 360,
+    "theme": "light",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 650,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 286.53125,
+      "height": 48
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 630,
+      "height": 464.5
+    },
+    "primaryCourse": {
+      "x": 338,
+      "y": 267.5,
+      "width": 294,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 65.46875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 68.625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 68.625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.640625,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 650,
+    "height": 360,
+    "theme": "light",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 650,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 286.671875,
+      "height": 48
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 630,
+      "height": 213
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 65.328125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 68.65625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.671875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 68.671875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.671875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 650,
+    "height": 360,
+    "theme": "dark",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 650,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 286.53125,
+      "height": 48
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 630,
+      "height": 464.5
+    },
+    "primaryCourse": {
+      "x": 338,
+      "y": 267.5,
+      "width": 294,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 65.46875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 68.625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.640625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 68.625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.640625,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 650,
+    "height": 360,
+    "theme": "dark",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 650,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 286.671875,
+      "height": 48
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 630,
+      "height": 213
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 65.328125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 68.65625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.671875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 68.671875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.671875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "theme": "light",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 844,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 401.84375,
+      "height": 48
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 824,
+      "height": 494.5
+    },
+    "primaryCourse": {
+      "x": 532,
+      "y": 267.5,
+      "width": 294,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 144.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 97.453125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 97.46875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 97.453125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 97.46875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "theme": "light",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 844,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 401.84375,
+      "height": 48
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 824,
+      "height": 243
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 144.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 97.453125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 97.46875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 97.453125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 97.46875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "theme": "dark",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 844,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 399.84375,
+      "height": 48
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 824,
+      "height": 494.5
+    },
+    "primaryCourse": {
+      "x": 532,
+      "y": 267.5,
+      "width": 294,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 146.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 96.953125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 96.96875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 96.953125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 96.96875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "theme": "dark",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 844,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 399.84375,
+      "height": 48
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 824,
+      "height": 243
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 146.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 96.953125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 96.96875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 96.953125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 96.96875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1100,
+    "height": 500,
+    "theme": "light",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1100,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 657.84375,
+      "height": 48
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 1080,
+      "height": 604.5
+    },
+    "primaryCourse": {
+      "x": 788,
+      "y": 267.5,
+      "width": 294,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 144.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 161.453125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 161.46875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 161.453125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 161.46875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1100,
+    "height": 500,
+    "theme": "light",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1100,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 657.84375,
+      "height": 48
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 1080,
+      "height": 351.40625
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 144.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 161.453125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 161.46875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 161.453125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 161.46875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1100,
+    "height": 500,
+    "theme": "dark",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1100,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 655.84375,
+      "height": 48
+    },
+    "board": {
+      "x": 10,
+      "y": 113,
+      "width": 1080,
+      "height": 604.5
+    },
+    "primaryCourse": {
+      "x": 788,
+      "y": 267.5,
+      "width": 294,
+      "height": 129
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 146.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 160.953125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 160.96875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 160.953125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 160.96875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1100,
+    "height": 500,
+    "theme": "dark",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1100,
+      "height": 56
+    },
+    "navigation": {
+      "x": 8,
+      "y": 3.5,
+      "width": 655.84375,
+      "height": 48
+    },
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 10,
+      "y": 114,
+      "width": 1080,
+      "height": 351.40625
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 170,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "בחירת תואר ומסננים · מדעי המחשב — מסלול כללי תלת־שנתי · 2025-2026 · מידע חלקי",
+        "width": 146.15625,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "ביטול פעולה",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 44,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "תכנון התואר",
+        "width": 160.953125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 160.96875,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": "חיפוש קורסים",
+        "width": 160.953125,
+        "height": 44,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 160.96875,
+        "height": 44,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "theme": "light",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 91
+    },
+    "navigation": null,
+    "board": {
+      "x": 22,
+      "y": 368.734375,
+      "width": 1396,
+      "height": 630.59375
+    },
+    "primaryCourse": {
+      "x": 634,
+      "y": 559.328125,
+      "width": 238,
+      "height": 110.390625
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 257,
+        "height": 47,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.921875,
+        "height": 32,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 79.9375,
+        "height": 32,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 33,
+        "height": 33,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 33,
+        "height": 33,
+        "inside": true
+      },
+      {
+        "label": "איך זה עובד?",
+        "width": 88.25,
+        "height": 34,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "theme": "light",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 91
+    },
+    "navigation": null,
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 26,
+      "y": 266.375,
+      "width": 1080,
+      "height": 611.03125
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 257,
+        "height": 47,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.921875,
+        "height": 32,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 79.9375,
+        "height": 32,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 33,
+        "height": 33,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 33,
+        "height": 33,
+        "inside": true
+      },
+      {
+        "label": "איך זה עובד?",
+        "width": 88.25,
+        "height": 34,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "theme": "dark",
+    "route": "planner",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 91
+    },
+    "navigation": null,
+    "board": {
+      "x": 22,
+      "y": 368.734375,
+      "width": 1396,
+      "height": 630.59375
+    },
+    "primaryCourse": {
+      "x": 634,
+      "y": 559.328125,
+      "width": 238,
+      "height": 110.390625
+    },
+    "graph": null,
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 257,
+        "height": 47,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.921875,
+        "height": 32,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 79.9375,
+        "height": 32,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 33,
+        "height": 33,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 33,
+        "height": 33,
+        "inside": true
+      },
+      {
+        "label": "איך זה עובד?",
+        "width": 88.25,
+        "height": 34,
+        "inside": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "theme": "dark",
+    "route": "tree",
+    "pageOverflow": false,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 91
+    },
+    "navigation": null,
+    "board": null,
+    "primaryCourse": null,
+    "graph": {
+      "x": 26,
+      "y": 266.375,
+      "width": 1080,
+      "height": 611.03125
+    },
+    "averageInMain": false,
+    "headerTargets": [
+      {
+        "label": "BranchQuest — לדף הבית",
+        "width": 257,
+        "height": 47,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 68.921875,
+        "height": 32,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 79.9375,
+        "height": 32,
+        "inside": true
+      },
+      {
+        "label": "דיווח על תקלה או שליחת משוב",
+        "width": 33,
+        "height": 33,
+        "inside": true
+      },
+      {
+        "label": null,
+        "width": 33,
+        "height": 33,
+        "inside": true
+      },
+      {
+        "label": "איך זה עובד?",
+        "width": 88.25,
+        "height": 34,
+        "inside": true
+      }
+    ],
+    "errors": []
+  }
+]

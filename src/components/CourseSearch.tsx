@@ -99,7 +99,7 @@ export default function CourseSearch({ courses, allCourses, onSelect, disabled =
 
   function select(course: Course) {
     onSelect(course);
-    setQuery('');
+    if(!previewOnSelect)setQuery('');
     setActiveIndex(0);
     inputRef.current?.focus();
     ignoreReturnFocus.current=previewOnSelect;
@@ -148,6 +148,7 @@ export default function CourseSearch({ courses, allCourses, onSelect, disabled =
           disabled={disabled}
           onChange={(event) => { setQuery(event.target.value); setOpen(true); }}
           onFocus={() => {if(ignoreReturnFocus.current){ignoreReturnFocus.current=false;return;}setOpen(true);}}
+          onClick={() => {if(previewOnSelect)setOpen(true);}}
           onKeyDown={onKeyDown}
         />
         {query ? (

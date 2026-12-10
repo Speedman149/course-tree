@@ -30,9 +30,9 @@ export function useAcademic(index:CourseIndex=emptyIndex){
   const previous=latest.current;if(previous.blocked!==null||pendingRef.current)return false;setPlacementNotice('');
   try{
    const candidate=academicReducer(previous.state,action);if(candidate===previous.state)return true;
-   const result=prepareAcademicMutation(previous.state,candidate,index);
+   const result=prepareAcademicMutation(previous.state,candidate,index,false,action.type==='put'?'add':action.type==='replace'?'restore':'move');
    if(result.conflicts.length){setReview({previous:previous.state,state:result.state,conflicts:result.conflicts,kind,importBefore,existing:false});return true;}
-   if(result.redundant)setPlacementNotice('הקורס כבר קיים בסמסטר. לא נוצר עותק נוסף.');
+   if(result.redundant&&((action.type==='move'&&action.location!=='wishlist')||(action.type==='put'&&action.entry.location!=='wishlist')))setPlacementNotice('הקורס כבר קיים בסמסטר. לא נוצר עותק נוסף.');
    return commit(result.state,kind,importBefore);
   }catch{setSession({...previous,error:'הפעולה חורגת ממגבלות התכנון או מכילה מידע לא תקין. לא בוצע שינוי.'});return false;}
  },[index,commit,setReview]);
@@ -46,6 +46,9 @@ export function useAcademic(index:CourseIndex=emptyIndex){
    setReview(null);setPlacementNotice('ההתנגשויות נפתרו. הרשומות שהוחלפו נשמרו בהיסטוריה לשחזור; אפשר לבטל את הפעולה.');return true;
   }catch{setSession(previous=>({...previous,error:'לא ניתן לשמור את הבחירה. המידע השמור לא שונה.'}));return false;}
  },[index,commit,setReview]);
+ const getState=useCallback(()=>latest.current.state,[]);
+ // Once per catalog index, normalize only proven redundant wishes. Conflicting records remain reviewable.
+ useEffect(()=>{if(!index.size||latest.current.blocked!==null||pendingRef.current)return;const before=latest.current.state,result=prepareAcademicMutation(before,before,index,false,'restore');if(result.state!==before&&!result.conflicts.length)commit(result.state);},[index,commit]);
  const existingConflicts=useMemo(()=>placementConflicts(session.state,index),[session.state,index]);
  const reviewConflicts=useCallback(()=>{const previous=latest.current.state,result=prepareAcademicMutation(previous,previous,index,true);if(result.conflicts.length)setReview({previous,state:result.state,conflicts:result.conflicts,kind:'edit',existing:true});},[index,setReview]);
  const undo=useCallback(()=>{setReview(null);const state=popAcademicHistory(latest.current.state);if(!state)return;setUndoCount(academicHistorySize());const next=persist({...latest.current,state});latest.current=next;setSession(next);},[persist,setReview]);
@@ -53,6 +56,6 @@ export function useAcademic(index:CourseIndex=emptyIndex){
  useEffect(()=>{const listener=(event:StorageEvent)=>{if(event.key!==ACADEMIC_KEY||event.newValue===null)return;try{const state=decodeAcademic(event.newValue);signature.current=event.newValue;setReview(null);clearAcademicHistory();setUndoCount(0);const next={state,blocked:null,error:''};latest.current=next;setSession(next);}catch{setSession(previous=>({...previous,error:'תכנון בחלון אחר אינו קריא; השינויים המקומיים נשמרו.'}));}};window.addEventListener('storage',listener);return()=>window.removeEventListener('storage',listener);},[setReview]);
  const recover=()=>{const next=persist({state:emptyAcademic(),blocked:null,error:''});latest.current=next;setSession(next);clearAcademicHistory();setUndoCount(0);};
  useEffect(()=>{clearAcademicImportNotice();},[]);
- return {state:session.state,send,undo,pendingReview,cancelReview,confirmReview,existingConflicts,reviewConflicts,placementNotice,isReviewPending,canUndo:undoCount>0,latestUndoKind:latestAcademicChange(),importNotice,error:session.error,blocked:session.blocked,recover};
+ return {state:session.state,getState,send,undo,pendingReview,cancelReview,confirmReview,existingConflicts,reviewConflicts,placementNotice,isReviewPending,canUndo:undoCount>0,latestUndoKind:latestAcademicChange(),importNotice,error:session.error,blocked:session.blocked,recover};
 }
 export type AcademicStore=ReturnType<typeof useAcademic>;

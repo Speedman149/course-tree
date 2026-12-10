@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import {openCollection,settledViewport} from './helpers/mobile-tools';
 import {expect,test as base,type Page} from '@playwright/test';
 import {PROGRESS_KEY,PROGRESS_VERSION} from '../src/lib/progress';
@@ -52,7 +53,7 @@ async function reveal(page:Page,id:string) {
 }
 async function hide(page:Page,id:string) {const b=edge(page,B,id);await b.focus();await b.press('Enter');await expect(b).toHaveCount(0);}
 async function all(page:Page) {const details=await menu(page),b=details.getByRole('button',{name:'הצגת כל הענפים של '+B,exact:true});await b.focus();await b.press('Enter');}
-async function filters(page:Page) {await page.keyboard.press('Escape');await page.getByRole('button',{name:'פתיחת מסנני המפה',exact:true}).click();}
+async function filters(page:Page) {await page.keyboard.press('Escape');await workspaceFilter(page).click();}
 async function closeFilters(page:Page) {await page.getByRole('button',{name:'הצגת המפה',exact:true}).click();}
 
 for(const width of [1440,390,320])test('partial automatic path supports independent reveals, refresh, show-all and collapse at '+width+'px',async({page},info)=>{
@@ -94,12 +95,12 @@ for(const width of [1440,390])test('partial branch menu follows the faculty/cata
  expect((await saved(page)).revealedForwardConnections).not.toContain(key(B,C));
  await filters(page);await page.getByRole('checkbox',{name:'מתמטיקה',exact:true}).check();await closeFilters(page);
  await count(page,1);await expect(node(page,F)).toHaveCount(0);await reveal(page,F);await expect(card(page)).toHaveAttribute('data-expansion','expanded');await expect(node(page,G)).toHaveCount(0);
- await page.getByRole('button',{name:'איפוס כל המסננים',exact:true}).click();await count(page,1);await expect(node(page,G)).toHaveCount(0);
+ if(await page.locator('.mobile-header-filters').isVisible()){await workspaceFilter(page).click();await page.getByRole('button',{name:'איפוס כל המסננים',exact:true}).click();await closeFilters(page);}else await page.getByRole('button',{name:'איפוס כל המסננים',exact:true}).click();await count(page,1);await expect(node(page,G)).toHaveCount(0);
  await all(page);await expect(node(page,G)).toHaveCount(1);await expect(node(page,H)).toHaveCount(0);
  await expect.poll(async()=>(await saved(page))?.revealedForwardConnections).toContain(key(B,G));
  await filters(page);await page.getByRole('button',{name:'ניקוי הכול',exact:true}).click();await page.getByRole('checkbox',{name:'מדעי המחשב',exact:true}).check();await closeFilters(page);
  await expect(node(page,F)).toHaveCount(0);await expect(node(page,B).locator('.mark-button')).toHaveAttribute('aria-pressed','true');
- await page.getByRole('button',{name:'איפוס כל המסננים',exact:true}).click();await expect(node(page,F)).toHaveCount(1);
+ if(await page.locator('.mobile-header-filters').isVisible()){await workspaceFilter(page).click();await page.getByRole('button',{name:'איפוס כל המסננים',exact:true}).click();await closeFilters(page);}else await page.getByRole('button',{name:'איפוס כל המסננים',exact:true}).click();await expect(node(page,F)).toHaveCount(1);
  expect((await saved(page)).addedCourseIds).toEqual([A,D]);
 });
 

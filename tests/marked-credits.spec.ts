@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import {openCollection, toolsTrigger} from './helpers/mobile-tools';
 import {expect, test as base, type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
@@ -31,7 +32,7 @@ for (const width of [1440, 320]) test(`marked credits update, include hidden cou
   }
   const collapse = node(page, A).locator('.expand-button'); await collapse.focus(); await collapse.press('Enter');
   await expect(node(page, B)).toHaveCount(0); await expect(node(page, C)).toHaveCount(0);
-  await page.getByRole('button', {name: 'פתיחת מסנני המפה'}).click();
+  await workspaceFilter(page).click();
   await page.getByRole('tab', {name: /סינון לפי פקולטה/}).click();
   await page.getByRole('button', {name: 'ניקוי הכול', exact: true}).click();
   await page.getByRole('checkbox', {name: 'מדעי המחשב', exact: true}).check();

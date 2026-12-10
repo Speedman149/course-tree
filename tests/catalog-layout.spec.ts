@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import {expect,test} from '@playwright/test';
 
 for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
@@ -6,7 +7,7 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   await page.goto('/?course=02340114');
   await expect(page.locator('.course-node.is-added .course-link')).toHaveText('02340114');
   await expect(page.getByRole('button',{name:viewport.width<=760?'פעולות עץ':'קורסים שהוספתי',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'פתיחת מסנני המפה'}).click();
+  await workspaceFilter(page).click();
   await page.getByRole('tab',{name:/קטלוג תואר/}).click();
   await expect(page.getByRole('combobox',{name:'שנת קטלוג',exact:true})).toHaveValue('2025-2026');
   await page.getByRole('textbox',{name:'חיפוש תואר'}).fill('סייבר');

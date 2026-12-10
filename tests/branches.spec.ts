@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import {openCollection, toolsTrigger} from './helpers/mobile-tools';
 import {expect, test as base, type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
@@ -130,7 +131,7 @@ test('one shared course and its red marking survive until both incoming branches
 
 test('hidden connections, expanded siblings, degree/faculty filters and markings survive refresh together', async ({page}) => {
   await diamond(page);
-  await page.getByRole('button', {name: 'פתיחת מסנני המפה'}).click();
+  await workspaceFilter(page).click();
   await page.getByRole('tab', {name: /קטלוג תואר/}).click();
   const program = catalog.programs.find(program => program.id === 'mapping-3-mapping-2025-2026');
   await page.getByRole('textbox', {name: 'חיפוש תואר'}).fill(program.officialName);
@@ -232,7 +233,7 @@ for (const baseline of footerBefore) test(`footer stays compact with original co
   await ready(page, '02340114');
   const height = await page.locator('.site-footer').evaluate(element => element.getBoundingClientRect().height);
   expect(height).toBeLessThan(baseline.height - 8);
-  await expect(page.locator('.site-disclaimer')).toHaveText('BranchQuest is an independent student project and is not affiliated with or endorsed by the Technion. Always verify degree requirements using official sources.');
+  if(baseline.viewport.width<=760)await expect(page.locator('.mobile-site-disclaimer')).toHaveCount(0);else await expect(page.locator('.site-disclaimer')).toHaveText('BranchQuest is an independent student project and is not affiliated with or endorsed by the Technion. Always verify degree requirements using official sources.');
   if (await toolsTrigger(page).isVisible()) await openCollection(page, 'marked');
   await expect(page.getByRole('button', {name: 'ניקוי סימונים', exact: true})).toBeVisible();
   if (await toolsTrigger(page).isVisible()) await expect(page.locator('[data-tools-section="marked"]>summary')).toBeVisible();

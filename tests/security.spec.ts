@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import { test as base, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { PROGRESS_KEY } from '../src/lib/progress';
@@ -34,7 +35,7 @@ test('HTML-like course, faculty, catalog and group names render as literal text'
   await search.fill('02340114');
   await expect(page.getByRole('option').filter({ hasText: '02340114' })).toContainText(payload);
   await search.press('Escape');
-  await page.getByRole('button', { name: 'פתיחת מסנני המפה' }).click();
+  await workspaceFilter(page).click();
   await page.getByRole('tab', { name: /קטלוג תואר/ }).click();
   await page.getByRole('textbox', { name: 'חיפוש תואר', exact: true }).fill(payload);
   await page.locator('.catalog-option').click();
@@ -82,7 +83,7 @@ test('invalid catalog metadata preserves the working graph and saved markings', 
   await page.route('**/data/catalogs.json', route => route.fulfill({ json: cat }));
   await page.goto('/');
   await expect(page.locator('.course-node.is-added.user-marked')).toBeVisible();
-  await page.getByRole('button', { name: 'פתיחת מסנני המפה' }).click();
+  await workspaceFilter(page).click();
   await page.getByRole('tab', { name: /קטלוג תואר/ }).click();
   await expect(page.locator('.catalog-option')).toHaveCount(0);
 });

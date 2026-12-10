@@ -1,0 +1,18 @@
+{
+  "environment": "Headless Chromium; 390x844; isolated fictional academic data",
+  "wishlist": {
+    "queryRetained": true,
+    "selectionRetained": true,
+    "listScrollRetained": true,
+    "moreScrollRetained": true,
+    "discardRejectedAndAccepted": true
+  },
+  "courseAddition": {
+    "gradeRetainedAcrossNestedInspection": true,
+    "creditsRetained": true,
+    "destinationRetained": true,
+    "parentSearchQueryRetained": true
+  },
+  "academicStateUnchanged": true,
+  "academicWrites": 0
+}

@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import {expect,test,type Page} from '@playwright/test';
 import {PROGRESS_KEY,PROGRESS_VERSION} from '../src/lib/progress';
 import {THEME_STORAGE_KEY} from '../src/lib/theme-bootstrap';
@@ -41,7 +42,7 @@ for(const width of [1440,390])test(`global layers reverse and persist at ${width
 });
 for(const width of [1440,390])test(`mandatory catalog preview excludes alternatives, cancels, batches and persists ${width}px`,async({page},info)=>{
  await ready(page,width,'dark','synthetic');const before=await saved(page);
- const open=async()=>{await page.getByRole('button',{name:'פתיחת מסנני המפה',exact:true}).click();await page.getByRole('tab',{name:/קטלוג תואר/}).click();await page.getByRole('button',{name:'הוסף קורסי חובה לעץ',exact:true}).click();return page.getByRole('dialog',{name:'הוספת קורסי חובה',exact:true});};
+ const open=async()=>{if(!await page.locator('.filter-panel').count())await workspaceFilter(page).click();await page.getByRole('tab',{name:/קטלוג תואר/}).click();await page.getByRole('button',{name:'הוסף קורסי חובה לעץ',exact:true}).click();return page.getByRole('dialog',{name:'הוספת קורסי חובה',exact:true});};
  let panel=await open();await expect(panel).toContainText('נמצאו 2 קורסי חובה מפורשים');await expect(panel).toContainText('הקטלוג מאומת חלקית');await panel.getByRole('button',{name:'ביטול',exact:true}).click();expect((await saved(page)).addedCourseIds).toEqual(before.addedCourseIds);
  panel=await open();await page.screenshot({animations:'disabled',path:info.outputPath('mandatory-preview.png')});await panel.getByRole('button',{name:'הוסף לעץ',exact:true}).click();await expect.poll(async()=>(await saved(page)).addedCourseIds).toEqual([A,B]);const after=await saved(page);expect(after.markedCourseIds).toEqual(before.markedCourseIds);expect(after.catalogId).toBe('synthetic');expect(after.expandedForward).toEqual(before.expandedForward);
  await page.reload();await expect(page.locator('.course-node').first()).toBeVisible();panel=await open();await expect(panel.getByRole('button',{name:'הוסף לעץ',exact:true})).toBeDisabled();expect((await saved(page)).addedCourseIds).toEqual([A,B]);
@@ -59,6 +60,6 @@ test('large mandatory curriculum renders once without expanding unrelated course
  const large={...dataset,courses:[course(A),course(SPORT),...ids.map((id,n)=>course(id,n?ids[n-1]:undefined)),course('00000999',ids.at(-1))]};
  const largeCatalog={...catalog,programs:[{...catalog.programs[0],officialName:'מסלול גדול סינתטי',mandatoryCourseIds:ids,electiveGroups:[],coverage:{status:'verified-listed',notes:[],mandatoryComplete:true}}]};
  await page.route('**/data/courses.json',r=>r.fulfill({json:large}));await page.route('**/data/catalogs.json',r=>r.fulfill({json:largeCatalog}));await page.reload();await expect(page.locator('.course-node').first()).toBeVisible();const before=await saved(page);
- await page.getByRole('button',{name:'פתיחת מסנני המפה',exact:true}).click();await page.getByRole('tab',{name:/קטלוג תואר/}).click();await page.getByRole('button',{name:'הוסף קורסי חובה לעץ',exact:true}).click();const panel=page.getByRole('dialog',{name:'הוספת קורסי חובה',exact:true});await expect(panel).toContainText('נמצאו 120 קורסי חובה');await panel.getByRole('button',{name:'הוסף לעץ',exact:true}).click();
+ await workspaceFilter(page).click();await page.getByRole('tab',{name:/קטלוג תואר/}).click();await page.getByRole('button',{name:'הוסף קורסי חובה לעץ',exact:true}).click();const panel=page.getByRole('dialog',{name:'הוספת קורסי חובה',exact:true});await expect(panel).toContainText('נמצאו 120 קורסי חובה');await panel.getByRole('button',{name:'הוסף לעץ',exact:true}).click();
  await expect(page.locator('.react-flow__node')).toHaveCount(121);const state=await saved(page);expect(state.addedCourseIds.length).toBe(121);expect(state.expandedForward).toEqual(before.expandedForward);expect(state.markedCourseIds).toEqual(before.markedCourseIds);expect(state.markedCourseQuantities).toEqual(before.markedCourseQuantities);expect(state.catalogId).toBe('synthetic');await expect(page.locator('.react-flow__node[data-id="00000999"]')).toHaveCount(0);
 });

@@ -43,7 +43,7 @@ export default function SiteFooter({treeCourseId,markedCount,storageAvailable=tr
    <button className="footer-destructive" onClick={onResetProgress}>איפוס התקדמות שמורה</button>
   </div>}
   {mobile && !storageAvailable && <p className="mobile-storage-warning" role="status">השמירה המקומית אינה זמינה כרגע</p>}
-  <FooterInformation aboutHref={aboutHref} navigate mobile={mobile}/>
+  <FooterInformation aboutHref={aboutHref} navigate mobile={mobile} quiet={typeof location!=='undefined'&&(location.pathname==='/'||location.pathname==='/planner')}/>
  </footer>;
 }
 export function AboutPage({treeCourseId}: {treeCourseId?: string}){

@@ -1,0 +1,90 @@
+{
+  "baselineCommit": "8a46c03b417d8b884ec76f41093cad09ed5a0087",
+  "currentCommit": "8a46c03b417d8b884ec76f41093cad09ed5a0087",
+  "unrelatedFiles": [
+    {
+      "path": "data/course-corrections.json",
+      "unchanged": true,
+      "sha256": "637a53941bca61098dd6a3e45609de2e198321cf472adf5b6a57a4e5b530c212"
+    },
+    {
+      "path": "docs/branch-verification/results.json",
+      "unchanged": true,
+      "sha256": "c815ec1cddedbdab3779f5e196813d1d39bb51eca64d3f0f272eb1987d05095a"
+    },
+    {
+      "path": "docs/feature-verification/results.json",
+      "unchanged": true,
+      "sha256": "61ad23383c20d6468d0e28ce01d25a0f56706e8aac8b71ca3ded49aa2d9a7b32"
+    },
+    {
+      "path": "scripts/curriculum-audit/audit_engine.py",
+      "unchanged": true,
+      "sha256": "3980fb582a0b1b7fde35fc307692b316544c46ab6c96d8d8adae5968fbdc2821"
+    },
+    {
+      "path": "scripts/curriculum-audit/fetch_official.mjs",
+      "unchanged": true,
+      "sha256": "9550ff66825cf8c0a3b7c61c9be9a071057f79f1fcaac5e63e2dd9d12bd3ac4a"
+    },
+    {
+      "path": "scripts/curriculum-audit/official_compare.py",
+      "unchanged": true,
+      "sha256": "5fb1542e8ca93d21f5eb593df0dbb7fce88acce73ae633cfb220f3c926a328d1"
+    },
+    {
+      "path": "scripts/curriculum-audit/run_audit.py",
+      "unchanged": true,
+      "sha256": "376181c73ede977656e0c090c590f4fd4ae355388d8842937a0c897c6576e8d2"
+    },
+    {
+      "path": "scripts/curriculum-audit/tests/test_audit.py",
+      "unchanged": true,
+      "sha256": "4a8b28f7a2564f164aba414eda0e46f628f4d9ddc5ced70887915ae0641ad41b"
+    }
+  ],
+  "protectedAcademicModules": [
+    {
+      "path": "src/lib/academic.ts",
+      "unchanged": true,
+      "sha256": "4c8c665712a14cf874ede041b8493230e8ad7cc28b726f0bca49eec752798b86"
+    },
+    {
+      "path": "src/lib/academic-average.ts",
+      "unchanged": true,
+      "sha256": "fd55d49de88192577082aede82c83c743ba03b947dd7d5731fb6e10a6ea921ea"
+    },
+    {
+      "path": "src/lib/planner-engine.ts",
+      "unchanged": true,
+      "sha256": "c41ba75bf743baaa2ced3ba0a8151458d946daa49b33afb800a9eea57bbb1b69"
+    },
+    {
+      "path": "src/lib/repeatable-courses.ts",
+      "unchanged": true,
+      "sha256": "41a33208fd14c9f4f7212f138e299a0a90a964f69dbf2eccaaf7d87d0f4dcb6e"
+    },
+    {
+      "path": "src/lib/planner-import.ts",
+      "unchanged": true,
+      "sha256": "093158f610fa0b30b0fbd9515cb2f3e6257ebfcae7e9d9e465518afd6bc3a66b"
+    },
+    {
+      "path": "src/lib/planner-import-session.ts",
+      "unchanged": true,
+      "sha256": "4c9bbf9e639ed29d7f11be48a5f20c24dbe957bf33fa57feeeacd4172be6b8c5"
+    },
+    {
+      "path": "src/lib/planner-transfer.ts",
+      "unchanged": true,
+      "sha256": "2374e8ca444b3f27a83e53266dbded5cd81cf5852d313dd97a771ecbb9e33a46"
+    },
+    {
+      "path": "src/lib/academic-history.ts",
+      "unchanged": true,
+      "sha256": "d14c380b69f3d57b9e1dd47d4f09ee7b0f9c9dbb510370248e85757d5bbf6cc6"
+    }
+  ],
+  "deploymentPerformed": false,
+  "newCommitOrPushPerformed": false
+}

@@ -1,3 +1,4 @@
+import {useTaskLayer} from '../lib/task-layers';
 import {useDismissible} from '../lib/use-dismissible';
 import {useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
@@ -24,6 +25,7 @@ function CollectionPopover({label, title, trigger, triggerClassName = '', prefer
   const [position, setPosition] = useState<CSSProperties>({});
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const {covered,style:layerStyle}=useTaskLayer(panelRef,open,false);
   const panelId = useId();
   const close = () => {
     setOpen(false);
@@ -100,7 +102,9 @@ function CollectionPopover({label, title, trigger, triggerClassName = '', prefer
       role="dialog"
       aria-label={label}
       dir="rtl"
-      style={position}
+      style={{...position,...layerStyle}}
+      inert={covered||undefined}
+      aria-hidden={covered||undefined}
       onPointerDown={event => event.stopPropagation()}
       onWheel={event => event.stopPropagation()}
       onKeyDown={event => {
@@ -148,7 +152,7 @@ export function AddedCoursesContent({courses, addedCourseIds, onAddedChange, onL
     });
   }, [addedCourseIds, query, courses]);
   return <>
-      <div className="collection-import-pair">{onImport && <button type="button" className="collection-import" onClick={() => {onNavigate(); onImport();}}><Download size={14}/>ייבוא מ־Cheesefork</button>}{onTranscriptImport && <button type="button" className="collection-import" onClick={() => {onNavigate(); onTranscriptImport();}}><FileUp size={14}/>ייבוא גיליון ציונים</button>}</div>
+      <div className="collection-import-pair">{onImport && <button type="button" className="collection-import" onClick={onImport}><Download size={14}/>ייבוא מ־Cheesefork</button>}{onTranscriptImport && <button type="button" className="collection-import" onClick={onTranscriptImport}><FileUp size={14}/>ייבוא גיליון ציונים</button>}</div>
       <button type="button" className="collection-clear-added" aria-label="הסרת כל הקורסים שהוספתי" disabled={!addedCourseIds.length} onClick={onClearAdded}>הסרת כל הקורסים</button>
       {addedCourseIds.length > 6 && <label className="collection-search"><Search size={14}/><input aria-label="חיפוש בקורסים שהוספתי" placeholder="מספר או שם קורס…" value={query} maxLength={1000} onChange={event => setQuery(event.target.value)}/></label>}
       <div className="collection-rows" role="list" aria-label="הקורסים שהוספתי לעץ">

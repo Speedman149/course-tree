@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import { readFileSync } from 'node:fs';
 import { expect, test as base, type Page } from '@playwright/test';
 import type { CourseDataset } from '../src/types';
@@ -8,9 +9,9 @@ const test=base.extend<{runtimeErrors:void}>({runtimeErrors:[async({page},use)=>
 async function ready(page:Page,root='02340114'){
  await page.goto(`/?course=${root}`);
  await expect(page.locator('.course-node.is-added .node-name')).toHaveText(courses.get(root)!.name);
- await expect(page.getByRole('button',{name:'פתיחת מסנני המפה'})).toBeEnabled();
+ await expect(workspaceFilter(page)).toBeEnabled();
 }
-async function open(page:Page){await page.getByRole('button',{name:'פתיחת מסנני המפה'}).click();await expect(page.getByRole('dialog',{name:'מסנני המפה'})).toBeVisible();}
+async function open(page:Page){await workspaceFilter(page).click();await expect(page.getByRole('dialog',{name:'מסנני המפה'})).toBeVisible();}
 async function close(page:Page){await page.getByRole('button',{name:'הצגת המפה',exact:true}).click();await expect(page.getByRole('dialog',{name:'מסנני המפה'})).toHaveCount(0);}
 async function faculty(page:Page,names:string[]){
  await page.getByRole('tab',{name:/סינון לפי פקולטה/}).click();await page.getByRole('button',{name:'ניקוי הכול',exact:true}).click();
@@ -78,7 +79,7 @@ test('catalog years retain different mathematical eligibility and switching prog
 test('mobile filters and developer credit remain usable without horizontal overflow',async({page})=>{
  await page.setViewportSize({width:390,height:844});await ready(page);await expect(page.locator('.map-developer-credit')).toBeVisible();await expect(page.locator('.map-developer-credit')).toHaveCSS('font-size','10px');
  await open(page);await faculty(page,['מדעי המחשב']);await catalog(page,'מדעי המחשב — מסלול כללי תלת־שנתי');await close(page);
- await expect(page.locator('.active-filter-summary')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await expect(workspaceFilter(page)).toHaveAttribute('aria-label',/מידע חלקי/);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await open(page);await page.getByRole('button',{name:'כל המקצועות — ללא סינון לפי קטלוג'}).click();await faculty(page,[]);await page.getByRole('button',{name:'בחירת הכול',exact:true}).click();await close(page);
  await expect(page.locator('.active-filter-summary')).toHaveCount(0);await expect(page.locator('.course-node.is-added')).toBeVisible();
 });

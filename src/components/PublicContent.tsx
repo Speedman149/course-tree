@@ -68,15 +68,15 @@ export function ExplorerInstructions(){
 export function ExplorerLoadingContent(){
  return <div className="loading-state initial-explorer-content"><LoaderCircle size={30} className="spin"/><h2>מחברים את הנקודות…</h2><p>טוענים את מפת קורסי הטכניון</p><div className="initial-loading-links"><a href="/about">אודות BranchQuest</a><a href="/feedback">שליחת משוב</a></div><noscript>יש להפעיל JavaScript כדי לחפש קורסים ולהשתמש במפה האינטראקטיבית.</noscript></div>;
 }
-function InitialFooter({progress=false}:{progress?:boolean}){
+function InitialFooter({progress=false,quiet=false}:{progress?:boolean;quiet?:boolean}){
  return <footer className="site-footer" aria-label="מידע על האתר">
   {progress&&<div className="saved-progress-controls initial-progress-controls"><span className="local-save-status" role="status">ההתקדמות נשמרת בדפדפן הזה</span><span className="marked-count">קורסים מסומנים: 0</span><button className="footer-destructive" disabled>ניקוי סימונים</button><span className="collection-control"><button type="button" className="marked-courses-trigger" disabled><Check size={12}/><span>רשימת מסומנים</span></button></span><span className="collection-control"><button type="button" className="added-courses-trigger" disabled><ListPlus size={13}/><span>קורסים שהוספתי (0)</span></button></span><button className="footer-destructive" disabled>איפוס התקדמות שמורה</button></div>}
-  <FooterInformation/>
+  <FooterInformation quiet={quiet}/>
  </footer>;
 }
 /** Route-specific first paint in the real application layout, shared with the loading application. */
 export function StaticPublicPage({route,onHelp}:{route:AppRoute|'not-found';onHelp?:()=>void}){
- if(route==='planner')return <div className="app-shell planner-shell" dir="rtl"><AppHeader view="planner" courses={[]} allCourses={[]} filtered={false} disabled searchAll={false} onSearchAllChange={noop} onSelect={noop} addedCourseIds={[]}/><main className="planner-loading"><h1>תכנון התואר</h1><p role="status">טוענים את התכנון והקורסים…</p><noscript>יש להפעיל JavaScript כדי לתכנן סמסטרים ולשמור התקדמות אקדמית.</noscript><a href="/about">אודות BranchQuest</a></main><InitialFooter/></div>;
+ if(route==='planner')return <div className="app-shell planner-shell" dir="rtl"><AppHeader view="planner" courses={[]} allCourses={[]} filtered={false} disabled searchAll={false} onSearchAllChange={noop} onSelect={noop} addedCourseIds={[]}/><main className="planner-loading"><h1>תכנון התואר</h1><p role="status">טוענים את התכנון והקורסים…</p><noscript>יש להפעיל JavaScript כדי לתכנן סמסטרים ולשמור התקדמות אקדמית.</noscript><a href="/about">אודות BranchQuest</a></main><InitialFooter quiet/></div>;
  if(route==='tree')return <div className="app-shell initial-explorer-shell" dir="rtl" onClickCapture={preserveInitialCourse}>
   <AppHeader courses={[]} allCourses={[]} filtered={false} disabled searchAll={false} onSearchAllChange={noop} onSelect={noop} addedCourseIds={[]} onHelp={onHelp}/>
   <main className="workspace">
@@ -85,7 +85,7 @@ export function StaticPublicPage({route,onHelp}:{route:AppRoute|'not-found';onHe
     <div className="graph-canvas"><button className="mobile-search-toggle initial-mobile-search" type="button" aria-label="חיפוש קורסים" disabled><Search size={20}/></button><ExplorerLoadingContent/></div>
     <div className="map-footnote"><ShieldCheck size={15}/><p>קשר במפה מציין דרישה לקורס. ייתכנו דרישות נוספות או חלופיות — בדקו את כלל הקדמים המלא בחלונית הקורס.</p><button disabled={!onHelp} onClick={onHelp}>פרטי המאגר<ExternalLink size={12}/></button></div>
    </section>
-  </main><InitialFooter progress/>
+  </main><InitialFooter progress quiet/>
  </div>;
  const feedback=route==='feedback';
  return <div className={`app-shell ${feedback?'feedback-shell':'about-shell'}`} dir="rtl" onClickCapture={preserveInitialCourse}>

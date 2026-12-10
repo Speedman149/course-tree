@@ -1,0 +1,30 @@
+
+Running 24 tests using 1 worker
+
+  ✓   1 tests/mobile-cleanup.spec.ts:9:43 › clean workspace and scoped header 320 (6.1s)
+  ✓   2 tests/mobile-cleanup.spec.ts:9:43 › clean workspace and scoped header 390 (5.3s)
+  ✓   3 tests/mobile-cleanup.spec.ts:9:43 › clean workspace and scoped header 430 (4.8s)
+  ✓   4 tests/mobile-cleanup.spec.ts:9:43 › clean workspace and scoped header 844 (5.0s)
+  ✓   5 tests/mobile-cleanup.spec.ts:9:43 › clean workspace and scoped header 1440 (5.6s)
+  ✓   6 tests/mobile-cleanup.spec.ts:16:1 › More, Lists, nested edits, X and Back retain their parents and context (7.5s)
+  ✓   7 tests/mobile-cleanup.spec.ts:23:1 › routine add, move and Undo have no success banner; list header Undo remains quiet (6.8s)
+  ✓   8 tests/mobile-cleanup.spec.ts:27:1 › direct desired launcher accepts actual pointer drop and protects completed grades (7.9s)
+  ✓   9 tests/mobile-cleanup.spec.ts:31:1 › offscreen wishlist target is temporary, reachable, cancellable and never writes during pointer motion (5.2s)
+  -  10 tests/mobile-cleanup.spec.ts:36:1 › touch handle drags directly into closed desired list, and reverse drag reaches the semester
+  ✓  11 tests/mobile-cleanup.spec.ts:41:1 › equivalent wishes and historical aliases consolidate; conflicting metadata still requires review (10.6s)
+  ✓  12 tests/mobile-cleanup.spec.ts:45:103 › mandatory preview is accurate and idempotent: missing (6.1s)
+  ✓  13 tests/mobile-cleanup.spec.ts:45:103 › mandatory preview is accurate and idempotent: present (3.7s)
+  ✓  14 tests/mobile-cleanup.spec.ts:45:103 › mandatory preview is accurate and idempotent: unassigned (3.6s)
+  ✓  15 tests/mobile-cleanup.spec.ts:45:103 › mandatory preview is accurate and idempotent: exemptions (3.6s)
+  ✓  16 tests/mobile-cleanup.spec.ts:45:103 › mandatory preview is accurate and idempotent: no-degree (5.6s)
+  ✓  17 tests/mobile-cleanup.spec.ts:45:103 › mandatory preview is accurate and idempotent: inventory (5.1s)
+  ✓  18 tests/mobile-cleanup.spec.ts:52:1 › tutorial sections cover current planner and imports without writing academic state (7.7s)
+  ✓  19 tests/mobile-cleanup.spec.ts:55:1 › tree gives graph space to courses; relocated legend, filtering and disclaimer remain reachable (6.7s)
+  ✓  20 tests/mobile-cleanup.spec.ts:59:1 › saved redundant wishes consolidate recoverably while conflicts and repeat quantities survive (3.2s)
+  ✓  21 tests/mobile-cleanup.spec.ts:62:1 › ordinary additions and historical alias additions to desired courses are quiet no-ops (10.3s)
+  ✓  22 tests/mobile-cleanup.spec.ts:65:1 › bulk movement with an exact wish and a metadata conflict commits only after review and supports Undo (5.8s)
+  ✓  23 tests/mobile-cleanup.spec.ts:69:1 › shared desired-list imports recognize existing courses and repeated imports without copies (5.8s)
+  ✓  24 tests/mobile-cleanup.spec.ts:72:1 › private backup restoration consolidates redundant wishes and remains one undoable protected operation (4.8s)
+
+  1 skipped
+  23 passed (2.3m)

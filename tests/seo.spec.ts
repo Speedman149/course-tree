@@ -23,7 +23,7 @@ for(const route of ['tree','planner','about','feedback'] as const)test(`public $
  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://branchquest.app'+PUBLIC_PAGES[route].path);
  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content','BranchQuest');await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content','summary_large_image');
  expect(JSON.parse(await page.locator('#website-jsonld').textContent()??'{}')).toEqual(WEBSITE_SCHEMA);
- await page.locator('.mobile-site-disclaimer>summary').click();await expect(page.locator('.site-disclaimer:visible')).toContainText('is not affiliated with or endorsed by the Technion');
+ if(route==='tree'||route==='planner'){await expect(page.locator('.mobile-site-disclaimer')).toHaveCount(0);await expect(page.locator('.site-footer').getByRole('link',{name:'אודות / About',exact:true})).toBeVisible();}else{await page.locator('.mobile-site-disclaimer>summary').click();await expect(page.locator('.site-disclaimer:visible')).toContainText('is not affiliated with or endorsed by the Technion');}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  if(route==='tree'){await expect(page.locator('main h1')).toHaveText('עץ קורסים בטכניון');expect(await page.locator('noscript').textContent()).toBe('יש להפעיל JavaScript כדי לחפש קורסים ולהשתמש במפה האינטראקטיבית.');}
  await page.screenshot({path:info.outputPath(`static-${route}-320.png`),fullPage:true});await context.close();

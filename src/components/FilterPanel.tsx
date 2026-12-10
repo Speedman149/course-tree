@@ -1,3 +1,5 @@
+import {createPortal} from 'react-dom';
+import {useTaskLayer} from '../lib/task-layers';
 import {restoreTaskFocus} from '../lib/task-focus';
 import {useTaskNavigation} from '../lib/mobile-task-navigation';
 import {lockOverlayScroll} from '../lib/overlay-scroll';
@@ -45,11 +47,12 @@ export default function FilterPanel({ faculties, selected, onFacultiesChange, ca
       yearInitialized.current = true;
     }
   }, [catalogs, activeCatalog]);
-  const panelRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLElement>(null),layer=useRef<HTMLDivElement>(null);
+  const {covered,style:layerStyle}=useTaskLayer(layer);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     panelRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.stopPropagation(); onClose(); } };
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape'&&!layer.current?.inert) { event.stopPropagation(); onClose(); } };
     document.addEventListener('keydown', escape);
     return () => { document.removeEventListener('keydown', escape); restoreTaskFocus(previous); };
   }, [onClose]);
@@ -74,7 +77,7 @@ export default function FilterPanel({ faculties, selected, onFacultiesChange, ca
   const renderOption = (program: DegreeCatalog) => <button key={program.id} className={`catalog-option ${activeCatalog?.id === program.id ? 'selected' : ''}`} onClick={() => onCatalogChange(program.id)} aria-pressed={activeCatalog?.id === program.id}>
     <span><strong>{programTitle(program)}</strong><small>{categoryNames[program.programCategory ?? 'standard']} · {program.catalogYear}{program.durationYears ? ` · ${program.durationYears} שנים` : ''}</small><small className={program.coverage.status === 'inventory-only' ? 'catalog-incomplete-label' : ''}>{coverageLabel(program)}</small>{program.facultyIds.length > 1 && <small>משותף: {program.facultyIds.map(facultyName).join(' · ')}</small>}</span>{activeCatalog?.id === program.id ? <Check size={17}/> : <ChevronDown size={14}/>}
   </button>;
-  return <div className="filter-overlay" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+  return createPortal(<div ref={layer} inert={covered||undefined} aria-hidden={covered||undefined} style={layerStyle} className="filter-overlay" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <aside ref={panelRef} className="filter-panel" role="dialog" aria-modal="true" aria-label="מסנני המפה" dir="rtl" onKeyDown={event => {
       if (event.key !== 'Tab') return;
       const elements = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button,input,select,a[href],summary')).filter(el => !el.hasAttribute('disabled') && el.getClientRects().length > 0);
@@ -113,9 +116,9 @@ export default function FilterPanel({ faculties, selected, onFacultiesChange, ca
           </> : <p className="filter-warning">{catalogError ? 'מאגר התארים לא נטען. סינון הפקולטות והמפה הכללית זמינים.' : 'טוענים את מאגר התארים…'}</p>}
         </div>}
       </div>
-      <footer className="filter-panel-footer"><p><strong>שילוב המסננים:</strong> קורס צריך להשתייך גם לקטלוג הנבחר וגם לאחת הפקולטות המסומנות. חקירת קדמים אחורה אינה מסוננת.</p><button className="modal-primary" onClick={onClose}><Check size={15}/>הצגת המפה</button></footer>
+      <footer className="filter-panel-footer"><p><strong>שילוב המסננים:</strong> קורס צריך להשתייך גם לקטלוג הנבחר וגם לאחת הפקולטות המסומנות. חקירת קדמים אחורה אינה מסוננת.</p><button className="filter-reset" onClick={()=>{onFacultiesChange(null);onCatalogChange('');setQuery('');setFacultyQuery('');}}>איפוס כל המסננים</button><button className="modal-primary" onClick={onClose}><Check size={15}/>הצגת המפה</button></footer>
     </aside>
-  </div>;
+  </div>,document.body);
 }
 
 function CatalogDetails({ catalog, dataset, courses, onCourseSelect,courseSelectionTarget='tree' }: {courseSelectionTarget?:'tree'|'planner'; catalog: DegreeCatalog; dataset: CatalogDataset; courses: ReadonlyMap<string, Course>; onCourseSelect: (course: Course) => void }) {

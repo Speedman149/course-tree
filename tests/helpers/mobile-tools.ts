@@ -1,7 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {PROGRESS_KEY} from '../../src/lib/progress';
 
-export const toolsTrigger = (page: Page) => page.getByRole('button', {name: 'פעולות עץ', exact: true});
+export const toolsTrigger = (page: Page) => page.locator('.map-actions > .mobile-tools-trigger');
 export const toolsPanel = (page: Page) => page.getByRole('dialog', {name: 'פעולות עץ', exact: true});
 export async function openTools(page: Page) {
   if (!await toolsPanel(page).isVisible()) {

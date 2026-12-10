@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import { expect, test as base, type Page } from '@playwright/test';
 import { PROGRESS_KEY } from '../src/lib/progress';
 
@@ -138,7 +139,7 @@ test('course collapse and arrow collapse retain a downstream pin and unrelated e
 
 test('filtered connecting courses stay hidden but manual prerequisite exploration remains unfiltered', async ({ page }) => {
   await ready(page, C);
-  await page.getByRole('button', { name: 'פתיחת מסנני המפה' }).click();
+  await workspaceFilter(page).click();
   await page.getByRole('button', { name: 'ניקוי הכול', exact: true }).click();
   await page.getByRole('checkbox', { name: 'מדעי המחשב', exact: true }).check();
   await page.getByRole('button', { name: 'הצגת המפה', exact: true }).click();

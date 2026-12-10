@@ -1,3 +1,7 @@
+import {restoreTaskFocus} from '../lib/task-focus';
+import {useTaskLayer} from '../lib/task-layers';
+import {useTaskNavigation} from '../lib/mobile-task-navigation';
+import {useMobileLayout} from '../lib/use-mobile-layout';
 import {useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent} from 'react';
 import {lockOverlayScroll} from '../lib/overlay-scroll';
 import {createPortal} from 'react-dom';
@@ -33,6 +37,7 @@ const errors = {
 export default function CheeseforkImport({courses, addedCourseIds, markedCourseIds, onConfirm, onClose, returnFocus,academicState,semesters=[],currentSemester,defaultPlanner=false,onPlanConfirm}: Props) {
   const titleId = useId(), inputId = useId();
   const panel = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
+  const layer=useRef<HTMLDivElement>(null),{covered,style:layerStyle}=useTaskLayer(layer),mobile=useMobileLayout();
   const controller = useRef<AbortController | null>(null), busy = useRef(false), confirmed = useRef(false);
   const [link, setLink] = useState(''), [loading, setLoading] = useState(false), [error, setError] = useState('');
   const [schedule, setSchedule] = useState<SharedSchedule | null>(null);
@@ -41,6 +46,8 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
   const [semesterId,setSemesterId]=useState(currentSemester??semesters[0]?.id??'unassigned');
   const [outcome, setOutcome] = useState<ImportOutcome | null>(null);
   const [bounds, setBounds] = useState<CSSProperties>({});
+  const allowDiscard=()=>!mobile||!(link||schedule&&!outcome)||window.confirm('יש פרטים שטרם נשמרו. לצאת מהחלונית ולבטל אותם?');
+  useTaskNavigation(true,onClose,allowDiscard);
   const preview = useMemo(() => matchScheduleCourses(schedule?.courseIds ?? [], courses), [schedule, courses]);
   const selectedIds = preview.matched.filter(({course}) => selected.has(course.id)).map(({course}) => course.id);
   const credits = summarizeMarkedCredits(courses, selectedIds);
@@ -65,19 +72,19 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
     const frame = requestAnimationFrame(() => {input.current?.focus({preventScroll: true}); input.current?.scrollIntoView({block: 'nearest', inline: 'nearest'});});
     return () => {
       controller.current?.abort(); cancelAnimationFrame(frame); releaseScroll();
-      requestAnimationFrame(() => {if (returnFocus?.isConnected) returnFocus.focus({preventScroll: true});});
+      restoreTaskFocus(returnFocus);
     };
   }, [returnFocus]);
   useLayoutEffect(() => {
-    if (!schedule && !outcome) return;
+    if (covered||!schedule && !outcome) return;
     panel.current?.querySelector<HTMLElement>('.cheesefork-body')?.scrollTo(0, 0);
     panel.current?.querySelector<HTMLElement>('[data-preview-focus]')?.focus({preventScroll: true});
-  }, [schedule, outcome]);
+  }, [schedule, outcome,covered]);
   useEffect(() => {
-    const escape = (event: KeyboardEvent) => {if (event.key === 'Escape') {event.preventDefault(); onClose();}};
+    const escape = (event: KeyboardEvent) => {if (!covered&&event.key === 'Escape') {event.preventDefault();if(allowDiscard())onClose();}};
     document.addEventListener('keydown', escape);
     return () => document.removeEventListener('keydown', escape);
-  }, [onClose]);
+  }, [onClose,covered,mobile,link,schedule,outcome]);
   useEffect(() => {if (loading) input.current?.focus({preventScroll: true});}, [loading]);
 
   const retrieve = async (event: FormEvent) => {
@@ -100,16 +107,16 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
     confirmed.current = true;
     try{setOutcome(destination==='planner'&&onPlanConfirm?onPlanConfirm(selectedIds,semesterId):onConfirm(selectedIds,destination==='planner'?'tree':destination));setLink('');setSchedule(null);setSelected(new Set());}catch{confirmed.current=false;setError('לא ניתן לייבא לתכנון: בדקו את האחסון ואת מגבלות התכנון. לא בוצע שינוי.');}
   };
-  return createPortal(<div className="modal-overlay cheesefork-overlay" style={bounds} onPointerDown={event=>{if(event.target===event.currentTarget)event.preventDefault();}}>
+  return createPortal(<div ref={layer} inert={covered||undefined} aria-hidden={covered||undefined} className="modal-overlay cheesefork-overlay" style={{...bounds,...layerStyle}} onPointerDown={event=>{if(event.target===event.currentTarget)event.preventDefault();}}>
     <div ref={panel} className="modal cheesefork-modal nodrag nopan nowheel" role="dialog" aria-modal="true" aria-labelledby={titleId} dir="rtl" onKeyDown={event => {
-      if (event.key === 'Escape') {event.preventDefault(); event.stopPropagation(); onClose(); return;}
+      if (event.key === 'Escape') {event.preventDefault(); event.stopPropagation();if(allowDiscard())onClose(); return;}
       if (event.key !== 'Tab') return;
       const elements = [...event.currentTarget.querySelectorAll<HTMLElement>('button,input,select,a[href],[tabindex="0"]')].filter(el => !el.hasAttribute('disabled') && el.getClientRects().length > 0);
       const first = elements[0], last = elements.at(-1), active = document.activeElement;
       if (event.shiftKey && (active === first || !elements.includes(active as HTMLElement))) {event.preventDefault(); last?.focus();}
       else if (!event.shiftKey && (active === last || !elements.includes(active as HTMLElement))) {event.preventDefault(); first?.focus();}
     }}>
-      <link rel="stylesheet" href={visualStyles} precedence="planner-visual"/><header className="cheesefork-heading"><Download size={21}/><h2 id={titleId}>ייבוא מ־Cheesefork</h2><button className="icon-button" type="button" aria-label="סגירת הייבוא" onClick={onClose}><X size={20}/></button></header>
+      <link rel="stylesheet" href={visualStyles} precedence="planner-visual"/><header className="cheesefork-heading"><Download size={21}/><h2 id={titleId}>ייבוא מ־Cheesefork</h2><button className="icon-button" type="button" aria-label="סגירת הייבוא" onClick={()=>{if(allowDiscard())onClose();}}><X size={20}/></button></header>
       <div className="cheesefork-body">
         {outcome ? <div className="cheesefork-success" role="status" tabIndex={-1} data-preview-focus>
           <Check size={28}/><h3>{outcome.pending?'נפתחה בדיקת כפילויות — נדרשת הכרעה לפני השמירה':'הייבוא הושלם'}</h3>{!outcome.pending&&<p>{destination==='planner'?'נוספו לתכנון':'נוספו לעץ'}: {outcome.added} · סומנו: {outcome.marked}</p>}{outcome.unchanged > 0 && <p>{outcome.unchanged} קורסים כבר היו ביעד שבחרתם ונשמרו ללא שינוי.</p>}

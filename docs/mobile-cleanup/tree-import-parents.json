@@ -1,0 +1,42 @@
+[
+  {
+    "engine": "chromium",
+    "width": 390,
+    "cheeseforkReturnedToParent": true,
+    "transcriptReturnedToParent": true,
+    "queryRetained": true,
+    "focusReturnedToTaskAction": true,
+    "academicStateUnchanged": true,
+    "academicWrites": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "cheeseforkReturnedToParent": true,
+    "transcriptReturnedToParent": true,
+    "queryRetained": true,
+    "focusReturnedToTaskAction": true,
+    "academicStateUnchanged": true,
+    "academicWrites": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "cheeseforkReturnedToParent": true,
+    "transcriptReturnedToParent": true,
+    "queryRetained": true,
+    "focusReturnedToTaskAction": true,
+    "academicStateUnchanged": true,
+    "academicWrites": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 1440,
+    "cheeseforkReturnedToParent": true,
+    "transcriptReturnedToParent": true,
+    "queryRetained": true,
+    "focusReturnedToTaskAction": true,
+    "academicStateUnchanged": true,
+    "academicWrites": 0
+  }
+]

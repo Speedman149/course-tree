@@ -1,13 +1,14 @@
 import type {Page} from '@playwright/test';
 /** Independent rendered-color audit: composites actual CSS backgrounds and measures visible text. */
 export async function auditDark(page:Page,scope='body'){
+ const rootLocator=page.locator(scope).filter({visible:true}).last();
  // Audit the settled presentation, including an ancestor overlay's fade, rather than an entry frame.
- await page.locator(scope).evaluate(async root=>{
+ await rootLocator.evaluate(async root=>{
   const motion=new Set(root.getAnimations({subtree:true}));let ancestor=root.parentElement;
   while(ancestor){for(const animation of ancestor.getAnimations())motion.add(animation);ancestor=ancestor.parentElement;}
   await Promise.all([...motion].filter(a=>a.playState==='running'&&Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a=>a.finished.catch(()=>undefined)));
  });
- return page.locator(scope).evaluate(root=>{
+ return rootLocator.evaluate(root=>{
   const canvas=document.createElement('canvas');canvas.width=canvas.height=1;const ctx=canvas.getContext('2d',{willReadFrequently:true})!,cache=new Map<string,number[]>();
   const rgba=(color:string)=>{if(cache.has(color))return cache.get(color)!;ctx.clearRect(0,0,1,1);ctx.fillStyle=color;ctx.fillRect(0,0,1,1);const a=[...ctx.getImageData(0,0,1,1).data];a[3]/=255;cache.set(color,a);return a;};
   const lum=(c:number[])=>c.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);

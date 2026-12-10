@@ -1,0 +1,39 @@
+{
+  "unit": "606 passed; no failures or skips.",
+  "chromium": "146 affected workflows passed together on the final build. The broader 482-test regression set was covered by an earlier full run (473 passed, 9 failed), followed by 9 successful reruns after corrections; that earlier run was not a single clean pass.",
+  "webkit": "23 workflows passed; 1 Chromium-CDP touch case skipped. Parent-return audits also passed at 390px and 1440px in both engines.",
+  "build": "TypeScript, production build, SEO/public metadata and shared-preview artifact checks passed. The existing large PDF chunk warning remains; PDF stays lazy-loaded.",
+  "matrix": "32 light/dark workspace views across 8 viewport sizes; no horizontal overflow, page errors or clipped upper-header controls.",
+  "drag": "Actual pointer and Chromium touch gestures tested. Zero academic writes during motion/cancellation; saved state unchanged after cancellation. Successful moves and Undo preserve academic records.",
+  "performance": "35- and 124-record fixtures: median host frame interval 16.7 ms before and after; median per-run p95 about 16.7–16.8 ms. Five warmed canceled drags per fixture/build, run sequentially. No physical-phone FPS claim.",
+  "regressionRun": {
+    "total": 482,
+    "fullRunPassed": 473,
+    "fullRunFailed": 9,
+    "correctionRerunPassed": 9,
+    "finalAffectedPassed": 146
+  },
+  "webKitRun": {
+    "passed": 23,
+    "skipped": 1,
+    "skipReason": "Touch input via Chromium CDP is unavailable in WebKit."
+  },
+  "contextAudits": [
+    "context-preservation.json",
+    "context-preservation-webkit.json",
+    "tree-import-parents.json"
+  ],
+  "fixtureRecords": [
+    35,
+    124
+  ],
+  "physicalPhoneTesting": false,
+  "deployed": false,
+  "committedOrPushed": false,
+  "commands": {
+    "unit": "npm test",
+    "build": "BRANCHQUEST_DEPLOYMENT_ENV=production npm run build",
+    "chromium": "npx playwright test tests/mobile-cleanup.spec.ts tests/mobile-redesign.spec.ts tests/planner-visual.spec.ts tests/planner-keyboard.spec.ts tests/planner-compact.spec.ts tests/academic-conflicts.spec.ts tests/cheesefork.spec.ts tests/transcript.spec.ts tests/collections.spec.ts tests/mobile-tools.spec.ts --workers=5",
+    "webkit": "npx playwright test --config=.cache/mobile-cleanup/webkit.config.ts --workers=2"
+  }
+}

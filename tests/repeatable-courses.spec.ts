@@ -1,3 +1,4 @@
+import {workspaceFilter} from './helpers/visual-planner';
 import {expect, test as base, type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import type {CourseDataset} from '../src/types';
@@ -32,7 +33,7 @@ for(const width of [1440,320])test(`repeat quantities update credits, clamp, per
  const after=await saved(page);for(const key of ['addedCourseIds','expandedForward','facultyIds','catalogId','highlightSatisfiedPrerequisites'])expect(after[key]).toEqual(before[key]);
  await page.keyboard.press('Escape');expect(await page.locator('.react-flow__node').evaluateAll(ns=>ns.map(n=>n.getAttribute('data-id')))).toEqual(ids);
  // A real faculty filter change leaves personal quantities intact, including hidden ball-games credit.
- await page.getByRole('button',{name:'פתיחת מסנני המפה'}).click();await page.getByRole('tab',{name:/סינון לפי פקולטה/}).click();await page.getByRole('button',{name:'ניקוי הכול',exact:true}).click();await page.getByRole('checkbox',{name:'מדעי המחשב',exact:true}).check();await page.getByRole('button',{name:'הצגת המפה',exact:true}).click();
+ await workspaceFilter(page).click();await page.getByRole('tab',{name:/סינון לפי פקולטה/}).click();await page.getByRole('button',{name:'ניקוי הכול',exact:true}).click();await page.getByRole('checkbox',{name:'מדעי המחשב',exact:true}).check();await page.getByRole('button',{name:'הצגת המפה',exact:true}).click();
  panel=await openCollection(page,'marked');await expect(panel.locator('.marked-credit-summary')).toHaveText('סה״כ נק״ז: 16');await expect(row().getByRole('status')).toHaveText('8');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await expect(panel.getByRole('button',{name:'פתיחת עץ חדש עם '+REG,exact:true})).toHaveCount(0);await panel.getByRole('button',{name:'מיקוד במקצוע מסומן '+REG,exact:true}).click();await expect(page.locator('.react-flow__node[data-id="'+REG+'"] .course-node')).toHaveClass(/is-focused/);
