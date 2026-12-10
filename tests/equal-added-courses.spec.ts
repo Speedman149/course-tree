@@ -21,7 +21,7 @@ async function centered(page:Page,id:string){await expect.poll(async()=>{
 }).toBeLessThan(3);}
 
 async function search(page:Page){
- if(await toolsTrigger(page).isVisible()&&await page.getByRole('dialog',{name:'כלים',exact:true}).isVisible())await page.getByRole('button',{name:'סגירת הכלים',exact:true}).click();
+ if(await page.getByRole('dialog',{name:'פעולות עץ',exact:true}).isVisible())await page.getByRole('button',{name:'סגירת פעולות העץ',exact:true}).click();
  const input=page.getByRole('combobox',{name:'חיפוש קורס לפי מספר או שם',exact:true});
  if(!await input.isVisible())await page.getByRole('button',{name:'חיפוש קורסים',exact:true}).click();return input;
 }

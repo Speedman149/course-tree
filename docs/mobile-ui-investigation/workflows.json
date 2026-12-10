@@ -1,0 +1,1945 @@
+{
+  "method": "Actual taps/typing/file upload in isolated synthetic touch contexts; scrollIntoView performed by Playwright is logged separately. No physical phone/OS keyboard.",
+  "cases": [
+    {
+      "engine": "chromium",
+      "name": "search-add",
+      "steps": [
+        {
+          "label": "global-add-destination",
+          "path": "screenshots/flow-chromium-global-add-destination.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת פרטי הקורס",
+          "dialogs": [
+            {
+              "name": "השתלמות עצמית 2",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 370,
+              "h": 824
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "global-add-success",
+          "path": "screenshots/flow-chromium-global-add-success.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "חיפוש קורס לפי מספר או שם",
+          "dialogs": [],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 370,
+            "h": 39.796875
+          },
+          "overflow": false,
+          "records": 36
+        }
+      ],
+      "notes": [],
+      "added": {
+        "id": "189536fe-90f8-4383-b5d9-ba08fbae1586",
+        "courseId": "02340231",
+        "status": "planned",
+        "location": "future",
+        "quantity": 1
+      },
+      "undoRecords": 35,
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "name": "context-add",
+      "steps": [
+        {
+          "label": "context-course-02340231",
+          "path": "screenshots/flow-chromium-context-course-02340231.png",
+          "url": "/planner",
+          "scrollY": 66,
+          "bodyOverflow": "hidden",
+          "active": "סגירת פרטי הקורס",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 424,
+              "w": 390,
+              "h": 420
+            },
+            {
+              "name": "השתלמות עצמית 2",
+              "inert": false,
+              "x": 10,
+              "y": 144.046875,
+              "w": 370,
+              "h": 555.890625
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "context-after-02340231",
+          "path": "screenshots/flow-chromium-context-after-02340231.png",
+          "url": "/planner",
+          "scrollY": 66,
+          "bodyOverflow": "hidden",
+          "active": "חיפוש קורס לפי מספר או שם",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+              "inert": false,
+              "x": 0,
+              "y": 424,
+              "w": 390,
+              "h": 420
+            }
+          ],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 173.5,
+            "w": 370,
+            "h": 39.796875
+          },
+          "overflow": false,
+          "records": 36
+        },
+        {
+          "label": "context-course-02340313",
+          "path": "screenshots/flow-chromium-context-course-02340313.png",
+          "url": "/planner",
+          "scrollY": 66,
+          "bodyOverflow": "hidden",
+          "active": "סגירת פרטי הקורס",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 424,
+              "w": 390,
+              "h": 420
+            },
+            {
+              "name": "פרויקט תעשייתי",
+              "inert": false,
+              "x": 10,
+              "y": 144.046875,
+              "w": 370,
+              "h": 555.890625
+            }
+          ],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 173.5,
+            "w": 370,
+            "h": 39.796875
+          },
+          "overflow": false,
+          "records": 36
+        },
+        {
+          "label": "context-after-02340313",
+          "path": "screenshots/flow-chromium-context-after-02340313.png",
+          "url": "/planner",
+          "scrollY": 66,
+          "bodyOverflow": "hidden",
+          "active": "חיפוש קורס לפי מספר או שם",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+              "inert": false,
+              "x": 0,
+              "y": 424,
+              "w": 390,
+              "h": 420
+            }
+          ],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 173.5,
+            "w": 370,
+            "h": 39.796875
+          },
+          "overflow": false,
+          "records": 37
+        },
+        {
+          "label": "context-closed",
+          "path": "screenshots/flow-chromium-context-closed.png",
+          "url": "/planner",
+          "scrollY": 66,
+          "bodyOverflow": "visible",
+          "active": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+          "dialogs": [],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 173.5,
+            "w": 370,
+            "h": 39.796875
+          },
+          "overflow": false,
+          "records": 37
+        }
+      ],
+      "notes": [],
+      "added": [
+        {
+          "id": "bab3b65e-59da-45e5-ba81-858debe31807",
+          "courseId": "02340231",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "34ea4d4d-c935-44f1-a739-dd25342bba81",
+          "courseId": "02340313",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        }
+      ],
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "name": "move-alternatives",
+      "steps": [
+        {
+          "label": "move-picker",
+          "path": "screenshots/flow-chromium-move-picker.png",
+          "url": "/planner",
+          "scrollY": 66,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הייבוא",
+          "dialogs": [
+            {
+              "name": "העברת קורס",
+              "inert": false,
+              "x": 10,
+              "y": 78.09375,
+              "w": 370,
+              "h": 687.796875
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "compare",
+          "path": "screenshots/flow-chromium-compare.png",
+          "url": "/planner",
+          "scrollY": 113,
+          "bodyOverflow": "visible",
+          "active": "סגירת השוואה",
+          "dialogs": [],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.",
+          "noticeRect": {
+            "x": 10,
+            "y": 98.5,
+            "w": 370,
+            "h": 37.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "alternative-view",
+          "path": "screenshots/flow-chromium-alternative-view.png",
+          "url": "/planner",
+          "scrollY": 113,
+          "bodyOverflow": "visible",
+          "active": "צפייה באפשרות 2 של חורף ⁦2026–2027⁩",
+          "dialogs": [],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.",
+          "noticeRect": {
+            "x": 10,
+            "y": 98.5,
+            "w": 370,
+            "h": 37.796875
+          },
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [],
+      "moved": {
+        "id": "audit-9",
+        "courseId": "02340129",
+        "status": "planned",
+        "location": "empty",
+        "quantity": 1
+      },
+      "compareScroll": [],
+      "active": [
+        "past-w",
+        "past-s",
+        "now",
+        "future",
+        "next",
+        "empty"
+      ],
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "name": "panels-and-bulk",
+      "steps": [
+        {
+          "label": "wishlist-selected",
+          "path": "screenshots/flow-chromium-wishlist-selected.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "בחירת 02340311",
+          "dialogs": [
+            {
+              "name": "רשימת משאלות",
+              "inert": false,
+              "x": 0,
+              "y": 12,
+              "w": 390,
+              "h": 832
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "exemptions",
+          "path": "screenshots/flow-chromium-exemptions.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת רשימת פטורים",
+          "dialogs": [
+            {
+              "name": "רשימת פטורים",
+              "inert": false,
+              "x": 0,
+              "y": 118.03125,
+              "w": 390,
+              "h": 725.96875
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 370,
+            "h": 64.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "exemption-editor",
+          "path": "screenshots/flow-chromium-exemption-editor.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הייבוא",
+          "dialogs": [
+            {
+              "name": "רשימת פטורים",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 118.03125,
+              "w": 390,
+              "h": 725.96875
+            },
+            {
+              "name": "כימיה אנליטית 1 למהנדסים",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 370,
+              "h": 824
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 370,
+            "h": 64.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "keyboard-height-stress",
+          "path": "screenshots/flow-chromium-keyboard-height-stress.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "ציון הקורס",
+          "dialogs": [
+            {
+              "name": "רשימת פטורים",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 12,
+              "w": 375,
+              "h": 378
+            },
+            {
+              "name": "כימיה אנליטית 1 למהנדסים",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 370
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 355,
+            "h": 64.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "progress-requirements",
+          "path": "screenshots/flow-chromium-progress-requirements.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "<summary><strong>קורסי חובה מפורשים</strong><span>⁦3 / 18⁩ קורסים · חלקי / מותנה</span><progress value=\"3\" max=\"18\" aria-label=\"קורסי חובה מ",
+          "dialogs": [
+            {
+              "name": "התקדמות אקדמית",
+              "inert": false,
+              "x": 0,
+              "y": 12,
+              "w": 390,
+              "h": 832
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 370,
+            "h": 64.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "unassigned",
+          "path": "screenshots/flow-chromium-unassigned.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת ללא סמסטר",
+          "dialogs": [
+            {
+              "name": "ללא סמסטר",
+              "inert": false,
+              "x": 0,
+              "y": 386.21875,
+              "w": 390,
+              "h": 457.78125
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 370,
+            "h": 64.796875
+          },
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [],
+      "bulkBehind": {
+        "inertAncestor": false,
+        "insideSheet": false,
+        "rect": {
+          "x": 10,
+          "y": 315.5,
+          "width": 370,
+          "height": 54,
+          "top": 315.5,
+          "right": 380,
+          "bottom": 369.5,
+          "left": 10
+        }
+      },
+      "moved": [
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "future",
+          "quantity": 1
+        },
+        {
+          "id": "audit-19",
+          "courseId": "02340303",
+          "status": "planned",
+          "location": "future",
+          "quantity": 1
+        },
+        {
+          "id": "audit-20",
+          "courseId": "02340311",
+          "status": "planned",
+          "location": "future",
+          "quantity": 1
+        }
+      ],
+      "focusAfterTab": "<input aria-label=\"נקודות זכות מוכרות\" step=\"0.5\" min=\"0\" max=\"100\" type=\"number\" value=\"4\" style=\"\">",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "name": "exemption-add",
+      "steps": [
+        {
+          "label": "exemption-add-zero",
+          "path": "screenshots/flow-chromium-exemption-add-zero.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת פרטי הקורס",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לרשימת פטורים",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 424,
+              "w": 390,
+              "h": 420
+            },
+            {
+              "name": "השתלמות עצמית 2",
+              "inert": false,
+              "x": 10,
+              "y": 58.75,
+              "w": 370,
+              "h": 726.484375
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "exemption-add-grade",
+          "path": "screenshots/flow-chromium-exemption-add-grade.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "נקודות זכות מוכרות",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לרשימת פטורים",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 424,
+              "w": 390,
+              "h": 420
+            },
+            {
+              "name": "השתלמות עצמית 2",
+              "inert": false,
+              "x": 10,
+              "y": 58.75,
+              "w": 370,
+              "h": 726.484375
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [],
+      "radios": [
+        {
+          "name": "מתוכנן",
+          "checked": "false"
+        },
+        {
+          "name": "בלימוד",
+          "checked": "false"
+        },
+        {
+          "name": "הושלם",
+          "checked": "false"
+        },
+        {
+          "name": "ניסיון שלא הושלם",
+          "checked": "false"
+        },
+        {
+          "name": "פטור עם ניקוד",
+          "checked": "false"
+        },
+        {
+          "name": "פטור ללא ניקוד",
+          "checked": "true"
+        }
+      ],
+      "saved": {
+        "id": "d0fda3aa-9d1f-4831-aacc-dc8de37ba7ee",
+        "courseId": "02340231",
+        "status": "exempt-credit",
+        "location": "exemptions",
+        "quantity": 1,
+        "credits": 2.5,
+        "grade": 98.4
+      },
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "name": "imports-and-sharing",
+      "steps": [
+        {
+          "label": "sharing",
+          "path": "screenshots/flow-chromium-sharing.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "שיתוף תוכנית",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "private-backup",
+          "path": "screenshots/flow-chromium-private-backup.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "<button aria-pressed=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentCo",
+          "dialogs": [
+            {
+              "name": "שיתוף, גיבוי וייבוא תכנון",
+              "inert": false,
+              "x": 10,
+              "y": 183.8125,
+              "w": 370,
+              "h": 476.375
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "plan-import",
+          "path": "screenshots/flow-chromium-plan-import.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "<button aria-pressed=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentCo",
+          "dialogs": [
+            {
+              "name": "שיתוף, גיבוי וייבוא תכנון",
+              "inert": false,
+              "x": 10,
+              "y": 191.3125,
+              "w": 370,
+              "h": 461.375
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "transcript-preview",
+          "path": "screenshots/flow-chromium-transcript-preview.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הייבוא",
+          "dialogs": [
+            {
+              "name": "ייבוא גיליון ציונים",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 370,
+              "h": 824
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "cheesefork-preview-mocked",
+          "path": "screenshots/flow-chromium-cheesefork-preview-mocked.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "<h3 tabindex=\"-1\" data-preview-focus=\"true\">סמסטר חורף <bdi dir=\"ltr\">2026–2027</bdi></h3>",
+          "dialogs": [
+            {
+              "name": "ייבוא מ־Cheesefork",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 370,
+              "h": 824
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [
+        "CheeseFork UI used a deliberately intercepted fixture response; no claim of live upstream connectivity. Transcript parsed an in-memory synthetic PDF. All import previews cancelled."
+      ],
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "name": "shared-copy",
+      "steps": [
+        {
+          "label": "shared-readonly",
+          "path": "screenshots/flow-chromium-shared-readonly.png",
+          "url": "/planner/preview",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "<body><div id=\"root\" data-initial-route=\"preview\"><!--seo:content:start--><!--seo:content:end--><div class=\"shared-preview\" dir=\"rtl\" style=",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "shared-semester-copy",
+          "path": "screenshots/flow-chromium-shared-semester-copy.png",
+          "url": "/planner/preview",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "<button class=\"shared-semester-copy\">העתק סמסטר</button>",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "shared-full-copy",
+          "path": "screenshots/flow-chromium-shared-full-copy.png",
+          "url": "/planner/preview",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הייבוא",
+          "dialogs": [
+            {
+              "name": "העתקת תוכנית לתכנון שלי",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 370,
+              "h": 824
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [
+        "Opened a friend-style share encoded from fictional records. Previewed copy destinations; did not copy actual external student records."
+      ],
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "name": "search-add",
+      "steps": [
+        {
+          "label": "global-add-destination",
+          "path": "screenshots/flow-webkit-global-add-destination.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת פרטי הקורס",
+          "dialogs": [
+            {
+              "name": "השתלמות עצמית 2",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 647
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "global-add-success",
+          "path": "screenshots/flow-webkit-global-add-success.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "חיפוש קורס לפי מספר או שם",
+          "dialogs": [],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 355,
+            "h": 42.796875
+          },
+          "overflow": false,
+          "records": 36
+        }
+      ],
+      "notes": [],
+      "added": {
+        "id": "19316765-8293-429d-81d0-95ebf65ce307",
+        "courseId": "02340231",
+        "status": "planned",
+        "location": "future",
+        "quantity": 1
+      },
+      "undoRecords": 35,
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "name": "context-add",
+      "steps": [
+        {
+          "label": "context-course-02340231",
+          "path": "screenshots/flow-webkit-context-course-02340231.png",
+          "url": "/planner",
+          "scrollY": 159,
+          "bodyOverflow": "hidden",
+          "active": "סגירת פרטי הקורס",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 247,
+              "w": 375,
+              "h": 420
+            },
+            {
+              "name": "השתלמות עצמית 2",
+              "inert": false,
+              "x": 10,
+              "y": 55.546875,
+              "w": 355,
+              "h": 555.890625
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "context-after-02340231",
+          "path": "screenshots/flow-webkit-context-after-02340231.png",
+          "url": "/planner",
+          "scrollY": 159,
+          "bodyOverflow": "hidden",
+          "active": "חיפוש קורס לפי מספר או שם",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+              "inert": false,
+              "x": 0,
+              "y": 247,
+              "w": 375,
+              "h": 420
+            }
+          ],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 80.5,
+            "w": 355,
+            "h": 42.796875
+          },
+          "overflow": false,
+          "records": 36
+        },
+        {
+          "label": "context-course-02340313",
+          "path": "screenshots/flow-webkit-context-course-02340313.png",
+          "url": "/planner",
+          "scrollY": 159,
+          "bodyOverflow": "hidden",
+          "active": "סגירת פרטי הקורס",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 247,
+              "w": 375,
+              "h": 420
+            },
+            {
+              "name": "פרויקט תעשייתי",
+              "inert": false,
+              "x": 10,
+              "y": 55.546875,
+              "w": 355,
+              "h": 555.890625
+            }
+          ],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 80.5,
+            "w": 355,
+            "h": 42.796875
+          },
+          "overflow": false,
+          "records": 36
+        },
+        {
+          "label": "context-after-02340313",
+          "path": "screenshots/flow-webkit-context-after-02340313.png",
+          "url": "/planner",
+          "scrollY": 159,
+          "bodyOverflow": "hidden",
+          "active": "חיפוש קורס לפי מספר או שם",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+              "inert": false,
+              "x": 0,
+              "y": 247,
+              "w": 375,
+              "h": 420
+            }
+          ],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 80.5,
+            "w": 355,
+            "h": 42.796875
+          },
+          "overflow": false,
+          "records": 37
+        },
+        {
+          "label": "context-closed",
+          "path": "screenshots/flow-webkit-context-closed.png",
+          "url": "/planner",
+          "scrollY": 159,
+          "bodyOverflow": "visible",
+          "active": "הוספת קורס לחורף ⁦2026–2027⁩ — אפשרות 1",
+          "dialogs": [],
+          "notice": "הקורס נשמר. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 80.5,
+            "w": 355,
+            "h": 42.796875
+          },
+          "overflow": false,
+          "records": 37
+        }
+      ],
+      "notes": [],
+      "added": [
+        {
+          "id": "92c66bdc-abf4-44e9-8951-ea841c94bbae",
+          "courseId": "02340231",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "7a20ca67-ae4c-4100-ab0d-518ff13c3622",
+          "courseId": "02340313",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        }
+      ],
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "name": "move-alternatives",
+      "steps": [
+        {
+          "label": "move-picker",
+          "path": "screenshots/flow-webkit-move-picker.png",
+          "url": "/planner",
+          "scrollY": 159,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הייבוא",
+          "dialogs": [
+            {
+              "name": "העברת קורס",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 647
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "compare",
+          "path": "screenshots/flow-webkit-compare.png",
+          "url": "/planner",
+          "scrollY": 206,
+          "bodyOverflow": "visible",
+          "active": "סגירת השוואה",
+          "dialogs": [],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.",
+          "noticeRect": {
+            "x": 10,
+            "y": 5.5,
+            "w": 355,
+            "h": 37.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "alternative-view",
+          "path": "screenshots/flow-webkit-alternative-view.png",
+          "url": "/planner",
+          "scrollY": 206,
+          "bodyOverflow": "visible",
+          "active": "צפייה באפשרות 2 של חורף ⁦2026–2027⁩",
+          "dialogs": [],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.",
+          "noticeRect": {
+            "x": 10,
+            "y": 5.5,
+            "w": 355,
+            "h": 37.796875
+          },
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [],
+      "moved": {
+        "id": "audit-9",
+        "courseId": "02340129",
+        "status": "planned",
+        "location": "empty",
+        "quantity": 1
+      },
+      "compareScroll": [],
+      "active": [
+        "past-w",
+        "past-s",
+        "now",
+        "future",
+        "next",
+        "empty"
+      ],
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "name": "panels-and-bulk",
+      "steps": [
+        {
+          "label": "wishlist-selected",
+          "path": "screenshots/flow-webkit-wishlist-selected.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "בחירת 02340311",
+          "dialogs": [
+            {
+              "name": "רשימת משאלות",
+              "inert": false,
+              "x": 0,
+              "y": 12,
+              "w": 375,
+              "h": 655
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "exemptions",
+          "path": "screenshots/flow-webkit-exemptions.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת רשימת פטורים",
+          "dialogs": [
+            {
+              "name": "רשימת פטורים",
+              "inert": false,
+              "x": 0,
+              "y": 12,
+              "w": 375,
+              "h": 655
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 355,
+            "h": 70.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "exemption-editor",
+          "path": "screenshots/flow-webkit-exemption-editor.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הייבוא",
+          "dialogs": [
+            {
+              "name": "רשימת פטורים",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 12,
+              "w": 375,
+              "h": 655
+            },
+            {
+              "name": "כימיה אנליטית 1 למהנדסים",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 647
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 355,
+            "h": 70.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "keyboard-height-stress",
+          "path": "screenshots/flow-webkit-keyboard-height-stress.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "ציון הקורס",
+          "dialogs": [
+            {
+              "name": "רשימת פטורים",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 12,
+              "w": 375,
+              "h": 378
+            },
+            {
+              "name": "כימיה אנליטית 1 למהנדסים",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 370
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 355,
+            "h": 70.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "progress-requirements",
+          "path": "screenshots/flow-webkit-progress-requirements.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "<summary><strong>קורסי חובה מפורשים</strong><span>⁦3 / 18⁩ קורסים · חלקי / מותנה</span><progress value=\"3\" max=\"18\" aria-label=\"קורסי חובה מ",
+          "dialogs": [
+            {
+              "name": "התקדמות אקדמית",
+              "inert": false,
+              "x": 0,
+              "y": 12,
+              "w": 375,
+              "h": 655
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 355,
+            "h": 70.796875
+          },
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "unassigned",
+          "path": "screenshots/flow-webkit-unassigned.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת ללא סמסטר",
+          "dialogs": [
+            {
+              "name": "ללא סמסטר",
+              "inert": false,
+              "x": 0,
+              "y": 209.21875,
+              "w": 375,
+              "h": 457.78125
+            }
+          ],
+          "notice": "הקורסים הועברו ליעד שבחרתם. אפשר לבטל את הפעולה.בטל שינוי",
+          "noticeRect": {
+            "x": 10,
+            "y": 211.5,
+            "w": 355,
+            "h": 70.796875
+          },
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [],
+      "bulkBehind": {
+        "inertAncestor": false,
+        "insideSheet": false,
+        "rect": {
+          "x": 10,
+          "y": 315.5,
+          "width": 355,
+          "height": 54,
+          "top": 315.5,
+          "right": 365,
+          "bottom": 369.5,
+          "left": 10
+        }
+      },
+      "moved": [
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "future",
+          "quantity": 1
+        },
+        {
+          "id": "audit-19",
+          "courseId": "02340303",
+          "status": "planned",
+          "location": "future",
+          "quantity": 1
+        },
+        {
+          "id": "audit-20",
+          "courseId": "02340311",
+          "status": "planned",
+          "location": "future",
+          "quantity": 1
+        }
+      ],
+      "focusAfterTab": "<input aria-label=\"נקודות זכות מוכרות\" step=\"0.5\" min=\"0\" max=\"100\" type=\"number\" value=\"4\" style=\"\">",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "name": "exemption-add",
+      "steps": [
+        {
+          "label": "exemption-add-zero",
+          "path": "screenshots/flow-webkit-exemption-add-zero.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת פרטי הקורס",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לרשימת פטורים",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 247,
+              "w": 375,
+              "h": 420
+            },
+            {
+              "name": "השתלמות עצמית 2",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 647
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "exemption-add-grade",
+          "path": "screenshots/flow-webkit-exemption-add-grade.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "נקודות זכות מוכרות",
+          "dialogs": [
+            {
+              "name": "הוספת קורס לרשימת פטורים",
+              "inert": true,
+              "hidden": "true",
+              "x": 0,
+              "y": 247,
+              "w": 375,
+              "h": 420
+            },
+            {
+              "name": "השתלמות עצמית 2",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 647
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [],
+      "radios": [
+        {
+          "name": "מתוכנן",
+          "checked": "false"
+        },
+        {
+          "name": "בלימוד",
+          "checked": "false"
+        },
+        {
+          "name": "הושלם",
+          "checked": "false"
+        },
+        {
+          "name": "ניסיון שלא הושלם",
+          "checked": "false"
+        },
+        {
+          "name": "פטור עם ניקוד",
+          "checked": "false"
+        },
+        {
+          "name": "פטור ללא ניקוד",
+          "checked": "true"
+        }
+      ],
+      "saved": {
+        "id": "9e72c9f4-2d9a-4e08-9c99-34f9562b20cf",
+        "courseId": "02340231",
+        "status": "exempt-credit",
+        "location": "exemptions",
+        "quantity": 1,
+        "credits": 2.5,
+        "grade": 98.4
+      },
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "name": "imports-and-sharing",
+      "steps": [
+        {
+          "label": "sharing",
+          "path": "screenshots/flow-webkit-sharing.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "שיתוף תוכנית",
+          "dialogs": [
+            {
+              "name": "שיתוף, גיבוי וייבוא תכנון",
+              "inert": false,
+              "x": 10,
+              "y": 13,
+              "w": 355,
+              "h": 647
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "private-backup",
+          "path": "screenshots/flow-webkit-private-backup.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "<button aria-pressed=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentCo",
+          "dialogs": [
+            {
+              "name": "שיתוף, גיבוי וייבוא תכנון",
+              "inert": false,
+              "x": 10,
+              "y": 95.40625,
+              "w": 355,
+              "h": 476.171875
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "plan-import",
+          "path": "screenshots/flow-webkit-plan-import.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "<button aria-pressed=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentCo",
+          "dialogs": [
+            {
+              "name": "שיתוף, גיבוי וייבוא תכנון",
+              "inert": false,
+              "x": 10,
+              "y": 102.90625,
+              "w": 355,
+              "h": 461.171875
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "transcript-preview",
+          "path": "screenshots/flow-webkit-transcript-preview.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הייבוא",
+          "dialogs": [
+            {
+              "name": "ייבוא גיליון ציונים",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 647
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "cheesefork-preview-mocked",
+          "path": "screenshots/flow-webkit-cheesefork-preview-mocked.png",
+          "url": "/planner",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "<h3 tabindex=\"-1\" data-preview-focus=\"true\">סמסטר חורף <bdi dir=\"ltr\">2026–2027</bdi></h3>",
+          "dialogs": [
+            {
+              "name": "ייבוא מ־Cheesefork",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 647
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [
+        "CheeseFork UI used a deliberately intercepted fixture response; no claim of live upstream connectivity. Transcript parsed an in-memory synthetic PDF. All import previews cancelled."
+      ],
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "name": "shared-copy",
+      "steps": [
+        {
+          "label": "shared-readonly",
+          "path": "screenshots/flow-webkit-shared-readonly.png",
+          "url": "/planner/preview",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "<body><div id=\"root\" data-initial-route=\"preview\"><!--seo:content:start--><!--seo:content:end--><div class=\"shared-preview\" dir=\"rtl\" style=",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "shared-semester-copy",
+          "path": "screenshots/flow-webkit-shared-semester-copy.png",
+          "url": "/planner/preview",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "<button class=\"shared-semester-copy\">העתק סמסטר</button>",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "shared-full-copy",
+          "path": "screenshots/flow-webkit-shared-full-copy.png",
+          "url": "/planner/preview",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הייבוא",
+          "dialogs": [
+            {
+              "name": "העתקת תוכנית לתכנון שלי",
+              "inert": false,
+              "x": 10,
+              "y": 10,
+              "w": 355,
+              "h": 647
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [
+        "Opened a friend-style share encoded from fictional records. Previewed copy destinations; did not copy actual external student records."
+      ],
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "name": "tree-and-back",
+      "steps": [
+        {
+          "label": "tree-search",
+          "path": "screenshots/flow-chromium-tree-search.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "חיפוש קורסים",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-course-info",
+          "path": "screenshots/flow-chromium-tree-course-info.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "הצגת קדמים של השתלמות עצמית 2",
+          "dialogs": [
+            {
+              "name": "קדמים של השתלמות עצמית 2",
+              "inert": false,
+              "x": 28,
+              "y": 414,
+              "w": 350,
+              "h": 416
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-filters",
+          "path": "screenshots/flow-chromium-tree-filters.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "פתיחת מסנני המפה",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-tools",
+          "path": "screenshots/flow-chromium-tree-tools.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הכלים",
+          "dialogs": [
+            {
+              "name": "כלים",
+              "inert": false,
+              "x": 32,
+              "y": 0,
+              "w": 358,
+              "h": 844
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "browser-back-with-sheet",
+          "path": "screenshots/flow-chromium-browser-back-with-sheet.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "<body style=\"\"><div id=\"root\" data-initial-route=\"planner\"><!--seo:content:start--><!--seo:content:end--><div class=\"app-shell \" dir=\"rtl\" s",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [
+        "Browser Back after tree→planner navigation tested with wishlist open; screenshot and URL record the result."
+      ],
+      "treeButtons": [
+        {
+          "label": "חיפוש קורסים",
+          "title": "חיפוש קורסים"
+        },
+        {
+          "label": "הסר מהעץ 02340247",
+          "title": "הסר מהעץ"
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של אלגוריתמים 1",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340247",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של אלגוריתמים 1",
+          "title": null
+        },
+        {
+          "label": "הסר מהעץ 02340231",
+          "title": "הסר מהעץ"
+        },
+        {
+          "label": "הצגת קדמים של השתלמות עצמית 2",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340231",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "כיווץ ענף קדם מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340218",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": "כיווץ ענף קדם קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340141",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": "הגדלת המפה",
+          "title": "הגדלה"
+        },
+        {
+          "label": "הקטנת המפה",
+          "title": "הקטנה"
+        },
+        {
+          "label": "התאמת המפה למסך",
+          "title": "התאמה למסך"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "name": "tree-and-back",
+      "steps": [
+        {
+          "label": "tree-search",
+          "path": "screenshots/flow-webkit-tree-search.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "חיפוש קורסים",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-course-info",
+          "path": "screenshots/flow-webkit-tree-course-info.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "הצגת קדמים של השתלמות עצמית 2",
+          "dialogs": [
+            {
+              "name": "קדמים של השתלמות עצמית 2",
+              "inert": false,
+              "x": 13,
+              "y": 237,
+              "w": 350,
+              "h": 416
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-filters",
+          "path": "screenshots/flow-webkit-tree-filters.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "פתיחת מסנני המפה",
+          "dialogs": [
+            {
+              "name": "מסנני המפה",
+              "inert": false,
+              "x": 0,
+              "y": 2.1598072052001953,
+              "w": 375,
+              "h": 667
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-tools",
+          "path": "screenshots/flow-webkit-tree-tools.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הכלים",
+          "dialogs": [
+            {
+              "name": "כלים",
+              "inert": false,
+              "x": 32,
+              "y": 0,
+              "w": 343,
+              "h": 667
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "browser-back-with-sheet",
+          "path": "screenshots/flow-webkit-browser-back-with-sheet.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "<body style=\"\"><div id=\"root\" data-initial-route=\"planner\"><!--seo:content:start--><!--seo:content:end--><div class=\"app-shell \" dir=\"rtl\" s",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [
+        "Browser Back after tree→planner navigation tested with wishlist open; screenshot and URL record the result."
+      ],
+      "treeButtons": [
+        {
+          "label": "חיפוש קורסים",
+          "title": "חיפוש קורסים"
+        },
+        {
+          "label": "הסר מהעץ 02340247",
+          "title": "הסר מהעץ"
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של אלגוריתמים 1",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340247",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של אלגוריתמים 1",
+          "title": null
+        },
+        {
+          "label": "הסר מהעץ 02340231",
+          "title": "הסר מהעץ"
+        },
+        {
+          "label": "הצגת קדמים של השתלמות עצמית 2",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340231",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "כיווץ ענף קדם מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340218",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": "כיווץ ענף קדם קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340141",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": "הגדלת המפה",
+          "title": "הגדלה"
+        },
+        {
+          "label": "הקטנת המפה",
+          "title": "הקטנה"
+        },
+        {
+          "label": "התאמת המפה למסך",
+          "title": "התאמה למסך"
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "rerunNote": "Tree cases replaced by completed reruns after selecting the newly focused node instead of an offscreen prior node."
+}

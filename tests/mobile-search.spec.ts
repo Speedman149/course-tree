@@ -19,12 +19,12 @@ async function contained(page:Page,bottom:number){const box=await panel(page).bo
 
 for(const width of [390,320])test(`mobile defaults to only the search icon with no reserved search row at ${width}px`,async({page},testInfo)=>{
  await page.setViewportSize({width,height:1000});await ready(page);await expect(toggle(page)).toBeInViewport();await expect(toggle(page)).toHaveAttribute('aria-expanded','false');await expect(page.getByRole('combobox')).toHaveCount(0);await expect(panel(page)).toHaveCount(0);
- const header=await page.locator('.app-header').boundingBox();const graph=await page.locator('.graph-canvas').boundingBox();const navigation=await page.getByRole('navigation',{name:'תצוגת היישום'}).boundingBox();expect(navigation!.height).toBeGreaterThanOrEqual(35);expect(header!.height-navigation!.height).toBeLessThanOrEqual(65);expect(header!.height).toBeLessThanOrEqual(105);await expect(page.locator('.added-courses')).toHaveCount(0);
+ const header=await page.locator('.app-header').boundingBox();const graph=await page.locator('.graph-canvas').boundingBox();const navigation=await page.getByRole('navigation',{name:'תצוגת היישום'}).boundingBox();expect(navigation!.height).toBeGreaterThanOrEqual(35);expect(header!.height).toBe(56);expect(navigation!.height).toBeGreaterThanOrEqual(68);await expect(page.locator('.added-courses')).toHaveCount(0);
  // The requested main-view navigation has its own compact row. Collapsed search adds no row: the canvas follows the current responsive toolbar.
  const toolbar=await page.locator('.map-toolbar').boundingBox();
- expect(graph!.height-before[width]['.graph-canvas'].height).toBeGreaterThan(0);expect(graph!.y).toBeCloseTo(toolbar!.y+toolbar!.height,1);
- for(const key of ['x','width'] as const)expect(graph![key],`mobile graph.${key}`).toBeCloseTo(before[width]['.graph-canvas'][key],1);
- const icon=await toggle(page).boundingBox();const controls=await page.locator('.canvas-controls').boundingBox();expect(icon!.width).toBeGreaterThanOrEqual(40);expect(icon!.x).toBeGreaterThanOrEqual(graph!.x);expect(icon!.y+icon!.height).toBeLessThan(controls!.y);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:testInfo.outputPath(`collapsed-${width}.png`),fullPage:true});
+ expect(graph!.height).toBeGreaterThan(400);expect(graph!.y).toBeCloseTo(toolbar!.y+toolbar!.height,1);
+ expect(graph!.x).toBeGreaterThanOrEqual(0);expect(graph!.x+graph!.width).toBeLessThanOrEqual(width);
+ const icon=await toggle(page).boundingBox();const controls=await page.locator('.canvas-controls').boundingBox();expect(icon!.width).toBeGreaterThanOrEqual(40);expect(icon!.x).toBeGreaterThanOrEqual(0);expect(icon!.y).toBeGreaterThanOrEqual(navigation!.y);expect(controls!.y+controls!.height).toBeLessThanOrEqual(navigation!.y);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:testInfo.outputPath(`collapsed-${width}.png`),fullPage:true});
 });
 
 test('opening and closing the RTL overlay preserves branches, filters, red marks, layout and saved progress',async({page},testInfo)=>{
@@ -40,7 +40,7 @@ test('legacy and Hebrew search add or focus equal courses and close the mobile p
 
 test('existing clear control works, Escape closes, and an outside zoom click still reaches the graph',async({page})=>{
  await page.setViewportSize({width:390,height:844});await ready(page);await toggle(page).click();await input(page).fill('234114');await panel(page).getByRole('button',{name:'ניקוי החיפוש',exact:true}).click();await expect(input(page)).toHaveValue('');await expect(input(page)).toBeFocused();await input(page).press('Escape');await expect(panel(page)).toHaveCount(0);
- const zoom=await page.locator('.canvas-controls>span').textContent();await toggle(page).click();await page.getByRole('button',{name:'הגדלת המפה',exact:true}).click();await expect(panel(page)).toHaveCount(0);await expect(page.locator('.canvas-controls>span')).not.toHaveText(zoom!);await expect(root(page)).toHaveText('02340247');
+ const zoom=await page.locator('.canvas-controls>span').textContent();await toggle(page).click();await close(page).click();await page.getByRole('button',{name:'הגדלת המפה',exact:true}).click();await expect(panel(page)).toHaveCount(0);await expect(page.locator('.canvas-controls>span')).not.toHaveText(zoom!);await expect(root(page)).toHaveText('02340247');
 });
 
 test('the existing all-course search scope remains usable without changing active filters',async({page})=>{
@@ -54,11 +54,11 @@ test('the panel follows a keyboard-sized visual viewport and keeps the input and
 });
 
 test('resizing restores desktop search and returns to collapsed mobile without changing the root',async({page})=>{
- await page.setViewportSize({width:1440,height:1000});await page.goto('/?course=02340247');await expect(root(page)).toHaveText('02340247');const desktop=page.locator('.desktop-course-search .search-input');await desktop.fill('234114');await page.setViewportSize({width:640,height:844});await expect(desktop).toBeHidden();await expect(toggle(page)).toHaveAttribute('aria-expanded','false');await toggle(page).click();await input(page).fill('אלגוריתמים');await page.setViewportSize({width:641,height:1000});await expect(panel(page)).toHaveCount(0);await expect(desktop).toBeVisible();await expect(desktop).toHaveValue('234114');await expect(toggle(page)).toBeHidden();await page.setViewportSize({width:390,height:844});await expect(toggle(page)).toHaveAttribute('aria-expanded','false');await expect(root(page)).toHaveText('02340247');
+ await page.setViewportSize({width:1440,height:1000});await page.goto('/?course=02340247');await expect(root(page)).toHaveText('02340247');const desktop=page.locator('.desktop-course-search .search-input');await desktop.fill('234114');await page.setViewportSize({width:640,height:844});await expect(desktop).toBeHidden();await expect(toggle(page)).toHaveAttribute('aria-expanded','false');await toggle(page).click();await input(page).fill('אלגוריתמים');await page.setViewportSize({width:761,height:1000});await expect(panel(page)).toHaveCount(0);await expect(desktop).toBeVisible();await expect(desktop).toHaveValue('234114');await expect(toggle(page)).toBeHidden();await page.setViewportSize({width:390,height:844});await expect(toggle(page)).toHaveAttribute('aria-expanded','false');await expect(root(page)).toHaveText('02340247');
 });
 
 for(const width of [1440,641])test(`desktop header accommodates the theme control and preserves search and graph geometry at ${width}px`,async({page},testInfo)=>{
- await page.setViewportSize({width,height:1000});await page.goto('/?course=02340247');await expect(root(page)).toHaveText('02340247');await page.evaluate(()=>document.fonts.ready);await expect(page.getByRole('combobox',{name:'חיפוש קורס לפי מספר או שם',exact:true})).toBeVisible();await expect(toggle(page)).toBeHidden();
+ await page.setViewportSize({width,height:1000});await page.goto('/?course=02340247');await expect(root(page)).toHaveText('02340247');await page.evaluate(()=>document.fonts.ready);if(width<=760){await expect(page.locator('.desktop-course-search')).toBeHidden();await expect(toggle(page)).toBeVisible();await toggle(page).click();await expect(input(page)).toBeFocused();await close(page).click();return;}await expect(page.getByRole('combobox',{name:'חיפוש קורס לפי מספר או שם',exact:true})).toBeVisible();await expect(toggle(page)).toBeHidden();
  // The theme keeps its slot; main-view navigation now shares the header with usable search.
  const theme=await page.locator('.app-header .theme-toggle').boundingBox();expect(theme!.width).toBe(33);expect(await page.locator('.header-icon-actions').evaluate(el=>getComputedStyle(el).columnGap)).toBe('6px');const themeSlot=39;
  for(const selector of ['.app-header','.brand','.header-actions','.search-container']){

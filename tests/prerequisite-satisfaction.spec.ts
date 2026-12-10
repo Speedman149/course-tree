@@ -123,7 +123,7 @@ test('real concurrent requirements are explained separately without blocking ord
 for (const width of [1440, 320]) test(`the existing help entry opens the visual seven-step tutorial at ${width}px`, async ({page}) => {
   await page.setViewportSize({width, height: width === 320 ? 568 : 1000});
   await ready(page);
-  const help = page.getByRole('button', {name: 'איך זה עובד?', exact: true}); await help.click();
+  const help = page.getByRole('button', {name: 'איך זה עובד?', exact: true}); if(!await help.isVisible())await page.getByRole('button',{name:'עוד',exact:true}).click();await help.click();
   const guide = page.getByRole('dialog', {name: 'איך משתמשים במפת הקורסים?', exact: true}); await expect(guide).toBeVisible();
   await expect(guide).toHaveCSS('direction', 'rtl');
   await expect(guide.locator('.tutorial-progress nav button')).toHaveCount(7);
@@ -140,7 +140,7 @@ for (const width of [1440, 320]) test(`the existing help entry opens the visual 
   await guide.getByRole('button', {name:'סגירה',exact:true}).focus();await page.keyboard.press('Shift+Tab');
   await expect(guide.getByRole('button',{name:'הבנתי, בואו נתחיל!',exact:true})).toBeFocused();
   await page.keyboard.press('Tab');await expect(guide.getByRole('button',{name:'סגירה',exact:true})).toBeFocused();
-  await page.keyboard.press('Escape');await expect(guide).toHaveCount(0);await expect(help).toBeFocused();
+  await page.keyboard.press('Escape');await expect(guide).toHaveCount(0);await expect(width===320?page.getByRole('button',{name:'עוד',exact:true}):help).toBeFocused();
   await expect(await showToggle(page)).toHaveAttribute('aria-checked','false');
   if(await toolsTrigger(page).isVisible())await page.keyboard.press('Escape');
 });

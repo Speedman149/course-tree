@@ -75,7 +75,7 @@ test('mobile visual viewport resize/offset keeps URL input and close control acc
  const box=await panel.boundingBox();expect(box!.y).toBeGreaterThanOrEqual(80);expect(box!.y+box!.height).toBeLessThanOrEqual(380);await expect(panel.getByLabel('קישור למערכת משותפת')).toBeVisible();await expect(panel.getByRole('button',{name:'סגירת הייבוא',exact:true})).toBeInViewport();
  await expect.poll(()=>panel.getByLabel('קישור למערכת משותפת').evaluate(el=>{const input=el.getBoundingClientRect(),body=el.closest('.cheesefork-body')!.getBoundingClientRect();return input.top>=body.top&&input.bottom<=body.bottom;})).toBe(true);
  for(let i=0;i<12;i++){await page.keyboard.press('Tab');expect(await panel.evaluate(el=>el.contains(document.activeElement))).toBe(true);}
- await panel.getByRole('button',{name:'סגירת הייבוא',exact:true}).click();await expect(page.getByRole('button',{name:'כלים',exact:true})).toBeFocused();expect(await saved(page)).toEqual(before);
+ await panel.getByRole('button',{name:'סגירת הייבוא',exact:true}).click();await expect(page.getByRole('button',{name:'פעולות עץ',exact:true})).toBeFocused();expect(await saved(page)).toEqual(before);
 });
 test('legacy semester and old course IDs resolve without changing catalog year',async({page})=>{
  await mock(page,documentFor(['234114','234218'],'201801'));await ready(page);const before=await saved(page),panel=await openImport(page);await retrieve(page,LINK.replace('202601','201801'));await expect(panel.getByRole('heading',{name:'סמסטר חורף 2018–2019',exact:true})).toBeVisible();await expect(panel.getByRole('checkbox',{name:'ייבוא '+B,exact:true})).toBeChecked();await expect(panel.locator('.cheesefork-course')).toHaveCount(2);expect(await saved(page)).toEqual(before);

@@ -7,7 +7,7 @@ export const HOME_DESCRIPTION = 'חקרו את עץ הקורסים של הטכנ
 export const INDEPENDENT_DISCLAIMER = 'BranchQuest is an independent student project and is not affiliated with or endorsed by the Technion. Always verify degree requirements using official sources.';
 export const PUBLIC_PAGES = {
   tree: {path: '/', title: HOME_TITLE, description: HOME_DESCRIPTION},
-  planner: {path: '/planner', title: 'תכנון תואר לפי סמסטרים – BranchQuest', description: 'תכנון לימודים אישי בטכניון לפי סמסטרים, עם התקדמות אקדמית, רשימת משאלות ובדיקת דרישות קדם משולבת בעץ הקורסים.'},
+  planner: {path: '/planner', title: 'תכנון תואר לפי סמסטרים – BranchQuest', description: 'תכנון לימודים אישי בטכניון לפי סמסטרים, עם התקדמות אקדמית, רשימת רצויים ובדיקת דרישות קדם משולבת בעץ הקורסים.'},
   about: {path: '/about', title: 'אודות BranchQuest – עץ קורסים ותכנון לימודים בטכניון', description: 'הכירו את BranchQuest, פרויקט עצמאי לחקר קורסים בטכניון, דרישות קדם, קטלוגי תארים ותכנון אישי של הלימודים.'},
   feedback: {path: '/feedback', title: 'דיווח ומשוב – BranchQuest', description: 'דווחו על תקלה או מידע שגוי בקורס, הציעו שיפור ושלחו משוב על BranchQuest, מפת הקורסים העצמאית לסטודנטים בטכניון.'},
 } as const;

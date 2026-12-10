@@ -10,7 +10,11 @@ export function navigateApp(path:string,state:Record<string,unknown>={}){
   try {
     const target=new URL(path,window.location.href);
     if(!['http:','https:'].includes(target.protocol)||target.origin!==window.location.origin)return;
-    window.history.pushState(state,'',target);
+    if(window.history.state?.branchquestTask){
+      const leaving=new CustomEvent('branchquest:task-navigate',{cancelable:true,detail:{url:target.href,state}});
+      window.dispatchEvent(leaving);if(leaving.defaultPrevented)return;
+      window.history.replaceState(state,'',target);
+    }else window.history.pushState(state,'',target);
     window.dispatchEvent(new PopStateEvent('popstate'));
   } catch {
     // Invalid URLs and unavailable history leave the current route intact.

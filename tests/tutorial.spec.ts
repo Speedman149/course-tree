@@ -9,7 +9,7 @@ const test=base.extend<{errors:void}>({errors:[async({page},use)=>{const errors:
 const dialog=(page:Page)=>page.getByRole('dialog',{name:'איך משתמשים במפת הקורסים?',exact:true});
 const help=(page:Page)=>page.getByRole('button',{name:'איך זה עובד?',exact:true});
 async function ready(page:Page,width=1440){await page.setViewportSize({width,height:width===320?568:900});await page.goto('/');await expect(page.locator(`.react-flow__node[data-id="${A}"] .added-badge`)).toBeVisible();await settledViewport(page);await page.mouse.move(0,0);}
-async function open(page:Page){await help(page).click();const guide=dialog(page);await expect(guide).toBeVisible();await expect(guide.getByRole('button',{name:'סגירה',exact:true})).toBeFocused();return guide;}
+async function open(page:Page){if(!await help(page).isVisible())await page.getByRole('button',{name:'עוד',exact:true}).click();await help(page).click();const guide=dialog(page);await expect(guide).toBeVisible();await expect(guide.getByRole('button',{name:'סגירה',exact:true})).toBeFocused();return guide;}
 async function step(page:Page,index:number){const guide=dialog(page);await guide.locator('.tutorial-progress nav button').nth(index).click();await expect(guide.locator('.tutorial-progress nav button').nth(index)).toHaveAttribute('aria-current','step');return guide;}
 async function snapshot(page:Page){return page.evaluate(key=>({stored:localStorage.getItem(key),keys:Object.keys(localStorage).sort(),nodes:[...document.querySelectorAll('.react-flow__node')].map(e=>[e.getAttribute('data-id'),e.querySelector('.course-node')?.getAttribute('data-marked')]).sort(),edges:[...document.querySelectorAll('.react-flow__edge')].map(e=>e.getAttribute('data-id')).sort(),transform:document.querySelector('.react-flow__viewport')?.getAttribute('style')}),PROGRESS_KEY);}
 for(const width of [1440,390,320])test(`all seven visual steps stay readable, annotated and within the viewport at ${width}px`,async({page},info)=>{
@@ -32,7 +32,7 @@ for(const width of [1440,390,320])test(`all seven visual steps stay readable, an
    expect(await guide.evaluate(el=>{const a=el.querySelector('.tutorial-callout')!.getBoundingClientRect(),b=el.querySelector('[data-tutorial-active]')!.getBoundingClientRect();return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;})).toBe(false);
   }
  }
- await guide.getByRole('button',{name:'הבנתי, בואו נתחיל!',exact:true}).click();await expect(guide).toHaveCount(0);await expect(help(page)).toBeFocused();
+ await guide.getByRole('button',{name:'הבנתי, בואו נתחיל!',exact:true}).click();await expect(guide).toHaveCount(0);await expect(await help(page).isVisible()?help(page):page.getByRole('button',{name:'עוד',exact:true})).toBeFocused();
 });
 for(const width of [1440,320])test(`practice branches collapse independently, retain a shared course and reopen at ${width}px`,async({page})=>{
  await ready(page,width);const before=await snapshot(page);await open(page);const guide=await step(page,1);const node=(id:string)=>guide.locator(`[data-demo-node="${id}"]`);
@@ -64,7 +64,7 @@ test('close, Escape, backdrop and completion restore focus; reopening always sta
   if(close==='escape')await page.keyboard.press('Escape');
   if(close==='backdrop')await page.locator('.tutorial-overlay').click({position:{x:2,y:2}});
   if(close==='complete'){await step(page,6);await guide.getByRole('button',{name:'הבנתי, בואו נתחיל!',exact:true}).click();}
-  await expect(guide).toHaveCount(0);await expect(help(page)).toBeFocused();const again=await open(page);await expect(again.locator('[data-tutorial-step="card"]')).toBeVisible();await page.keyboard.press('Escape');
+  await expect(guide).toHaveCount(0);await expect(await help(page).isVisible()?help(page):page.getByRole('button',{name:'עוד',exact:true})).toBeFocused();const again=await open(page);await expect(again.locator('[data-tutorial-step="card"]')).toBeVisible();await page.keyboard.press('Escape');
  }
 });
 test('keyboard focus stays in the dialog and reduced motion is respected on a short mobile viewport',async({page})=>{

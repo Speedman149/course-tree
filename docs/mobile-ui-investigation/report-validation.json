@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "width": 320,
+      "theme": "light",
+      "overflow": false,
+      "h2": 18,
+      "brokenImages": 0,
+      "anchors": 0
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "overflow": false,
+      "h2": 18,
+      "brokenImages": 0,
+      "anchors": 0
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "overflow": false,
+      "h2": 18,
+      "brokenImages": 0,
+      "anchors": 0
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "h2": 18,
+      "brokenImages": 0,
+      "anchors": 0
+    },
+    {
+      "width": 1280,
+      "theme": "light",
+      "overflow": false,
+      "h2": 18,
+      "brokenImages": 0,
+      "anchors": 0
+    },
+    {
+      "width": 1280,
+      "theme": "dark",
+      "overflow": false,
+      "h2": 18,
+      "brokenImages": 0,
+      "anchors": 0
+    }
+  ],
+  "errors": []
+}

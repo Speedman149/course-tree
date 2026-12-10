@@ -23,22 +23,22 @@ async function ready(page:Page,overrides:Record<string,unknown>={}){
  await page.addInitScript(({key,version,A,overrides})=>{if(sessionStorage.getItem('tools-seeded'))return;sessionStorage.setItem('tools-seeded','yes');localStorage.setItem(key,JSON.stringify({version,progress:{addedCourseIds:[A],expandedForward:[A],markedCourseIds:[],viewport:{x:0,y:0,zoom:.75},...overrides}}));},{key:PROGRESS_KEY,version:PROGRESS_VERSION,A,overrides});
  await page.goto('/?course='+A);await expect(node(page,A).locator('.course-link')).toHaveText(A);await page.evaluate(()=>document.fonts.ready);
 }
-async function closeTools(page:Page){await toolsPanel(page).getByRole('button',{name:'סגירת הכלים',exact:true}).click();await expect(toolsPanel(page)).toHaveCount(0);}
+async function closeTools(page:Page){await toolsPanel(page).getByRole('button',{name:'סגירת פעולות העץ',exact:true}).click();await expect(toolsPanel(page)).toHaveCount(0);}
 
 for(const width of [320,360,375,390,430,640,641,1440])test(`responsive controls reclaim graph space and preserve desktop at ${width}px`,async({page},info)=>{
  await page.setViewportSize({width,height:844});await ready(page);
  const baseline=before.find(v=>v.width===width)!;
  const graph=await page.locator('.graph-canvas').boundingBox(),footer=await page.locator('.site-footer').boundingBox();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- if(width<=640){
+ if(width<=760){
   await expect(toolsTrigger(page)).toBeInViewport();await expect(toolsTrigger(page)).toHaveAttribute('aria-expanded','false');await expect(toolsPanel(page)).toHaveCount(0);
   await expect(page.locator('.saved-progress-controls')).toHaveCount(0);await expect(page.locator('.map-legend')).toHaveCount(0);await expect(page.getByRole('switch')).toHaveCount(0);
-  const header=await page.locator('.app-header').boundingBox();const navigationCost=Math.max(0,header!.height-65);expect(graph!.height).toBeGreaterThan(baseline.graphHeight);expect(graph!.height-baseline.graphHeight+navigationCost).toBeGreaterThan(35);expect(footer!.height).toBeLessThan(baseline.footerHeight-15);
+  const header=await page.locator('.app-header').boundingBox();const navigation=await page.locator('.mobile-app-navigation').boundingBox();expect(header!.height).toBe(56);expect(graph!.height).toBeGreaterThan(baseline.graphHeight-navigation!.height);expect(graph!.height+navigation!.height).toBeGreaterThan(baseline.graphHeight);expect(footer!.height).toBeLessThan(baseline.footerHeight-15);
   await expect(page.getByRole('button',{name:'חיפוש קורסים',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'פתיחת מסנני המפה'})).toBeVisible();await expect(page.getByRole('button',{name:'התאמת המפה למסך'})).toBeVisible();
   const legal=page.locator('.mobile-site-disclaimer');await legal.locator('summary').click();await expect(legal.locator('.site-disclaimer')).toBeVisible();await expect(legal.locator('.site-disclaimer')).toHaveText(disclaimer);await expect(legal.locator('.site-disclaimer')).toHaveCSS('font-size','11px');await legal.locator('summary').click();
   await expect.poll(async()=>Math.abs((await page.locator('.graph-canvas').boundingBox())!.height-graph!.height)).toBeLessThan(1);
   if([320,390,640].includes(width))await page.screenshot({path:info.outputPath(`closed-${width}.png`),fullPage:true});
-  const drawer=await openTools(page);await expect(drawer).toHaveAttribute('dir','rtl');await expect(drawer.getByRole('button',{name:'סגירת הכלים'})).toBeFocused();await expect(page.locator('.course-collection-popover')).toHaveCount(0);
+  const drawer=await openTools(page);await expect(drawer).toHaveAttribute('dir','rtl');await expect(drawer.getByRole('button',{name:'סגירת פעולות העץ'})).toBeFocused();await expect(page.locator('.course-collection-popover')).toHaveCount(0);
   expect(await page.locator('.graph-canvas').boundingBox()).toEqual(graph);await closeTools(page);await expect(toolsTrigger(page)).toBeFocused();
  }else{
   await expect(toolsTrigger(page)).toHaveCount(0);await expect(page.locator('.saved-progress-controls')).toBeVisible();await expect(page.getByRole('switch')).toBeVisible();await expect(page.locator('.site-disclaimer')).toBeVisible();
@@ -53,7 +53,7 @@ test('drawer traps focus, locks background, closes by Escape/backdrop, and prese
  await page.setViewportSize({width:320,height:568});await ready(page);await settledViewport(page);
  const box=await page.locator('.graph-canvas').boundingBox(),transform=await page.locator('.react-flow__viewport').getAttribute('style');
  let drawer=await openTools(page);await expect(page.locator('.app-shell')).toHaveAttribute('inert','');expect(await page.evaluate(()=>document.body.style.position)).toBe('fixed');
- await drawer.getByRole('button',{name:'איפוס התקדמות שמורה',exact:true}).focus();await page.keyboard.press('Tab');await expect(drawer.getByRole('button',{name:'סגירת הכלים'})).toBeFocused();await page.keyboard.press('Shift+Tab');await expect(drawer.getByRole('button',{name:'איפוס התקדמות שמורה',exact:true})).toBeFocused();
+ await drawer.getByRole('button',{name:'איפוס התקדמות שמורה',exact:true}).focus();await page.keyboard.press('Tab');await expect(drawer.getByRole('button',{name:'סגירת פעולות העץ'})).toBeFocused();await page.keyboard.press('Shift+Tab');await expect(drawer.getByRole('button',{name:'איפוס התקדמות שמורה',exact:true})).toBeFocused();
  await page.keyboard.press('Escape');await expect(toolsPanel(page)).toHaveCount(0);await expect(toolsTrigger(page)).toBeFocused();await expect(page.locator('.app-shell')).not.toHaveAttribute('inert','');expect(await page.evaluate(()=>document.body.style.position)).toBe('');
  drawer=await openTools(page);await page.mouse.click(8,180);await expect(drawer).toHaveCount(0);await expect(toolsTrigger(page)).toBeFocused();expect(await page.locator('.graph-canvas').boundingBox()).toEqual(box);expect(await page.locator('.react-flow__viewport').getAttribute('style')).toBe(transform);
 });
@@ -91,10 +91,10 @@ test('search, filters, course details and desktop resizing never leave overlappi
  await page.setViewportSize({width:390,height:844});await ready(page,{markedCourseIds:[S]});
  await page.getByRole('button',{name:'חיפוש קורסים',exact:true}).click();await expect(page.getByRole('dialog',{name:'חיפוש קורסים',exact:true})).toBeVisible();await toolsTrigger(page).focus();await toolsTrigger(page).press('Enter');await expect(toolsPanel(page)).toBeVisible();await expect(page.getByRole('dialog',{name:'חיפוש קורסים',exact:true})).toHaveCount(0);await closeTools(page);
  const info=node(page,A).locator('.node-info');await info.focus();await info.press('Enter');await expect(page.locator('.prerequisite-panel')).toBeVisible();await openTools(page);await expect(page.locator('.prerequisite-panel')).toHaveCount(0);await closeTools(page);
- await page.getByRole('button',{name:'פתיחת מסנני המפה'}).click();await expect(page.getByRole('dialog',{name:'מסנני המפה'})).toBeVisible();await expect(page.getByRole('button',{name:'חיפוש קורסים',exact:true})).toBeDisabled();await page.getByRole('button',{name:'הצגת המפה',exact:true}).click();
- await openTools(page);await page.setViewportSize({width:641,height:844});await expect(toolsPanel(page)).toHaveCount(0);await expect(page.locator('.saved-progress-controls')).toBeVisible();await expect(page.getByRole('switch')).toBeVisible();expect(await page.evaluate(()=>document.body.style.position)).toBe('');await expect(page.locator('.app-shell')).not.toHaveAttribute('inert','');
+ await page.getByRole('button',{name:'פתיחת מסנני המפה'}).click();await expect(page.getByRole('dialog',{name:'מסנני המפה'})).toBeVisible();await expect(page.locator('.mobile-app-navigation')).toBeHidden();await expect(page.getByRole('dialog',{name:'חיפוש קורסים',exact:true})).toHaveCount(0);await page.getByRole('button',{name:'הצגת המפה',exact:true}).click();
+ await openTools(page);await page.setViewportSize({width:761,height:844});await expect(toolsPanel(page)).toHaveCount(0);await expect(page.locator('.saved-progress-controls')).toBeVisible();await expect(page.getByRole('switch')).toBeVisible();expect(await page.evaluate(()=>document.body.style.position)).toBe('');await expect(page.locator('.app-shell')).not.toHaveAttribute('inert','');
  await page.setViewportSize({width:640,height:844});await expect(toolsTrigger(page)).toBeVisible();await expect(toolsTrigger(page)).toHaveAttribute('aria-expanded','false');await expect(page.locator('.saved-progress-controls')).toHaveCount(0);await expect.poll(async()=>(await saved(page))?.markedCourseIds).toEqual([S]);
- await page.getByRole('link',{name:'אודות / About',exact:true}).click();await expect(page.getByRole('heading',{name:'אודות / About',exact:true})).toBeVisible();await page.goBack();await expect(toolsTrigger(page)).toBeVisible();await openTools(page);
+ await page.getByRole('link',{name:'אודות / About',exact:true}).click();await expect(page.getByRole('heading',{name:'אודות / About',exact:true})).toBeVisible();await page.goBack();await expect(toolsTrigger(page)).toBeVisible();await openTools(page);await page.goBack();await expect(toolsPanel(page)).toHaveCount(0);expect(new URL(page.url()).pathname).toBe('/');await page.getByRole('link',{name:'אודות / About',exact:true}).click();await page.goBack();
  await page.goForward();await expect(page.getByRole('heading',{name:'אודות / About',exact:true})).toBeVisible();expect(await page.evaluate(()=>document.body.style.position)).toBe('');await page.goBack();await expect(toolsTrigger(page)).toHaveAttribute('aria-expanded','false');await expect(toolsPanel(page)).toHaveCount(0);
 });
 
@@ -104,7 +104,7 @@ test('drawer remains usable inside a keyboard-sized visual viewport and honors r
  await ready(page,{markedCourseIds:[A,...many],expandedForward:[]});const section=await openCollection(page,'marked');const input=section.getByRole('textbox',{name:'חיפוש ברשימת מסומנים',exact:true});await input.fill(many[0]);
  await page.evaluate(()=>{const view=window.visualViewport!;Object.assign(view,{height:280,offsetTop:35});view.dispatchEvent(new Event('resize'));});
  await expect.poll(async()=>{const b=(await toolsPanel(page).boundingBox())!;return b.y+b.height;}).toBeLessThanOrEqual(315);
- await input.scrollIntoViewIfNeeded();const box=await input.boundingBox();expect(box!.y).toBeGreaterThanOrEqual(35);expect(box!.y+box!.height).toBeLessThanOrEqual(315);await expect(toolsPanel(page)).toHaveCSS('animation-name','none');await toolsPanel(page).getByRole('button',{name:'סגירת הכלים'}).click();await expect(toolsTrigger(page)).toBeFocused();
+ await input.scrollIntoViewIfNeeded();const box=await input.boundingBox();expect(box!.y).toBeGreaterThanOrEqual(35);expect(box!.y+box!.height).toBeLessThanOrEqual(315);await expect(toolsPanel(page)).toHaveCSS('animation-name','none');await toolsPanel(page).getByRole('button',{name:'סגירת פעולות העץ'}).click();await expect(toolsTrigger(page)).toBeFocused();
 });
 
 

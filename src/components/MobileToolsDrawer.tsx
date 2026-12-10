@@ -1,4 +1,5 @@
 import {useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject} from 'react';
+import {useTaskNavigation} from '../lib/mobile-task-navigation';
 import {createPortal} from 'react-dom';
 import {Check, ChevronDown, Layers, Minus, ListPlus, RotateCcw, Settings2, X} from 'lucide-react';
 import type {Course} from '../types';
@@ -38,6 +39,7 @@ interface Props {
 /** Modal mobile presentation. Collections and all actions still use the tree's existing state. */
 export default function MobileToolsDrawer(props: Props) {
   const {onClose, triggerRef, fallbackFocusRef} = props;
+  useTaskNavigation(true,onClose);
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [bounds, setBounds] = useState<CSSProperties>({});
@@ -81,7 +83,7 @@ export default function MobileToolsDrawer(props: Props) {
       if (event.shiftKey && index <= 0) {event.preventDefault(); elements.at(-1)?.focus();}
       else if (!event.shiftKey && (index < 0 || index === elements.length - 1)) {event.preventDefault(); elements[0]?.focus();}
     }}>
-      <header className="mobile-tools-heading"><Settings2 size={20}/><div><h2 id="mobile-tools-title">כלים</h2><p>הקורסים והאפשרויות שלכם</p></div><button ref={closeRef} type="button" aria-label="סגירת הכלים" onClick={onClose}><X size={20}/></button></header>
+      <header className="mobile-tools-heading"><Settings2 size={20}/><div><h2 id="mobile-tools-title">פעולות עץ</h2><p>הקורסים והאפשרויות שלכם</p></div><button ref={closeRef} type="button" aria-label="סגירת פעולות העץ" onClick={onClose}><X size={20}/></button></header>
       <div className="mobile-tools-content">
         <details className="mobile-tools-section" data-tools-section="added">
           <summary aria-label="קורסים שהוספתי" aria-describedby="tools-added-count"><ListPlus size={17}/><strong>קורסים שהוספתי</strong><span className="tools-count" id="tools-added-count">{props.addedCourseIds.length}</span><ChevronDown size={15}/></summary>

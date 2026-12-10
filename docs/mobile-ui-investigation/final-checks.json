@@ -1,0 +1,455 @@
+{
+  "cases": [
+    {
+      "engine": "chromium",
+      "notes": [],
+      "recordsAfterCancel": 35,
+      "copied": {
+        "records": 39,
+        "semesters": 8,
+        "newCourse": [
+          {
+            "id": "865d639c-db9c-42d3-abfe-4cb4a2268371",
+            "courseId": "02340231",
+            "status": "planned",
+            "location": "f43d8c1c-5093-4677-8171-56af32357a68",
+            "quantity": 1
+          }
+        ],
+        "protected": [
+          {
+            "id": "audit-0",
+            "courseId": "02340114",
+            "status": "failed",
+            "location": "past-w",
+            "quantity": 1,
+            "grade": 47
+          },
+          {
+            "id": "audit-1",
+            "courseId": "01040195",
+            "status": "completed",
+            "location": "past-w",
+            "quantity": 1,
+            "grade": 86
+          },
+          {
+            "id": "audit-2",
+            "courseId": "01040166",
+            "status": "completed",
+            "location": "past-w",
+            "quantity": 1,
+            "grade": 90
+          },
+          {
+            "id": "audit-3",
+            "courseId": "03940803",
+            "status": "completed",
+            "location": "past-w",
+            "quantity": 1,
+            "grade": 90
+          },
+          {
+            "id": "audit-4",
+            "courseId": "02340114",
+            "status": "completed",
+            "location": "past-s",
+            "quantity": 1,
+            "grade": 87
+          },
+          {
+            "id": "audit-5",
+            "courseId": "01040168",
+            "status": "completed",
+            "location": "past-s",
+            "quantity": 1,
+            "grade": 88
+          },
+          {
+            "id": "audit-6",
+            "courseId": "02340141",
+            "status": "completed",
+            "location": "past-s",
+            "quantity": 1,
+            "grade": 80
+          },
+          {
+            "id": "audit-31",
+            "courseId": "03940902",
+            "status": "exempt-credit",
+            "location": "exemptions",
+            "quantity": 1,
+            "credits": 1.5,
+            "grade": 95
+          },
+          {
+            "id": "audit-32",
+            "courseId": "01250101",
+            "status": "exempt-credit",
+            "location": "exemptions",
+            "quantity": 1,
+            "credits": 4,
+            "grade": 98.4
+          }
+        ]
+      },
+      "undoRecords": 35,
+      "marked": "true",
+      "contrast": [
+        {
+          "theme": "light",
+          "items": [
+            {
+              "selector": ".brand-tagline",
+              "missing": true
+            },
+            {
+              "selector": ".planner-progress-summary",
+              "color": "rgb(110, 96, 123)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(255, 255, 255)",
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            },
+            {
+              "selector": ".planner-semester-statistics",
+              "color": "rgb(110, 96, 123)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(244, 240, 248)",
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            },
+            {
+              "selector": ".planner-course-number",
+              "color": "rgb(110, 96, 123)",
+              "font": "11px",
+              "backgrounds": [
+                "rgb(255, 255, 255)",
+                "rgb(244, 240, 248)",
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            },
+            {
+              "selector": ".planner-course-status",
+              "missing": true
+            },
+            {
+              "selector": ".planner-bottom-note",
+              "color": "rgb(110, 96, 123)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            },
+            {
+              "selector": ".planner-search-bar input",
+              "color": "rgb(110, 96, 123)",
+              "font": "16px",
+              "backgrounds": [
+                "rgb(248, 247, 251)",
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "items": [
+            {
+              "selector": ".brand-tagline",
+              "missing": true
+            },
+            {
+              "selector": ".planner-progress-summary",
+              "color": "rgb(208, 200, 222)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(33, 35, 47)",
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            },
+            {
+              "selector": ".planner-semester-statistics",
+              "color": "rgb(208, 200, 222)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(29, 31, 43)",
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            },
+            {
+              "selector": ".planner-course-number",
+              "color": "rgb(208, 200, 222)",
+              "font": "11px",
+              "backgrounds": [
+                "rgb(33, 35, 47)",
+                "rgb(29, 31, 43)",
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            },
+            {
+              "selector": ".planner-course-status",
+              "missing": true
+            },
+            {
+              "selector": ".planner-bottom-note",
+              "color": "rgb(208, 200, 222)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            },
+            {
+              "selector": ".planner-search-bar input",
+              "color": "rgb(208, 200, 222)",
+              "font": "16px",
+              "backgrounds": [
+                "rgb(29, 31, 43)",
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            }
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "notes": [],
+      "recordsAfterCancel": 35,
+      "copied": {
+        "records": 39,
+        "semesters": 8,
+        "newCourse": [
+          {
+            "id": "e2458165-9ca5-4e88-92c3-bf4d47047bc5",
+            "courseId": "02340231",
+            "status": "planned",
+            "location": "8e91d1c1-3867-4621-8b8d-f72b0781bd87",
+            "quantity": 1
+          }
+        ],
+        "protected": [
+          {
+            "id": "audit-0",
+            "courseId": "02340114",
+            "status": "failed",
+            "location": "past-w",
+            "quantity": 1,
+            "grade": 47
+          },
+          {
+            "id": "audit-1",
+            "courseId": "01040195",
+            "status": "completed",
+            "location": "past-w",
+            "quantity": 1,
+            "grade": 86
+          },
+          {
+            "id": "audit-2",
+            "courseId": "01040166",
+            "status": "completed",
+            "location": "past-w",
+            "quantity": 1,
+            "grade": 90
+          },
+          {
+            "id": "audit-3",
+            "courseId": "03940803",
+            "status": "completed",
+            "location": "past-w",
+            "quantity": 1,
+            "grade": 90
+          },
+          {
+            "id": "audit-4",
+            "courseId": "02340114",
+            "status": "completed",
+            "location": "past-s",
+            "quantity": 1,
+            "grade": 87
+          },
+          {
+            "id": "audit-5",
+            "courseId": "01040168",
+            "status": "completed",
+            "location": "past-s",
+            "quantity": 1,
+            "grade": 88
+          },
+          {
+            "id": "audit-6",
+            "courseId": "02340141",
+            "status": "completed",
+            "location": "past-s",
+            "quantity": 1,
+            "grade": 80
+          },
+          {
+            "id": "audit-31",
+            "courseId": "03940902",
+            "status": "exempt-credit",
+            "location": "exemptions",
+            "quantity": 1,
+            "credits": 1.5,
+            "grade": 95
+          },
+          {
+            "id": "audit-32",
+            "courseId": "01250101",
+            "status": "exempt-credit",
+            "location": "exemptions",
+            "quantity": 1,
+            "credits": 4,
+            "grade": 98.4
+          }
+        ]
+      },
+      "undoRecords": 35,
+      "marked": "true",
+      "contrast": [
+        {
+          "theme": "light",
+          "items": [
+            {
+              "selector": ".brand-tagline",
+              "missing": true
+            },
+            {
+              "selector": ".planner-progress-summary",
+              "color": "rgb(110, 96, 123)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(255, 255, 255)",
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            },
+            {
+              "selector": ".planner-semester-statistics",
+              "color": "rgb(110, 96, 123)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(244, 240, 248)",
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            },
+            {
+              "selector": ".planner-course-number",
+              "color": "rgb(110, 96, 123)",
+              "font": "11px",
+              "backgrounds": [
+                "rgb(255, 255, 255)",
+                "rgb(244, 240, 248)",
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            },
+            {
+              "selector": ".planner-course-status",
+              "missing": true
+            },
+            {
+              "selector": ".planner-bottom-note",
+              "color": "rgb(110, 96, 123)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            },
+            {
+              "selector": ".planner-search-bar input",
+              "color": "rgb(110, 96, 123)",
+              "font": "16px",
+              "backgrounds": [
+                "rgb(248, 247, 251)",
+                "rgb(250, 248, 253)",
+                "rgb(246, 247, 250)"
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "items": [
+            {
+              "selector": ".brand-tagline",
+              "missing": true
+            },
+            {
+              "selector": ".planner-progress-summary",
+              "color": "rgb(208, 200, 222)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(33, 35, 47)",
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            },
+            {
+              "selector": ".planner-semester-statistics",
+              "color": "rgb(208, 200, 222)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(29, 31, 43)",
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            },
+            {
+              "selector": ".planner-course-number",
+              "color": "rgb(208, 200, 222)",
+              "font": "11px",
+              "backgrounds": [
+                "rgb(33, 35, 47)",
+                "rgb(29, 31, 43)",
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            },
+            {
+              "selector": ".planner-course-status",
+              "missing": true
+            },
+            {
+              "selector": ".planner-bottom-note",
+              "color": "rgb(208, 200, 222)",
+              "font": "10px",
+              "backgrounds": [
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            },
+            {
+              "selector": ".planner-search-bar input",
+              "color": "rgb(208, 200, 222)",
+              "font": "16px",
+              "backgrounds": [
+                "rgb(29, 31, 43)",
+                "rgb(23, 25, 34)",
+                "rgb(23, 25, 34)"
+              ]
+            }
+          ]
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "errors": []
+}

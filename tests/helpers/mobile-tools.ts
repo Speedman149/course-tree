@@ -1,8 +1,8 @@
 import {expect, type Page} from '@playwright/test';
 import {PROGRESS_KEY} from '../../src/lib/progress';
 
-export const toolsTrigger = (page: Page) => page.getByRole('button', {name: 'כלים', exact: true});
-export const toolsPanel = (page: Page) => page.getByRole('dialog', {name: 'כלים', exact: true});
+export const toolsTrigger = (page: Page) => page.getByRole('button', {name: 'פעולות עץ', exact: true});
+export const toolsPanel = (page: Page) => page.getByRole('dialog', {name: 'פעולות עץ', exact: true});
 export async function openTools(page: Page) {
   if (!await toolsPanel(page).isVisible()) {
     await page.mouse.move(0, 0);

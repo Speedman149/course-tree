@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "measured": [
+    {
+      "variant": "a",
+      "width": 388,
+      "firstCourse": 458,
+      "bottom": 0
+    },
+    {
+      "variant": "b",
+      "width": 388,
+      "firstCourse": 290,
+      "bottom": 68
+    },
+    {
+      "variant": "c",
+      "width": 388,
+      "firstCourse": 287,
+      "bottom": 68
+    }
+  ],
+  "method": "Proposal geometry measured in a standalone mockup, not in the application. Phone height748 CSS px."
+}

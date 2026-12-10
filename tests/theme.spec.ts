@@ -19,13 +19,15 @@ async function seed(page:Page,theme='dark',added=[A],marked=true){
 async function ready(page:Page,width=1440){await page.setViewportSize({width,height:900});await page.goto('/');await expect(page.locator('.course-node').first()).toBeVisible();await settledViewport(page);await page.mouse.move(0,0);}
 async function clean(page:Page,scope='body'){const audit=await auditDark(page,scope);expect(audit.bright,'bright panels: '+scope).toEqual([]);expect(audit.failures,'rendered text contrast: '+scope).toEqual([]);}
 async function state(page:Page){return page.evaluate(key=>({saved:localStorage.getItem(key),nodes:[...document.querySelectorAll('.react-flow__node')].map(n=>[n.getAttribute('data-id'),n.querySelector('.course-node')?.getAttribute('data-marked')]).sort(),edges:[...document.querySelectorAll('.react-flow__edge')].map(e=>e.getAttribute('data-id')).sort(),viewport:document.querySelector('.react-flow__viewport')?.getAttribute('style')}),PROGRESS_KEY);}
+async function themeAction(page:Page,label:string){const button=page.getByRole('button',{name:label,exact:true});if(!await button.isVisible()){await page.getByRole('button',{name:'עוד',exact:true}).click();await button.click();await page.getByRole('button',{name:'סגירת עוד',exact:true}).click();}else await button.click();}
+async function helpAction(page:Page){const button=page.getByRole('button',{name:'איך זה עובד?',exact:true});if(!await button.isVisible())await page.getByRole('button',{name:'עוד',exact:true}).click();await button.click();}
 for(const width of [1440,320]){
  test(`theme switching preserves graph/progress and survives refresh/navigation/reset at ${width}px`,async({page})=>{
   await seed(page,'light');await ready(page,width);const before=await state(page),box=await page.locator('.graph-canvas').boundingBox();
-  await page.getByRole('button',{name:'מצב כהה',exact:true}).click();await expect(current(page)).toHaveAttribute('data-theme','dark');expect(await state(page)).toEqual(before);expect(await page.locator('.graph-canvas').boundingBox()).toEqual(box);
+  await themeAction(page,'מצב כהה');await expect(current(page)).toHaveAttribute('data-theme','dark');expect(await state(page)).toEqual(before);expect(await page.locator('.graph-canvas').boundingBox()).toEqual(box);
   await page.reload();await expect(current(page)).toHaveAttribute('data-theme','dark');await expect(page.locator('.course-node').first()).toBeVisible();await settledViewport(page);expect(JSON.parse((await state(page)).saved!).progress).toMatchObject(JSON.parse(before.saved!).progress);
-  await page.goto('/about');await expect(page.getByRole('heading',{name:'אודות / About',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'מצב בהיר',exact:true})).toBeVisible();await page.getByRole('button',{name:'מצב בהיר',exact:true}).click();await expect(current(page)).toHaveAttribute('data-theme','light');
-  await page.goto('/feedback');await expect(page.locator('#feedback-description')).toBeVisible();await expect(current(page)).toHaveAttribute('data-theme','light');await page.getByRole('button',{name:'מצב כהה',exact:true}).click();
+  await page.goto('/about');await expect(page.getByRole('heading',{name:'אודות / About',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'מצב בהיר',exact:true})).toBeVisible();await themeAction(page,'מצב בהיר');await expect(current(page)).toHaveAttribute('data-theme','light');
+  await page.goto('/feedback');await expect(page.locator('#feedback-description')).toBeVisible();await expect(current(page)).toHaveAttribute('data-theme','light');await themeAction(page,'מצב כהה');
   await page.goto('/');await expect(page.locator('.course-node').first()).toBeVisible();await settledViewport(page);if(width===320)await openTools(page);
   page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'איפוס התקדמות שמורה',exact:true}).click();expect(await page.evaluate(key=>localStorage.getItem(key),THEME_STORAGE_KEY)).toBe('dark');await expect(current(page)).toHaveAttribute('data-theme','dark');
  });
@@ -38,7 +40,7 @@ for(const width of [1440,320]){
   await openCollection(page,'marked');const scope=width===320?'.mobile-tools-panel':'.course-collection-popover';await clean(page,scope);await expect(page.locator('.marked-credit-summary')).toContainText('7');await page.screenshot({path:info.outputPath(`dark-marked-${width}.png`),fullPage:true});
  });
  test(`all seven visual tutorial pages support the dark palette and contrast at ${width}px`,async({page},info)=>{
-  test.setTimeout(60_000);await seed(page);await ready(page,width);const before=await state(page);await page.getByRole('button',{name:'איך זה עובד?',exact:true}).click();const guide=page.locator('.help-modal');
+  test.setTimeout(60_000);await seed(page);await ready(page,width);const before=await state(page);await helpAction(page);const guide=page.locator('.help-modal');
   for(let i=0;i<7;i++){await guide.locator('.tutorial-progress nav button').nth(i).click();await clean(page,'.help-modal');await page.screenshot({path:info.outputPath(`dark-tutorial-${width}-${i+1}.png`),fullPage:true});await guide.locator('.tutorial-body').evaluate(el=>{el.scrollTop=el.scrollHeight;});await clean(page,'.help-modal');
    if(i===0)await guide.getByRole('button',{name:'סימון הקורס בהדגמה',exact:true}).click();
    if(i===1)await guide.getByRole('button',{name:'הסתרת החיבור a אל b בהדגמה',exact:true}).click();
@@ -61,7 +63,7 @@ for(const width of [1440,320]){
   await seed(page,'light',[A],false);await ready(page,width);
   for(const route of ['tree','about','feedback']){if(route!=='tree'){await page.goto('/'+route);await expect(page.locator(route==='about'?'.about-content':'#feedback-description')).toBeVisible();}
    const expected=lightReference[width+'-'+route];const actual=await page.evaluate(reference=>Object.fromEntries(Object.entries(reference).map(([selector,props])=>{const el=document.querySelector(selector)!;const s=getComputedStyle(el);return[selector,Object.fromEntries(Object.keys(props as object).map(k=>[k,(s as any)[k]]))];})),expected);for(const [selector,props] of Object.entries(expected) as [string,Record<string,string>][]){if(['html','.app-header','.sidebar','.graph-canvas','.course-node','.site-footer','.feedback-card','.about-header'].includes(selector))expect(actual[selector].backgroundColor).toBe(props.backgroundColor);if(selector==='.course-node')expect(actual[selector].borderTopColor).toBe(props.borderTopColor);}
-   await page.getByRole('button',{name:'מצב כהה',exact:true}).click();await page.getByRole('button',{name:'מצב בהיר',exact:true}).click();await expect(current(page)).toHaveAttribute('data-theme','light');await expect.poll(()=>page.evaluate(reference=>Object.fromEntries(Object.entries(reference).map(([selector,props])=>{const style=getComputedStyle(document.querySelector(selector)!);return [selector,Object.fromEntries(Object.keys(props as object).map(k=>[k,(style as any)[k]]))];})),expected)).toEqual(actual);
+   await themeAction(page,'מצב כהה');await themeAction(page,'מצב בהיר');await expect(current(page)).toHaveAttribute('data-theme','light');await expect.poll(()=>page.evaluate(reference=>Object.fromEntries(Object.entries(reference).map(([selector,props])=>{const style=getComputedStyle(document.querySelector(selector)!);return [selector,Object.fromEntries(Object.keys(props as object).map(k=>[k,(style as any)[k]]))];})),expected)).toEqual(actual);
   }
  });
 }
@@ -70,12 +72,12 @@ for(const [mode,width] of [['production',1440],['production',320],['development'
  let release!:()=>void;const gate=new Promise<void>(r=>release=r);await page.route('**/*',async route=>{if(route.request().resourceType()==='script')await gate;await route.continue();});
  const cdp=await page.context().newCDPSession(page);await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:120,downloadThroughput:250_000,uploadThroughput:100_000,connectionType:'cellular3g'});
  try{await page.goto((mode==='development'?(process.env.PLAYWRIGHT_DEV_BASE_URL??'http://127.0.0.1:5174'):baseURL!)+'/',{waitUntil:'commit'});await expect(page.locator('.initial-explorer-shell')).toBeVisible();await expect(current(page)).toHaveAttribute('data-theme','dark');await expect(current(page)).toHaveCSS('background-color','rgb(23, 25, 34)');await expect.poll(()=>page.evaluate(()=>(window as any).__themePaint.length)).toBeGreaterThan(0);expect(await page.evaluate(()=>(window as any).__themePaint[0])).toEqual({theme:'dark',background:'rgb(23, 25, 34)'});await page.screenshot({path:info.outputPath(`dark-first-paint-${mode}-${width}.png`),fullPage:true});
-  await page.getByRole('button',{name:'מצב בהיר',exact:true}).click();await expect(current(page)).toHaveAttribute('data-theme','light');expect(await page.evaluate(key=>localStorage.getItem(key),THEME_STORAGE_KEY)).toBe('light');
+  await themeAction(page,'מצב בהיר');await expect(current(page)).toHaveAttribute('data-theme','light');expect(await page.evaluate(key=>localStorage.getItem(key),THEME_STORAGE_KEY)).toBe('light');
  }finally{await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});release();}
  await expect(page.locator('.course-node').first()).toBeVisible();await expect(current(page)).toHaveAttribute('data-theme','light');
 });
 test('system changes and cross-tab explicit preferences synchronize independently of course progress',async({page,context})=>{
- await page.emulateMedia({colorScheme:'light'});await ready(page);await expect(current(page)).toHaveAttribute('data-theme','light');await page.emulateMedia({colorScheme:'dark'});await expect(current(page)).toHaveAttribute('data-theme','dark');await page.getByRole('button',{name:'מצב בהיר',exact:true}).click();await page.emulateMedia({colorScheme:'dark'});await expect(current(page)).toHaveAttribute('data-theme','light');
+ await page.emulateMedia({colorScheme:'light'});await ready(page);await expect(current(page)).toHaveAttribute('data-theme','light');await page.emulateMedia({colorScheme:'dark'});await expect(current(page)).toHaveAttribute('data-theme','dark');await themeAction(page,'מצב בהיר');await page.emulateMedia({colorScheme:'dark'});await expect(current(page)).toHaveAttribute('data-theme','light');
  const second=await context.newPage();await second.goto('/');await expect(current(second)).toHaveAttribute('data-theme','light');await second.getByRole('button',{name:'מצב כהה',exact:true}).click();await expect(current(page)).toHaveAttribute('data-theme','dark');await second.close();
 });
 test('all twelve faculty identities, marked red, graph paths and arrowheads retain contrast',async({page},info)=>{
@@ -86,7 +88,7 @@ test('all twelve faculty identities, marked red, graph paths and arrowheads reta
  await page.screenshot({path:info.outputPath('dark-faculty-board.png'),fullPage:true});
 });
 test('theme control remains usable when browser storage is unavailable',async({page})=>{
- await page.emulateMedia({colorScheme:'dark'});await page.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError');}});});await page.goto('/');await expect(current(page)).toHaveAttribute('data-theme','dark');await expect(page.locator('.course-node').first()).toBeVisible();await page.getByRole('button',{name:'מצב בהיר',exact:true}).click();await expect(current(page)).toHaveAttribute('data-theme','light');
+ await page.emulateMedia({colorScheme:'dark'});await page.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError');}});});await page.goto('/');await expect(current(page)).toHaveAttribute('data-theme','dark');await expect(page.locator('.course-node').first()).toBeVisible();await themeAction(page,'מצב בהיר');await expect(current(page)).toHaveAttribute('data-theme','light');
 });
 
 test('dark positive prerequisite highlighting, red markings and concurrent badges stay distinct',async({page},info)=>{

@@ -79,7 +79,7 @@ for(const width of [641,1440])test(`desktop footer buttons remain compact, focus
 test('narrow mobile repetition controls stay usable in a reduced keyboard-sized viewport',async({page},info)=>{
  await ready(page,320,{markedCourseQuantities:{[TEAM]:3}});let panel=await openCollection(page,'marked');
  await page.setViewportSize({width:320,height:340});
- const drawer=page.getByRole('dialog',{name:'כלים',exact:true});await expect(drawer).toBeInViewport();
+ const drawer=page.getByRole('dialog',{name:'פעולות עץ',exact:true});await expect(drawer).toBeInViewport();
  const plus=panel.getByRole('button',{name:'הוספת מופע של '+TEAM,exact:true});await plus.click();await expect(panel.locator(`[data-marked-course="${TEAM}"] output`)).toHaveText('4');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await panel.getByText('כללי הספירה ומקורות',{exact:true}).click();await expect(panel.getByRole('link',{name:'טבלת הכרה רשמית — עמוד 1'})).toHaveAttribute('href',/humanities.technion.ac.il/);

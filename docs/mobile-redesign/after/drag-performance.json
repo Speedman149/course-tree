@@ -1,0 +1,209 @@
+{
+  "environment": "Headless Chromium 156 on host CPU, local existing production build, no network/CPU throttle. Observed automation-to-next-two-animation-frames latency; not hardware phone benchmarks.",
+  "drag": [
+    {
+      "kind": "body-scroll",
+      "activeAt5": 0,
+      "activeAt15": 0,
+      "sheetDuring": [],
+      "academicWrites": 0,
+      "after": [
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "wishlist",
+          "quantity": 1
+        },
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "exemptions",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        }
+      ],
+      "ok": true
+    },
+    {
+      "kind": "distant-empty",
+      "activeAt5": 0,
+      "activeAt15": 1,
+      "sheetDuring": [],
+      "afterEdgeScroll": -1876,
+      "beforeEdgeScroll": -706,
+      "writesBeforeRelease": 0,
+      "target": "empty",
+      "academicWrites": 1,
+      "after": [
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "wishlist",
+          "quantity": 1
+        },
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "exemptions",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        },
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "empty",
+          "quantity": 1
+        }
+      ],
+      "ok": true
+    },
+    {
+      "kind": "wishlist",
+      "activeAt5": 0,
+      "activeAt15": 1,
+      "sheetDuring": [
+        {
+          "x": 0,
+          "y": 777,
+          "width": 390,
+          "height": 67,
+          "top": 777,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      ],
+      "afterEdgeScroll": -598,
+      "beforeEdgeScroll": -706,
+      "writesBeforeRelease": 0,
+      "target": "now",
+      "academicWrites": 1,
+      "after": [
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "exemptions",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        }
+      ],
+      "ok": true
+    },
+    {
+      "kind": "exemptions",
+      "activeAt5": 0,
+      "activeAt15": 1,
+      "sheetDuring": [
+        {
+          "x": 0,
+          "y": 777,
+          "width": 390,
+          "height": 67,
+          "top": 777,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      ],
+      "afterEdgeScroll": -580,
+      "beforeEdgeScroll": -706,
+      "writesBeforeRelease": 0,
+      "target": "now",
+      "academicWrites": 1,
+      "after": [
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "now",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        },
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "wishlist",
+          "quantity": 1
+        }
+      ],
+      "ok": true
+    },
+    {
+      "kind": "alternative",
+      "activeAt5": 0,
+      "activeAt15": 1,
+      "sheetDuring": [],
+      "selectedTab": "אפשרות 1",
+      "sourceStillMounted": 1,
+      "writesBeforeRelease": 0,
+      "academicWrites": 0,
+      "after": [
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "wishlist",
+          "quantity": 1
+        },
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "exemptions",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "performance": [],
+  "errors": []
+}

@@ -174,7 +174,7 @@ export function creditedEntries(state:AcademicState,index:CourseIndex):AcademicE
 }
 export function academicBadges(state:AcademicState,index:CourseIndex):Map<string,string>{
  const out=new Map<string,string>();
- for(const e of state.entries.filter(e=>activeEntry(state,e))){const id=resolveCourseId(e.courseId,index)??e.courseId;if(!out.has(id)||completed(e))out.set(id,e.location==='wishlist'?'ברשימת המשאלות':STATUS_LABELS[e.status]);}
+ for(const e of state.entries.filter(e=>activeEntry(state,e))){const id=resolveCourseId(e.courseId,index)??e.courseId;if(!out.has(id)||completed(e))out.set(id,e.location==='wishlist'?'ברשימת הרצויים':STATUS_LABELS[e.status]);}
  return out;
 }
 

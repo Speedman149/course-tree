@@ -1,0 +1,371 @@
+{
+  "method": "Actual taps/typing/file upload in isolated synthetic touch contexts; scrollIntoView performed by Playwright is logged separately. No physical phone/OS keyboard.",
+  "cases": [
+    {
+      "engine": "chromium",
+      "name": "tree-and-back",
+      "steps": [
+        {
+          "label": "tree-search",
+          "path": "screenshots/flow-chromium-tree-search.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "חיפוש קורסים",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-course-info",
+          "path": "screenshots/flow-chromium-tree-course-info.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "הצגת קדמים של השתלמות עצמית 2",
+          "dialogs": [
+            {
+              "name": "קדמים של השתלמות עצמית 2",
+              "inert": false,
+              "x": 28,
+              "y": 414,
+              "w": 350,
+              "h": 416
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-filters",
+          "path": "screenshots/flow-chromium-tree-filters.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "פתיחת מסנני המפה",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-tools",
+          "path": "screenshots/flow-chromium-tree-tools.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הכלים",
+          "dialogs": [
+            {
+              "name": "כלים",
+              "inert": false,
+              "x": 32,
+              "y": 0,
+              "w": 358,
+              "h": 844
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "browser-back-with-sheet",
+          "path": "screenshots/flow-chromium-browser-back-with-sheet.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "<body style=\"\"><div id=\"root\" data-initial-route=\"planner\"><!--seo:content:start--><!--seo:content:end--><div class=\"app-shell \" dir=\"rtl\" s",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [
+        "Browser Back after tree→planner navigation tested with wishlist open; screenshot and URL record the result."
+      ],
+      "treeButtons": [
+        {
+          "label": "חיפוש קורסים",
+          "title": "חיפוש קורסים"
+        },
+        {
+          "label": "הסר מהעץ 02340247",
+          "title": "הסר מהעץ"
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של אלגוריתמים 1",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340247",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של אלגוריתמים 1",
+          "title": null
+        },
+        {
+          "label": "הסר מהעץ 02340231",
+          "title": "הסר מהעץ"
+        },
+        {
+          "label": "הצגת קדמים של השתלמות עצמית 2",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340231",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "כיווץ ענף קדם מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340218",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": "כיווץ ענף קדם קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340141",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": "הגדלת המפה",
+          "title": "הגדלה"
+        },
+        {
+          "label": "הקטנת המפה",
+          "title": "הקטנה"
+        },
+        {
+          "label": "התאמת המפה למסך",
+          "title": "התאמה למסך"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "name": "tree-and-back",
+      "steps": [
+        {
+          "label": "tree-search",
+          "path": "screenshots/flow-webkit-tree-search.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "חיפוש קורסים",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-course-info",
+          "path": "screenshots/flow-webkit-tree-course-info.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "הצגת קדמים של השתלמות עצמית 2",
+          "dialogs": [
+            {
+              "name": "קדמים של השתלמות עצמית 2",
+              "inert": false,
+              "x": 13,
+              "y": 237,
+              "w": 350,
+              "h": 416
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-filters",
+          "path": "screenshots/flow-webkit-tree-filters.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "פתיחת מסנני המפה",
+          "dialogs": [
+            {
+              "name": "מסנני המפה",
+              "inert": false,
+              "x": 0,
+              "y": 2.1598072052001953,
+              "w": 375,
+              "h": 667
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "tree-tools",
+          "path": "screenshots/flow-webkit-tree-tools.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "hidden",
+          "active": "סגירת הכלים",
+          "dialogs": [
+            {
+              "name": "כלים",
+              "inert": false,
+              "x": 32,
+              "y": 0,
+              "w": 343,
+              "h": 667
+            }
+          ],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        },
+        {
+          "label": "browser-back-with-sheet",
+          "path": "screenshots/flow-webkit-browser-back-with-sheet.png",
+          "url": "/",
+          "scrollY": 0,
+          "bodyOverflow": "visible",
+          "active": "<body style=\"\"><div id=\"root\" data-initial-route=\"planner\"><!--seo:content:start--><!--seo:content:end--><div class=\"app-shell \" dir=\"rtl\" s",
+          "dialogs": [],
+          "noticeRect": null,
+          "overflow": false,
+          "records": 35
+        }
+      ],
+      "notes": [
+        "Browser Back after tree→planner navigation tested with wishlist open; screenshot and URL record the result."
+      ],
+      "treeButtons": [
+        {
+          "label": "חיפוש קורסים",
+          "title": "חיפוש קורסים"
+        },
+        {
+          "label": "הסר מהעץ 02340247",
+          "title": "הסר מהעץ"
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של אלגוריתמים 1",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340247",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של אלגוריתמים 1",
+          "title": null
+        },
+        {
+          "label": "הסר מהעץ 02340231",
+          "title": "הסר מהעץ"
+        },
+        {
+          "label": "הצגת קדמים של השתלמות עצמית 2",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340231",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "כיווץ ענף קדם מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340218",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של מבני נתונים 1",
+          "title": null
+        },
+        {
+          "label": "כיווץ ענף קדם קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": null,
+          "title": "תכנון סמסטר ומצב אקדמי"
+        },
+        {
+          "label": "הצגת קדמים של קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": "סימון אישי של 02340141",
+          "title": "סימון אישי — אינו אישור השלמה"
+        },
+        {
+          "label": "הרחבת קורסי המשך של קומבינטוריקה למדעי המחשב",
+          "title": null
+        },
+        {
+          "label": "הגדלת המפה",
+          "title": "הגדלה"
+        },
+        {
+          "label": "הקטנת המפה",
+          "title": "הקטנה"
+        },
+        {
+          "label": "התאמת המפה למסך",
+          "title": "התאמה למסך"
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "errors": []
+}

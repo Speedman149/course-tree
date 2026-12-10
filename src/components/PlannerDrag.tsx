@@ -26,7 +26,7 @@ export function PlannerDragProvider({state,send,index,onNotice,children}:Props){
   if(!next){if(live.current)live.current.textContent='אין יעד מתאים';return;}
   const containers=[...document.querySelectorAll<HTMLElement>('[data-drop-location]')],container=containers.find(el=>el.dataset.dropLocation===next.location);
   if(container){container.classList.add('drop-target');marked.current.push(container);const marker=[...container.querySelectorAll<HTMLElement>('[data-insert-location]')].find(el=>el.dataset.insertLocation===next.location&&el.dataset.before===(next.before??''));if(marker){marker.classList.add('is-drop-position');marked.current.push(marker);}}
-  if(live.current){const s=latest.current.state.semesters.find(s=>s.id===next.location);live.current.textContent='יעד גרירה: '+(s?semesterLabel(s):next.location==='wishlist'?'משאלות':next.location==='exemptions'?'פטורים':'ללא סמסטר');}
+  if(live.current){const s=latest.current.state.semesters.find(s=>s.id===next.location);live.current.textContent='יעד גרירה: '+(s?semesterLabel(s):next.location==='wishlist'?'רצויים':next.location==='exemptions'?'פטורים':'ללא סמסטר');}
  },[]);
  const locate=useCallback((x:number,y:number)=>{
   const current=latest.current.state,entry=current.entries.find(e=>e.id===moving.current),hit=document.elementFromPoint(x,y),container=hit?.closest<HTMLElement>('[data-drop-location]');

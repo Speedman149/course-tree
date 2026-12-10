@@ -1,0 +1,1508 @@
+{
+  "method": "Isolated original HEAD and candidate production builds; same fictional 35-record fixture, DPR1. Top-only portrait is a browser-only CSS comparison, not a shipped preference.",
+  "scenes": [
+    {
+      "version": "before",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-390x844-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 390,
+      "height": 844,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 104,
+        "top": 0,
+        "right": 390,
+        "bottom": 104,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 107,
+        "y": 551.4375,
+        "width": 264,
+        "height": 122.390625,
+        "top": 551.4375,
+        "right": 371,
+        "bottom": 673.828125,
+        "left": 107
+      },
+      "usableCourseWorkspace": 292.5625,
+      "fullyVisibleCurrentCards": 2,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-320x568-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 320,
+      "height": 568,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 104,
+        "top": 0,
+        "right": 320,
+        "bottom": 104,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 41,
+        "y": 550.1875,
+        "width": 260,
+        "height": 122.390625,
+        "top": 550.1875,
+        "right": 301,
+        "bottom": 672.578125,
+        "left": 41
+      },
+      "usableCourseWorkspace": 17.8125,
+      "fullyVisibleCurrentCards": 0,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 375,
+        "height": 667
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-375x667-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 375,
+      "height": 667,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 104,
+        "top": 0,
+        "right": 375,
+        "bottom": 104,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 92,
+        "y": 551.4375,
+        "width": 264,
+        "height": 122.390625,
+        "top": 551.4375,
+        "right": 356,
+        "bottom": 673.828125,
+        "left": 92
+      },
+      "usableCourseWorkspace": 115.5625,
+      "fullyVisibleCurrentCards": 0,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 800,
+        "height": 360
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-800x360-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 800,
+      "height": 360,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 800,
+        "height": 80,
+        "top": 0,
+        "right": 800,
+        "bottom": 80,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 270,
+        "y": 635.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 635.328125,
+        "right": 508,
+        "bottom": 745.71875,
+        "left": 270
+      },
+      "usableCourseWorkspace": 0,
+      "fullyVisibleCurrentCards": 0,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-844x390-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 844,
+      "height": 390,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 80,
+        "top": 0,
+        "right": 844,
+        "bottom": 80,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 306,
+        "y": 592.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 592.328125,
+        "right": 544,
+        "bottom": 702.71875,
+        "left": 306
+      },
+      "usableCourseWorkspace": 0,
+      "fullyVisibleCurrentCards": 0,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 932,
+        "height": 430
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-932x430-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 932,
+      "height": 430,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 932,
+        "height": 80,
+        "top": 0,
+        "right": 932,
+        "bottom": 80,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 394,
+        "y": 548.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 548.328125,
+        "right": 632,
+        "bottom": 658.71875,
+        "left": 394
+      },
+      "usableCourseWorkspace": 0,
+      "fullyVisibleCurrentCards": 0,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 1280,
+        "height": 1000
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-1280x1000-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 1280,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 91,
+        "top": 0,
+        "right": 1280,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 474,
+        "y": 559.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 559.328125,
+        "right": 712,
+        "bottom": 669.71875,
+        "left": 474
+      },
+      "usableCourseWorkspace": 440.671875,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 1280,
+        "height": 1000
+      },
+      "theme": "light",
+      "view": "tree",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-1280x1000-light-tree-normal.png",
+      "academicUnchanged": true,
+      "width": 1280,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 91,
+        "top": 0,
+        "right": 1280,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": null,
+      "usableCourseWorkspace": null,
+      "fullyVisibleCurrentCards": 0,
+      "graph": {
+        "x": 26,
+        "y": 266.375,
+        "width": 920,
+        "height": 611.03125,
+        "top": 266.375,
+        "right": 946,
+        "bottom": 877.40625,
+        "left": 26
+      },
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 1280,
+        "height": 1000
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-1280x1000-dark-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 1280,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 91,
+        "top": 0,
+        "right": 1280,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 474,
+        "y": 559.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 559.328125,
+        "right": 712,
+        "bottom": 669.71875,
+        "left": 474
+      },
+      "usableCourseWorkspace": 440.671875,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 1280,
+        "height": 1000
+      },
+      "theme": "dark",
+      "view": "tree",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-1280x1000-dark-tree-normal.png",
+      "academicUnchanged": true,
+      "width": 1280,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 91,
+        "top": 0,
+        "right": 1280,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": null,
+      "usableCourseWorkspace": null,
+      "fullyVisibleCurrentCards": 0,
+      "graph": {
+        "x": 26,
+        "y": 266.375,
+        "width": 920,
+        "height": 611.03125,
+        "top": 266.375,
+        "right": 946,
+        "bottom": 877.40625,
+        "left": 26
+      },
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-1440x1000-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 1440,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 91,
+        "top": 0,
+        "right": 1440,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 634,
+        "y": 559.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 559.328125,
+        "right": 872,
+        "bottom": 669.71875,
+        "left": 634
+      },
+      "usableCourseWorkspace": 440.671875,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "view": "tree",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-1440x1000-light-tree-normal.png",
+      "academicUnchanged": true,
+      "width": 1440,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 91,
+        "top": 0,
+        "right": 1440,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": null,
+      "usableCourseWorkspace": null,
+      "fullyVisibleCurrentCards": 0,
+      "graph": {
+        "x": 26,
+        "y": 266.375,
+        "width": 1080,
+        "height": 611.03125,
+        "top": 266.375,
+        "right": 1106,
+        "bottom": 877.40625,
+        "left": 26
+      },
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-1440x1000-dark-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 1440,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 91,
+        "top": 0,
+        "right": 1440,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 634,
+        "y": 559.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 559.328125,
+        "right": 872,
+        "bottom": 669.71875,
+        "left": 634
+      },
+      "usableCourseWorkspace": 440.671875,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "before",
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "view": "tree",
+      "topOnly": false,
+      "screenshot": "before/screenshots/comparison-before-1440x1000-dark-tree-normal.png",
+      "academicUnchanged": true,
+      "width": 1440,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 91,
+        "top": 0,
+        "right": 1440,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": null,
+      "usableCourseWorkspace": null,
+      "fullyVisibleCurrentCards": 0,
+      "graph": {
+        "x": 26,
+        "y": 266.375,
+        "width": 1080,
+        "height": 611.03125,
+        "top": 266.375,
+        "right": 1106,
+        "bottom": 877.40625,
+        "left": 26
+      },
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 1280,
+        "height": 1000
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-1280x1000-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 1280,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 91,
+        "top": 0,
+        "right": 1280,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 474,
+        "y": 559.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 559.328125,
+        "right": 712,
+        "bottom": 669.71875,
+        "left": 474
+      },
+      "usableCourseWorkspace": 440.671875,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 1280,
+        "height": 1000
+      },
+      "theme": "light",
+      "view": "tree",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-1280x1000-light-tree-normal.png",
+      "academicUnchanged": true,
+      "width": 1280,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 91,
+        "top": 0,
+        "right": 1280,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": null,
+      "usableCourseWorkspace": null,
+      "fullyVisibleCurrentCards": 0,
+      "graph": {
+        "x": 26,
+        "y": 266.375,
+        "width": 920,
+        "height": 611.03125,
+        "top": 266.375,
+        "right": 946,
+        "bottom": 877.40625,
+        "left": 26
+      },
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 1280,
+        "height": 1000
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-1280x1000-dark-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 1280,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 91,
+        "top": 0,
+        "right": 1280,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 474,
+        "y": 559.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 559.328125,
+        "right": 712,
+        "bottom": 669.71875,
+        "left": 474
+      },
+      "usableCourseWorkspace": 440.671875,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 1280,
+        "height": 1000
+      },
+      "theme": "dark",
+      "view": "tree",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-1280x1000-dark-tree-normal.png",
+      "academicUnchanged": true,
+      "width": 1280,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 91,
+        "top": 0,
+        "right": 1280,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": null,
+      "usableCourseWorkspace": null,
+      "fullyVisibleCurrentCards": 0,
+      "graph": {
+        "x": 26,
+        "y": 266.375,
+        "width": 920,
+        "height": 611.03125,
+        "top": 266.375,
+        "right": 946,
+        "bottom": 877.40625,
+        "left": 26
+      },
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-1440x1000-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 1440,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 91,
+        "top": 0,
+        "right": 1440,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 634,
+        "y": 559.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 559.328125,
+        "right": 872,
+        "bottom": 669.71875,
+        "left": 634
+      },
+      "usableCourseWorkspace": 440.671875,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "view": "tree",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-1440x1000-light-tree-normal.png",
+      "academicUnchanged": true,
+      "width": 1440,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 91,
+        "top": 0,
+        "right": 1440,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": null,
+      "usableCourseWorkspace": null,
+      "fullyVisibleCurrentCards": 0,
+      "graph": {
+        "x": 26,
+        "y": 266.375,
+        "width": 1080,
+        "height": 611.03125,
+        "top": 266.375,
+        "right": 1106,
+        "bottom": 877.40625,
+        "left": 26
+      },
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-1440x1000-dark-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 1440,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 91,
+        "top": 0,
+        "right": 1440,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 634,
+        "y": 559.328125,
+        "width": 238,
+        "height": 110.390625,
+        "top": 559.328125,
+        "right": 872,
+        "bottom": 669.71875,
+        "left": 634
+      },
+      "usableCourseWorkspace": 440.671875,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "view": "tree",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-1440x1000-dark-tree-normal.png",
+      "academicUnchanged": true,
+      "width": 1440,
+      "height": 1000,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 91,
+        "top": 0,
+        "right": 1440,
+        "bottom": 91,
+        "left": 0
+      },
+      "nav": null,
+      "bottomNavigation": 0,
+      "primaryFirstCourse": null,
+      "usableCourseWorkspace": null,
+      "fullyVisibleCurrentCards": 0,
+      "graph": {
+        "x": 26,
+        "y": 266.375,
+        "width": 1080,
+        "height": 611.03125,
+        "top": 266.375,
+        "right": 1106,
+        "bottom": 877.40625,
+        "left": 26
+      },
+      "overflow": false,
+      "navBackground": null
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-390x844-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 390,
+      "height": 844,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 56,
+        "top": 0,
+        "right": 390,
+        "bottom": 56,
+        "left": 0
+      },
+      "nav": {
+        "x": 0,
+        "y": 776,
+        "width": 390,
+        "height": 68,
+        "top": 776,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "bottomNavigation": 68,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 322.6875,
+        "width": 326,
+        "height": 129,
+        "top": 322.6875,
+        "right": 372,
+        "bottom": 451.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 453.3125,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": true,
+      "screenshot": "after/screenshots/comparison-after-390x844-light-planner-top-only.png",
+      "academicUnchanged": true,
+      "width": 390,
+      "height": 844,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 104,
+        "top": 0,
+        "right": 390,
+        "bottom": 104,
+        "left": 0
+      },
+      "nav": {
+        "x": 12,
+        "y": 50.25,
+        "width": 366,
+        "height": 48,
+        "top": 50.25,
+        "right": 378,
+        "bottom": 98.25,
+        "left": 12
+      },
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 370.6875,
+        "width": 326,
+        "height": 129,
+        "top": 370.6875,
+        "right": 372,
+        "bottom": 499.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 473.3125,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-390x844-dark-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 390,
+      "height": 844,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 56,
+        "top": 0,
+        "right": 390,
+        "bottom": 56,
+        "left": 0
+      },
+      "nav": {
+        "x": 0,
+        "y": 776,
+        "width": 390,
+        "height": 68,
+        "top": 776,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "bottomNavigation": 68,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 322.6875,
+        "width": 326,
+        "height": 129,
+        "top": 322.6875,
+        "right": 372,
+        "bottom": 451.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 453.3125,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(33, 35, 47)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": true,
+      "screenshot": "after/screenshots/comparison-after-390x844-dark-planner-top-only.png",
+      "academicUnchanged": true,
+      "width": 390,
+      "height": 844,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 104,
+        "top": 0,
+        "right": 390,
+        "bottom": 104,
+        "left": 0
+      },
+      "nav": {
+        "x": 12,
+        "y": 50.25,
+        "width": 366,
+        "height": 48,
+        "top": 50.25,
+        "right": 378,
+        "bottom": 98.25,
+        "left": 12
+      },
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 370.6875,
+        "width": 326,
+        "height": 129,
+        "top": 370.6875,
+        "right": 372,
+        "bottom": 499.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 473.3125,
+      "fullyVisibleCurrentCards": 3,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(33, 35, 47)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-320x568-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 320,
+      "height": 568,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 56,
+        "top": 0,
+        "right": 320,
+        "bottom": 56,
+        "left": 0
+      },
+      "nav": {
+        "x": 0,
+        "y": 500,
+        "width": 320,
+        "height": 68,
+        "top": 500,
+        "right": 320,
+        "bottom": 568,
+        "left": 0
+      },
+      "bottomNavigation": 68,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 322.6875,
+        "width": 256,
+        "height": 129,
+        "top": 322.6875,
+        "right": 302,
+        "bottom": 451.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 177.3125,
+      "fullyVisibleCurrentCards": 1,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": true,
+      "screenshot": "after/screenshots/comparison-after-320x568-light-planner-top-only.png",
+      "academicUnchanged": true,
+      "width": 320,
+      "height": 568,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 104,
+        "top": 0,
+        "right": 320,
+        "bottom": 104,
+        "left": 0
+      },
+      "nav": {
+        "x": 12,
+        "y": 50.25,
+        "width": 296,
+        "height": 48,
+        "top": 50.25,
+        "right": 308,
+        "bottom": 98.25,
+        "left": 12
+      },
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 370.6875,
+        "width": 256,
+        "height": 129,
+        "top": 370.6875,
+        "right": 302,
+        "bottom": 499.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 197.3125,
+      "fullyVisibleCurrentCards": 1,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-320x568-dark-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 320,
+      "height": 568,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 56,
+        "top": 0,
+        "right": 320,
+        "bottom": 56,
+        "left": 0
+      },
+      "nav": {
+        "x": 0,
+        "y": 500,
+        "width": 320,
+        "height": 68,
+        "top": 500,
+        "right": 320,
+        "bottom": 568,
+        "left": 0
+      },
+      "bottomNavigation": 68,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 322.6875,
+        "width": 256,
+        "height": 129,
+        "top": 322.6875,
+        "right": 302,
+        "bottom": 451.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 177.3125,
+      "fullyVisibleCurrentCards": 1,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(33, 35, 47)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": true,
+      "screenshot": "after/screenshots/comparison-after-320x568-dark-planner-top-only.png",
+      "academicUnchanged": true,
+      "width": 320,
+      "height": 568,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 104,
+        "top": 0,
+        "right": 320,
+        "bottom": 104,
+        "left": 0
+      },
+      "nav": {
+        "x": 12,
+        "y": 50.25,
+        "width": 296,
+        "height": 48,
+        "top": 50.25,
+        "right": 308,
+        "bottom": 98.25,
+        "left": 12
+      },
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 370.6875,
+        "width": 256,
+        "height": 129,
+        "top": 370.6875,
+        "right": 302,
+        "bottom": 499.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 197.3125,
+      "fullyVisibleCurrentCards": 1,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(33, 35, 47)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 375,
+        "height": 667
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-375x667-light-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 375,
+      "height": 667,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 56,
+        "top": 0,
+        "right": 375,
+        "bottom": 56,
+        "left": 0
+      },
+      "nav": {
+        "x": 0,
+        "y": 599,
+        "width": 375,
+        "height": 68,
+        "top": 599,
+        "right": 375,
+        "bottom": 667,
+        "left": 0
+      },
+      "bottomNavigation": 68,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 322.6875,
+        "width": 311,
+        "height": 129,
+        "top": 322.6875,
+        "right": 357,
+        "bottom": 451.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 276.3125,
+      "fullyVisibleCurrentCards": 2,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 375,
+        "height": 667
+      },
+      "theme": "light",
+      "view": "planner",
+      "topOnly": true,
+      "screenshot": "after/screenshots/comparison-after-375x667-light-planner-top-only.png",
+      "academicUnchanged": true,
+      "width": 375,
+      "height": 667,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 104,
+        "top": 0,
+        "right": 375,
+        "bottom": 104,
+        "left": 0
+      },
+      "nav": {
+        "x": 12,
+        "y": 50.25,
+        "width": 351,
+        "height": 48,
+        "top": 50.25,
+        "right": 363,
+        "bottom": 98.25,
+        "left": 12
+      },
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 370.6875,
+        "width": 311,
+        "height": 129,
+        "top": 370.6875,
+        "right": 357,
+        "bottom": 499.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 296.3125,
+      "fullyVisibleCurrentCards": 2,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 375,
+        "height": 667
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": false,
+      "screenshot": "after/screenshots/comparison-after-375x667-dark-planner-normal.png",
+      "academicUnchanged": true,
+      "width": 375,
+      "height": 667,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 56,
+        "top": 0,
+        "right": 375,
+        "bottom": 56,
+        "left": 0
+      },
+      "nav": {
+        "x": 0,
+        "y": 599,
+        "width": 375,
+        "height": 68,
+        "top": 599,
+        "right": 375,
+        "bottom": 667,
+        "left": 0
+      },
+      "bottomNavigation": 68,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 322.6875,
+        "width": 311,
+        "height": 129,
+        "top": 322.6875,
+        "right": 357,
+        "bottom": 451.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 276.3125,
+      "fullyVisibleCurrentCards": 2,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(33, 35, 47)"
+    },
+    {
+      "version": "after",
+      "size": {
+        "width": 375,
+        "height": 667
+      },
+      "theme": "dark",
+      "view": "planner",
+      "topOnly": true,
+      "screenshot": "after/screenshots/comparison-after-375x667-dark-planner-top-only.png",
+      "academicUnchanged": true,
+      "width": 375,
+      "height": 667,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 104,
+        "top": 0,
+        "right": 375,
+        "bottom": 104,
+        "left": 0
+      },
+      "nav": {
+        "x": 12,
+        "y": 50.25,
+        "width": 351,
+        "height": 48,
+        "top": 50.25,
+        "right": 363,
+        "bottom": 98.25,
+        "left": 12
+      },
+      "bottomNavigation": 0,
+      "primaryFirstCourse": {
+        "x": 46,
+        "y": 370.6875,
+        "width": 311,
+        "height": 129,
+        "top": 370.6875,
+        "right": 357,
+        "bottom": 499.6875,
+        "left": 46
+      },
+      "usableCourseWorkspace": 296.3125,
+      "fullyVisibleCurrentCards": 2,
+      "graph": null,
+      "overflow": false,
+      "navBackground": "rgb(33, 35, 47)"
+    }
+  ],
+  "errors": []
+}

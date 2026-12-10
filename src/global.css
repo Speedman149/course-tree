@@ -11,3 +11,5 @@
 @import './styles.css';
 
 @import './components/cheesefork-import.css';
+
+@import './mobile.css';

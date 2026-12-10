@@ -5,7 +5,7 @@ import {semesterGroups} from '../lib/planner-presentation';
 import {semesterSummary} from '../lib/planner-engine';
 import {courseAppearance,facultyDisplayColor} from '../lib/faculty-colors';
 import type {CourseIndex} from '../lib/graph';
-export const independentLabels={wishlist:'רשימת משאלות',exemptions:'רשימת פטורים',unassigned:'ללא סמסטר'};
+export const independentLabels={wishlist:'רשימת רצויים',exemptions:'רשימת פטורים',unassigned:'ללא סמסטר'};
 export function locationLabel(state:AcademicState,id:string){const s=state.semesters.find(s=>s.id===id);return s?semesterLabel(s):independentLabels[id as keyof typeof independentLabels]??'בחירת יעד';}
 export const SemesterTile=memo(function SemesterTile({semester,entries,index,selected,onClick,action='בחרו יעד',credits,partial=false}:{semester:Semester;entries:readonly AcademicEntry[];index:CourseIndex;selected:boolean;onClick:()=>void;action?:string;credits?:number;partial?:boolean}){
  const catalogCredits=entries.reduce((n,e)=>n+(entryCourse(e,index)?.credits??0)*e.quantity,0),total=credits??catalogCredits,incomplete=partial||(credits===undefined&&entries.some(e=>entryCourse(e,index)?.credits===undefined));

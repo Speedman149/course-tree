@@ -1,0 +1,64 @@
+[
+  {
+    "kind": "wishlist",
+    "id": "audit-18",
+    "target": "now",
+    "before": {
+      "id": "audit-18",
+      "courseId": "02340302",
+      "status": "planned",
+      "location": "wishlist",
+      "quantity": 1
+    },
+    "after": {
+      "id": "audit-18",
+      "courseId": "02340302",
+      "status": "planned",
+      "location": "now",
+      "quantity": 1
+    },
+    "undone": {
+      "id": "audit-18",
+      "courseId": "02340302",
+      "status": "planned",
+      "location": "wishlist",
+      "quantity": 1
+    },
+    "success": true,
+    "undoRestored": true
+  },
+  {
+    "kind": "exemptions",
+    "id": "audit-31",
+    "target": "now",
+    "before": {
+      "id": "audit-31",
+      "courseId": "03940902",
+      "status": "exempt-credit",
+      "location": "exemptions",
+      "quantity": 1,
+      "credits": 1.5,
+      "grade": 95
+    },
+    "after": {
+      "id": "audit-31",
+      "courseId": "03940902",
+      "status": "exempt-credit",
+      "location": "now",
+      "quantity": 1,
+      "credits": 1.5,
+      "grade": 95
+    },
+    "undone": {
+      "id": "audit-31",
+      "courseId": "03940902",
+      "status": "exempt-credit",
+      "location": "exemptions",
+      "quantity": 1,
+      "credits": 1.5,
+      "grade": 95
+    },
+    "success": true,
+    "undoRestored": true
+  }
+]

@@ -1,0 +1,332 @@
+{
+  "environment": "Headless Chromium 156 on host CPU, local existing production build, no network/CPU throttle. Observed automation-to-next-two-animation-frames latency; not hardware phone benchmarks.",
+  "drag": [
+    {
+      "kind": "body-scroll",
+      "activeAt5": 0,
+      "activeAt15": 0,
+      "sheetDuring": [],
+      "academicWrites": 0,
+      "after": [
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "wishlist",
+          "quantity": 1
+        },
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "exemptions",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        }
+      ],
+      "ok": true
+    },
+    {
+      "kind": "distant-empty",
+      "activeAt5": 0,
+      "activeAt15": 1,
+      "sheetDuring": [],
+      "afterEdgeScroll": -1504,
+      "beforeEdgeScroll": -582,
+      "writesBeforeRelease": 0,
+      "target": "empty",
+      "academicWrites": 1,
+      "after": [
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "wishlist",
+          "quantity": 1
+        },
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "exemptions",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        },
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "empty",
+          "quantity": 1
+        }
+      ],
+      "ok": true
+    },
+    {
+      "kind": "wishlist",
+      "activeAt5": 0,
+      "activeAt15": 1,
+      "sheetDuring": [
+        {
+          "x": 0,
+          "y": 779,
+          "width": 390,
+          "height": 65,
+          "top": 779,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      ],
+      "afterEdgeScroll": -1032,
+      "beforeEdgeScroll": -582,
+      "writesBeforeRelease": 0,
+      "dropTargetNotVisible": true,
+      "academicWrites": 0,
+      "after": [
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "wishlist",
+          "quantity": 1
+        },
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "exemptions",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        }
+      ],
+      "ok": true
+    },
+    {
+      "kind": "exemptions",
+      "activeAt5": 0,
+      "activeAt15": 1,
+      "sheetDuring": [
+        {
+          "x": 0,
+          "y": 779,
+          "width": 390,
+          "height": 65,
+          "top": 779,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      ],
+      "afterEdgeScroll": -924,
+      "beforeEdgeScroll": -582,
+      "writesBeforeRelease": 0,
+      "dropTargetNotVisible": true,
+      "academicWrites": 0,
+      "after": [
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "wishlist",
+          "quantity": 1
+        },
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "exemptions",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        }
+      ],
+      "ok": true
+    },
+    {
+      "kind": "alternative",
+      "activeAt5": 0,
+      "activeAt15": 1,
+      "sheetDuring": [],
+      "selectedTab": "אפשרות 1",
+      "sourceStillMounted": 1,
+      "writesBeforeRelease": 0,
+      "academicWrites": 0,
+      "after": [
+        {
+          "id": "audit-9",
+          "courseId": "02340129",
+          "status": "planned",
+          "location": "now",
+          "quantity": 1
+        },
+        {
+          "id": "audit-18",
+          "courseId": "02340302",
+          "status": "planned",
+          "location": "wishlist",
+          "quantity": 1
+        },
+        {
+          "id": "audit-31",
+          "courseId": "03940902",
+          "status": "exempt-credit",
+          "location": "exemptions",
+          "quantity": 1,
+          "credits": 1.5,
+          "grade": 95
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "performance": [
+    {
+      "name": "representative-35",
+      "records": 35,
+      "arrangements": 7,
+      "samples": {
+        "reload": [
+          1066.000208999998,
+          1051.251153000001,
+          934.323038999999,
+          982.3653310000009,
+          966.4218589999982
+        ],
+        "routeTree": [
+          224.11194199999954,
+          168.23307700000078,
+          181.5597689999995,
+          163.6234199999999,
+          132.65833100000236
+        ],
+        "routePlanner": [
+          162.18743399999948,
+          159.11997300000075,
+          197.6306509999995,
+          161.09942800000135,
+          131.53609599999982
+        ],
+        "progress": [
+          99.93894499999806,
+          114.07046700000137,
+          117.78309499999887,
+          114.40683999999965,
+          101.21752399999968
+        ],
+        "search": [
+          93.4490360000018,
+          79.2108189999999,
+          122.35792700000093,
+          79.49121300000115,
+          97.09447499999806
+        ],
+        "destination": [
+          175.71494600000005,
+          160.26321499999904,
+          161.94466900000043,
+          166.722941,
+          126.40615700000126
+        ],
+        "alternative": [
+          105.96865600000092,
+          103.57931800000006,
+          123.34706599999845,
+          126.63888799999768,
+          107.16592399999718
+        ],
+        "warning": [
+          134.6859149999982,
+          147.47438200000033,
+          110.40533199999845,
+          130.63743199999954,
+          107.37059600000066
+        ]
+      },
+      "domElements": 1333
+    },
+    {
+      "name": "larger-124",
+      "records": 124,
+      "arrangements": 14,
+      "samples": {
+        "reload": [
+          1049.8426300000028,
+          1017.0683879999997,
+          1068.6097630000004,
+          1066.3619069999986,
+          1049.9711419999949
+        ],
+        "routeTree": [
+          254.8660490000002,
+          203.8645220000035,
+          185.78800999999658,
+          204.51429400000052,
+          203.81782699999894
+        ],
+        "routePlanner": [
+          336.35355400000117,
+          341.17018400000234,
+          278.6292250000042,
+          278.17149999999674,
+          278.08506900000066
+        ],
+        "progress": [
+          115.45715299999938,
+          117.98746599999868,
+          115.82578099999955,
+          117.38900800000556,
+          116.58559000000241
+        ],
+        "search": [
+          126.20774800000072,
+          124.58010699999431,
+          139.94182700000238,
+          139.63746600000013,
+          139.4888759999958
+        ],
+        "destination": [
+          201.4294179999997,
+          206.99531200000638,
+          197.76496299999417,
+          193.76378100000147,
+          222.30234899999778
+        ],
+        "alternative": [],
+        "warning": [
+          146.55263399999967,
+          160.42773200000374,
+          173.0588459999999,
+          180.45600800000102,
+          177.3701080000028
+        ]
+      },
+      "domElements": 5988
+    }
+  ],
+  "errors": []
+}

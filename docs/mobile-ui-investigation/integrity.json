@@ -1,0 +1,30 @@
+{
+  "baselineTrackedFiles": 345,
+  "changedTrackedFiles": [],
+  "head": "9aaad8d07d11e1dadfc77acc5611ca6ebc60443a",
+  "headUnchanged": true,
+  "initialDirtyFilesPreserved": true,
+  "originalDirtyFiles": [
+    " M data/course-corrections.json",
+    " M docs/branch-verification/results.json",
+    " M docs/feature-verification/results.json",
+    " M scripts/curriculum-audit/audit_engine.py",
+    " M scripts/curriculum-audit/fetch_official.mjs",
+    " M scripts/curriculum-audit/official_compare.py",
+    " M scripts/curriculum-audit/run_audit.py",
+    " M scripts/curriculum-audit/tests/test_audit.py"
+  ],
+  "status": [
+    " M data/course-corrections.json",
+    " M docs/branch-verification/results.json",
+    " M docs/feature-verification/results.json",
+    " M scripts/curriculum-audit/audit_engine.py",
+    " M scripts/curriculum-audit/fetch_official.mjs",
+    " M scripts/curriculum-audit/official_compare.py",
+    " M scripts/curriculum-audit/run_audit.py",
+    " M scripts/curriculum-audit/tests/test_audit.py",
+    "?? docs/mobile-ui-investigation/"
+  ],
+  "missingReportLinks": [],
+  "scope": "Only standalone report/mockup/screenshot/evidence artifacts and ignored audit scripts created. All browser mutations were isolated synthetic records; existing user profiles untouched."
+}

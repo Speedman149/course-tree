@@ -1,0 +1,34 @@
+[
+  {
+    "width": 1440,
+    "overflow": false,
+    "title": "BranchQuest mobile redesign implementation report",
+    "images": [
+      {
+        "src": "before/screenshots/comparison-before-390x844-light-planner-normal.png",
+        "loaded": true
+      },
+      {
+        "src": "after/screenshots/comparison-after-390x844-light-planner-normal.png",
+        "loaded": true
+      }
+    ],
+    "placeholders": false
+  },
+  {
+    "width": 390,
+    "overflow": false,
+    "title": "BranchQuest mobile redesign implementation report",
+    "images": [
+      {
+        "src": "before/screenshots/comparison-before-390x844-light-planner-normal.png",
+        "loaded": true
+      },
+      {
+        "src": "after/screenshots/comparison-after-390x844-light-planner-normal.png",
+        "loaded": true
+      }
+    ],
+    "placeholders": false
+  }
+]

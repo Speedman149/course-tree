@@ -1,3 +1,6 @@
+import {restoreTaskFocus} from '../lib/task-focus';
+import {useTaskNavigation} from '../lib/mobile-task-navigation';
+import {lockOverlayScroll} from '../lib/overlay-scroll';
 import { officialSourceURL } from '../lib/urls';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ListPlus, ChevronDown, ExternalLink, Filter, RotateCcw, Search, X } from 'lucide-react';
@@ -31,6 +34,8 @@ const programTitle = (catalog: DegreeCatalog) => catalog.track && !catalog.offic
 const coverageLabel = (catalog: DegreeCatalog) => catalog.coverage.status === 'inventory-only' ? 'תכנית מתועדת — תכנית הלימודים טרם אומתה' : catalog.coverage.status === 'partial' ? 'מידע חלקי — ראו פרטים' : 'רשימות מפורשות מאומתות';
 
 export default function FilterPanel({ faculties, selected, onFacultiesChange, catalogs, catalogError, activeCatalog, onCatalogChange, tab, onTabChange:setTab, year, onYearChange:setYear, catalogFaculty, onCatalogFacultyChange:setCatalogFaculty, courses, onCourseSelect, onClose, onMandatoryImport,courseSelectionTarget='tree' }: Props) {
+  useTaskNavigation(true,onClose);
+  useEffect(()=>lockOverlayScroll(),[]);
   const [query, setQuery] = useState('');
   const [facultyQuery, setFacultyQuery] = useState('');
   const yearInitialized = useRef(!!activeCatalog || !!catalogs);
@@ -46,7 +51,7 @@ export default function FilterPanel({ faculties, selected, onFacultiesChange, ca
     panelRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.stopPropagation(); onClose(); } };
     document.addEventListener('keydown', escape);
-    return () => { document.removeEventListener('keydown', escape); previous?.focus(); };
+    return () => { document.removeEventListener('keydown', escape); restoreTaskFocus(previous); };
   }, [onClose]);
   const coverageStats = catalogs?.meta.coverageStats;
   const facultyName = (id: string) => faculties.find(f => f.id === id)?.label ?? facultyLabels.get(id) ?? (id === 'occupational-therapy' ? 'ריפוי בעיסוק — תכנית משותפת' : id);
