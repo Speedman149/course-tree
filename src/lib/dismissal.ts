@@ -1,5 +1,5 @@
 import {taskLayerCount,topTaskElement} from './task-layers';
-type Layer={elements:()=>readonly (HTMLElement|null)[];dismiss:(keyboard:boolean)=>void};
+type Layer={elements:()=>readonly (HTMLElement|null)[];dismiss:(keyboard:boolean)=>void;handlesBack?:()=>boolean};
 const layers=new Set<Layer>();
 const menuSelector='details[data-dismiss-menu]';
 const inside=(layer:Layer,target:Node)=>layer.elements().some(e=>e===target||e?.contains(target));
@@ -15,7 +15,8 @@ export function installDismissal(){
  let clickDepth=0;const beforeClick=()=>{clickDepth=taskLayerCount();};
  const click=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('button,a'))return;const menu=target.closest<HTMLDetailsElement>(menuSelector);if(menu)queueMicrotask(()=>{if(taskLayerCount()<=clickDepth)closeMenu(menu,event.detail===0);});};
  const escape=(event:KeyboardEvent)=>{if(event.key!=='Escape'||event.defaultPrevented)return;const target=event.target,top=topTaskElement();if(top?.matches('[aria-modal="true"]')||top?.querySelector('[aria-modal="true"]')||target instanceof Element&&target.closest('[aria-modal="true"]'))return;const nested=target instanceof Element?target.closest<HTMLDetailsElement>(menuSelector+'[open]'):null;if(nested){event.preventDefault();closeMenu(nested,true);return;}const layer=[...layers].at(-1);if(layer){event.preventDefault();layer.dismiss(true);return;}const menu=nativeMenus().at(-1);if(menu){event.preventDefault();closeMenu(menu,true);}};
- const navigate=()=>{for(const menu of nativeMenus())closeMenu(menu);for(const layer of [...layers])layer.dismiss(false);};
+ // A held mobile panel owns its Back entry. Closing it here first would pop twice.
+ const navigate=(event:Event)=>{for(const menu of nativeMenus())closeMenu(menu);for(const layer of [...layers])if(event.type!=='popstate'||!layer.handlesBack?.())layer.dismiss(false);};
  document.addEventListener('click',beforeClick,true);document.addEventListener('pointerdown',pointer,true);document.addEventListener('focusin',pointer);document.addEventListener('toggle',toggle,true);document.addEventListener('click',click);document.addEventListener('keydown',escape);window.addEventListener('popstate',navigate);window.addEventListener('hashchange',navigate);
  return()=>{document.removeEventListener('click',beforeClick,true);document.removeEventListener('pointerdown',pointer,true);document.removeEventListener('focusin',pointer);document.removeEventListener('toggle',toggle,true);document.removeEventListener('click',click);document.removeEventListener('keydown',escape);window.removeEventListener('popstate',navigate);window.removeEventListener('hashchange',navigate);};
 }

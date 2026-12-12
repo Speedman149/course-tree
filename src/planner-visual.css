@@ -58,3 +58,5 @@
 .share-destination-status{display:flex;align-items:center;gap:8px;padding:9px 10px;margin:7px 0;border:1px solid var(--border-subtle,#e5ddec);border-radius:7px;background:var(--surface-subtle,#f5f1f9);color:var(--text-primary,#51455f);font-size:12px}.share-destination-status>svg{flex-shrink:0;color:var(--accent-text,#765195)}.share-destination-status>span{min-width:0}.share-destination-status strong,.share-destination-status small{display:block}.share-destination-status small{font-size:11px;color:var(--text-secondary,#786387);overflow-wrap:anywhere}.share-destination-status[data-copy-destination-state=new]{border-inline-start:3px solid var(--accent-text,#765195)}.share-destination-status[data-copy-destination-state=manual]{background:var(--surface-accent,#f0e8f7)}
 
 .share-import-config :is(.semester-tile,.destination-special).is-selected{background:var(--surface-accent,#f0e8f7);border-color:var(--accent-text,#765195)}
+
+.planner-semester-heading h2>svg{flex-shrink:0}.semester-heading-label{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0;overflow-wrap:anywhere}

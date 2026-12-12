@@ -172,10 +172,14 @@ export function creditedEntries(state:AcademicState,index:CourseIndex):AcademicE
  for(const e of entries){const course=entryCourse(e,index),id=course?.id??e.courseId,s=state.semesters.find(s=>s.id===e.location);if(exemption(e)&&(e.sourceSemester||s)){const origin=e.sourceSemester??s!;const key=JSON.stringify([id,semesterPeriod({...origin,id:'origin'})]),owner=exemptionOptions.get(key);if(owner&&owner!==e.location)continue;exemptionOptions.set(key,e.location);}const max=repeatRule(course)?.maxCountedOccurrences??1,used=counts.get(id)??0,quantity=Math.min(e.quantity,max-used);if(quantity>0){result.push({...e,quantity});counts.set(id,used+quantity);}}
  return result;
 }
-export function academicBadges(state:AcademicState,index:CourseIndex):Map<string,string>{
- const out=new Map<string,string>();
- for(const e of state.entries.filter(e=>activeEntry(state,e))){const id=resolveCourseId(e.courseId,index)??e.courseId;if(!out.has(id)||completed(e))out.set(id,e.location==='wishlist'?'ברשימת הרצויים':STATUS_LABELS[e.status]);}
+/** Select the same record for a tree badge and its editor action. */
+export function academicBadgeEntries(state:AcademicState,index:CourseIndex):Map<string,AcademicEntry>{
+ const out=new Map<string,AcademicEntry>();
+ for(const e of state.entries.filter(e=>activeEntry(state,e))){const id=resolveCourseId(e.courseId,index)??e.courseId;if(!out.has(id)||completed(e))out.set(id,e);}
  return out;
+}
+export function academicBadges(state:AcademicState,index:CourseIndex):Map<string,string>{
+ return new Map([...academicBadgeEntries(state,index)].map(([id,e])=>[id,e.location==='wishlist'?'ברשימת הרצויים':STATUS_LABELS[e.status]]));
 }
 
 /** Academic evidence for the timeless tree view; semester eligibility applies dates separately. */

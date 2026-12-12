@@ -1,8 +1,10 @@
+import {MOBILE_LAYOUT_QUERY} from '../lib/use-mobile-layout';
+import {useTaskNavigation} from '../lib/mobile-task-navigation';
 import {useDismissible} from '../lib/use-dismissible';
 import { officialSourceURL } from '../lib/urls';
 import type { CSSProperties } from 'react';
 import { courseAppearance ,facultyDisplayColor} from '../lib/faculty-colors';
-import { createContext, useContext, useRef, useState, useEffect } from 'react';
+import { createContext, useContext,useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
 import { ArrowUpLeft, BookOpen, Bug, Check, CircleHelp, GitBranch, Info, Minus, Plus, RotateCcw } from 'lucide-react';
@@ -55,13 +57,16 @@ export function RequirementExpression({ requirement, courses }: { requirement: R
   return <span className={`expression-group ${requirement.type}`}>( {requirement.items.map((item, index) => <span key={index}>{index > 0 && <b className="expression-operator">{requirement.type === 'and' ? 'וגם' : 'או'}</b>}<RequirementExpression requirement={item} courses={courses}/></span>)} )</span>;
 }
 
+/** Subscribe to task navigation only while a panel is explicitly held. */
+function HeldPanelNavigation({onClose}:{onClose:()=>void}){useTaskNavigation(true,onClose);return null;}
+
 export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
   const explorer = useContext(ExplorerContext);
   const item = data.graphNode;
   const course = explorer.courses.get(item.courseId);
   const [open, setOpen] = useState(false);
   const [panelHeld, setPanelHeld] = useState(false);
-  const [position, setPosition] = useState({ top: 0, left: 0 });
+  const [position, setPosition] = useState({ top: 0, left: 0, maxHeight:600 });
   const cardRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -87,6 +92,7 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
   const showPanel = (explicit=false) => {
     // Hover help must not dismiss an active search/form after a graph layout shift.
     // Explicit info-button activation still works, including browsers that retain input focus.
+    if(!explicit&&matchMedia(MOBILE_LAYOUT_QUERY).matches)return;
     const active=document.activeElement;
     if(!explicit&&active instanceof HTMLElement&&active.matches('input,textarea,select,[contenteditable="true"]')&&(!active.matches('[role="combobox"]')||active.getAttribute('aria-expanded')==='true')&&!cardRef.current?.contains(active))return;
     if (explorer.suppressCoursePanels) return;
@@ -94,8 +100,9 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
     const rect = cardRef.current?.getBoundingClientRect();
     if (rect) {
       const width = Math.min(350, window.innerWidth - 24);
+      if(!explicit&&rect.left<width+24&&window.innerWidth-rect.right<width+24)return;
       const left = rect.left > width + 24 ? rect.left - width - 12 : Math.min(rect.right + 12, window.innerWidth - width - 12);
-      setPosition({ left: Math.max(12, left), top: Math.max(90, Math.min(rect.top, window.innerHeight - 430)) });
+      setPosition({ left: Math.max(12, left), top: Math.max(90, Math.min(rect.top, window.innerHeight - 430)), maxHeight:window.innerHeight-110 });
     }
     setOpen(true);
 
@@ -104,7 +111,19 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
     if (!panelHeld) closeTimer.current = setTimeout(() => { setOpen(false);  }, 200);
   };
   const close = () => { setPanelHeld(false); setOpen(false);  };
-  useDismissible(open,[cardRef,panelRef],close,()=>cardRef.current?.querySelector<HTMLElement>('.node-info')?.focus({preventScroll:true}));
+
+  useLayoutEffect(()=>{
+    if(!open)return;
+    const place=()=>{const panel=panelRef.current,card=cardRef.current;if(!panel||!card)return;
+      const rect=card.getBoundingClientRect(),width=Math.min(350,innerWidth-24),header=document.querySelector('.app-header')?.getBoundingClientRect(),ceiling=Math.max(12,(header?.bottom??0)+8);
+      const left=Math.max(12,rect.left>width+24?rect.left-width-12:Math.min(rect.right+12,innerWidth-width-12));
+      let bottom=innerHeight-12;
+      for(const el of document.querySelectorAll('.canvas-controls,.mobile-app-navigation')){const r=el.getBoundingClientRect();if(r.width&&r.height&&r.top>ceiling+160&&r.right>left&&r.left<left+width)bottom=Math.min(bottom,r.top-8);}
+      const maxHeight=Math.max(160,bottom-ceiling),height=Math.min(panel.scrollHeight,maxHeight),top=Math.max(ceiling,Math.min(rect.top,bottom-height));
+      setPosition(old=>old.left===left&&old.top===top&&old.maxHeight===maxHeight?old:{left,top,maxHeight});
+    };place();window.addEventListener('resize',place);return()=>window.removeEventListener('resize',place);
+  },[open,panelHeld]);
+  useDismissible(open,[cardRef,panelRef],close,()=>cardRef.current?.querySelector<HTMLElement>('.node-info')?.focus({preventScroll:true}),()=>panelHeld&&matchMedia(MOBILE_LAYOUT_QUERY).matches);
 
   useEffect(() => {if (explorer.suppressCoursePanels) {setOpen(false); setPanelHeld(false); if (closeTimer.current) clearTimeout(closeTimer.current);}}, [explorer.suppressCoursePanels]);
   useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
@@ -141,8 +160,8 @@ export default function CourseNode({ data, id }: NodeProps<CourseFlowNode>) {
       </details>}
       {hiddenChildren > 0 && visibleChildren.length > 0 && <span className="hidden-connections-label">{hiddenChildren} קשרי המשך מוסתרים בסינון</span>}
     </div>
-    {open && createPortal(<div ref={panelRef} className="prerequisite-panel nodrag nopan" style={{ ...position, maxHeight: `calc(100dvh - ${position.top + 14}px)` }} dir="rtl" role="dialog" aria-label={`קדמים של ${course?.name ?? item.courseId}`} onMouseEnter={() => { if (closeTimer.current) clearTimeout(closeTimer.current); }} onMouseLeave={hidePanel}>
-      <div className="prerequisite-heading"><span className="panel-icon"><GitBranch size={17}/></span><div><strong>מה צריך לפני?</strong><span>הקדמים של {course?.name ?? item.courseId}</span></div><button className="icon-button" aria-label="סגירת חלונית קדמים" onClick={close}><Minus size={16}/></button></div>
+    {open && createPortal(<div ref={panelRef} className="prerequisite-panel nodrag nopan" style={position} dir="rtl" role="dialog" aria-label={`קדמים של ${course?.name ?? item.courseId}`} onMouseEnter={() => { if (closeTimer.current) clearTimeout(closeTimer.current); }} onMouseLeave={hidePanel}>
+      {panelHeld&&<HeldPanelNavigation onClose={close}/>}<div className="prerequisite-heading"><span className="panel-icon"><GitBranch size={17}/></span><div><strong>מה צריך לפני?</strong><span>הקדמים של {course?.name ?? item.courseId}</span></div><button className="icon-button" aria-label="סגירת חלונית קדמים" onClick={close}><Minus size={16}/></button></div>
       {item.cycle && <p className="panel-filter-note"><RotateCcw size={12}/> קיים מעגל בקשרי המקצוע במקור. כל מקצוע מוצג פעם אחת, ואפשר להמשיך לחקור.</p>}
       <button className="course-feedback-link course-add-action" aria-label={`${isAdded ? 'הסר מהעץ' : 'הוסף לעץ'} ${item.courseId}`} aria-pressed={isAdded} onClick={() => { close(); explorer.setCourseAdded(item.courseId,!isAdded); }}>{isAdded ? <Check size={13}/> : <Plus size={13}/>}{isAdded ? 'הסר מהעץ' : 'הוסף לעץ'}</button>
       {explorer.activeCatalog && <div className="course-catalog-roles"><strong>בקטלוג הנבחר</strong>{roles.length ? roles.map(role => <span key={role.id} title={role.description}>{role.label}{role.conditional ? ' · בכפוף לתנאים' : ''}</span>) : <span>מחוץ לרשימות המיובאות של הקטלוג</span>}</div>}

@@ -278,3 +278,17 @@ span.initial-desktop-action{display:contents}
 .search-field>.search-input{flex:1 1 0;width:0;min-width:8.5ch}.search-field>.search-icon,.search-field>.search-clear,.search-field>.search-hint{flex-shrink:0}.search-input[dir=ltr]{text-align:left;unicode-bidi:plaintext}.search-result-number{flex-shrink:0;min-width:8.5ch;white-space:nowrap;unicode-bidi:isolate;text-align:center;font-size:11px}.search-result-content{min-width:0;flex:1}.search-result-arrow,.search-result-added{flex-shrink:0}
 @media(min-width:641px) and (max-width:1100px){.app-header .search-hint{display:none}}
 @media(max-width:640px){.search-result-number{font-size:11px}.mobile-search-panel .search-field>.search-input{min-width:8.5ch}}
+
+/* Information follows the same fixed header / scrolling body pattern as task dialogs. */
+.modal.data-modal{display:flex;flex-direction:column;padding:0;overflow:hidden;width:540px}
+.data-modal-heading{display:flex;align-items:center;gap:12px;flex-shrink:0;padding:20px 24px;border-bottom:1px solid var(--border-subtle)}
+.data-modal-heading h2{font-size:20px;line-height:1.4;margin:0;order:1;flex:1;min-width:0}
+.data-modal-heading .modal-icon{width:38px;height:38px;flex-shrink:0;order:0}
+.data-modal-heading .modal-close{position:static;order:2;min-width:44px;min-height:44px;display:grid;place-items:center;flex-shrink:0}
+.data-modal-body{min-height:0;overflow:auto;padding:0 24px;overscroll-behavior:contain}
+.data-modal-body>p,.data-modal-body details{font-size:12px;line-height:1.9;color:var(--text-secondary)}
+.data-modal-body details{margin-block:16px}.data-modal-body summary{cursor:pointer}
+.data-modal-footer{padding:14px 24px 20px;flex-shrink:0;border-top:1px solid var(--border-subtle)}
+.data-modal-footer .modal-primary{margin:0}
+.feedback-privacy-details{font-size:12px;color:var(--text-secondary);line-height:1.8;margin-block:12px}.feedback-privacy-details summary{cursor:pointer}.feedback-discard{color:var(--text-secondary);font-size:12px;min-height:44px;padding:8px}
+@media(max-width:374px){.data-modal-heading{gap:6px;padding:12px}.data-modal-heading h2{font-size:18px}.data-modal-body{padding-inline:16px}.data-modal-footer{padding:12px 16px}}

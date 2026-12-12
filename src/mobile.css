@@ -84,7 +84,10 @@ body.planner-fallback-active [data-plan-scroll]{scroll-padding-top:60px}
 
 @media(max-width:760px),(max-width:1100px) and (max-height:500px){.planner-progress-summary .progress-earned-label{display:none}}
 
-@media(min-width:650px) and (max-width:800px) and (max-height:500px){.app-shell .brand>span:last-child{display:none}.app-shell .mobile-header-filters{max-width:145px}}
+@media(min-width:650px) and (max-width:800px) and (max-height:500px){.app-shell .app-header .brand{min-width:0;width:34px}.app-shell .brand>span:last-child{display:none}.app-shell .mobile-header-filters{max-width:145px}}
 .tutorial-toolbar-demo>.tutorial-app-header{width:100%;flex-basis:100%}
 @media(max-width:760px),(max-width:1100px) and (max-height:500px){.planner-wishlist-fallback{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100vw - 24px)}body.planner-fallback-active .mobile-app-navigation{visibility:hidden}}
 .filter-reset{min-height:44px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:7px;color:var(--accent-text);font-size:14px;margin-bottom:6px}
+
+.mobile-header-filters>.mobile-filter-short{display:none}
+@media(min-width:650px) and (max-width:1100px) and (max-height:500px){.app-shell .mobile-header-filters{flex-shrink:0;max-width:none}.app-shell .mobile-header-filters>.mobile-filter-program{display:none}.app-shell .mobile-header-filters>.mobile-filter-short{display:block;max-height:none;white-space:nowrap}}

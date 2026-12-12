@@ -46,7 +46,7 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
   const [semesterId,setSemesterId]=useState(currentSemester??semesters[0]?.id??'unassigned');
   const [outcome, setOutcome] = useState<ImportOutcome | null>(null);
   const [bounds, setBounds] = useState<CSSProperties>({});
-  const allowDiscard=()=>!mobile||!(link||schedule&&!outcome)||window.confirm('יש פרטים שטרם נשמרו. לצאת מהחלונית ולבטל אותם?');
+  const allowDiscard=()=>!!outcome||!(link||schedule)||window.confirm('יש פרטים שטרם נשמרו. לצאת מהחלונית ולבטל אותם?');
   useTaskNavigation(true,onClose,allowDiscard);
   const preview = useMemo(() => matchScheduleCourses(schedule?.courseIds ?? [], courses), [schedule, courses]);
   const selectedIds = preview.matched.filter(({course}) => selected.has(course.id)).map(({course}) => course.id);
@@ -149,7 +149,7 @@ export default function CheeseforkImport({courses, addedCourseIds, markedCourseI
       </div>
       {error&&schedule&&<p role="alert" className="cheesefork-error">{error}</p>}<footer className="cheesefork-footer">
         {schedule && preview.matched.length > 0 && <div className="cheesefork-total" aria-live="polite"><strong>{selectedIds.length} קורסים נבחרו · {credits.missingCreditCount ? 'נק״ז ידוע' : 'סה״כ נק״ז'}: <bdi>{creditTotalFormat.format(credits.knownCredits)}</bdi></strong>{credits.missingCreditCount > 0 && <span>ל־{credits.missingCreditCount} קורסים חסר נתון נק״ז</span>}<small>כל קורס נספר פעם אחת בתצוגה המקדימה.</small></div>}
-        <div className="cheesefork-footer-actions">{outcome ? <><button type="button" className="cheesefork-primary" onClick={onClose}>סיום</button><button type="button" onClick={restart}>ייבוא נוסף</button></> : <><button type="button" onClick={onClose}>ביטול</button>{schedule && preview.matched.length > 0 && <button type="button" className="cheesefork-primary" disabled={!selectedIds.length} onClick={confirm}><Check size={16}/>אישור הייבוא</button>}</>}</div>
+        <div className="cheesefork-footer-actions">{outcome ? <><button type="button" className="cheesefork-primary" onClick={()=>{if(allowDiscard())onClose();}}>סיום</button><button type="button" onClick={restart}>ייבוא נוסף</button></> : <><button type="button" onClick={()=>{if(allowDiscard())onClose();}}>ביטול</button>{schedule && preview.matched.length > 0 && <button type="button" className="cheesefork-primary" disabled={!selectedIds.length} onClick={confirm}><Check size={16}/>אישור הייבוא</button>}</>}</div>
         <p className="cheesefork-attribution">ייבוא חד־פעמי מ־<a href="https://cheesefork.cf/" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Cheesefork <ExternalLink size={11}/></a>, פרויקט עצמאי נפרד. אין סנכרון אוטומטי.</p>
       </footer>
     </div>

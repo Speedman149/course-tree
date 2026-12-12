@@ -10,7 +10,7 @@ const meaning=(e:AcademicEntry,index:CourseIndex,terms:AttemptTerms)=>JSON.strin
 const groupKey=(e:AcademicEntry,index:CourseIndex)=>JSON.stringify([e.location,identity(e,index)]);
 export function placementConflicts(state:AcademicState,index:CourseIndex):PlacementConflict[]{
  const terms=new Set(state.semesters.map(s=>s.id)),groups=new Map<string,AcademicEntry[]>();
- for(const e of state.entries){if(e.archived||(!terms.has(e.location)&&e.location!=='wishlist')||repeatRule(entryCourse(e,index)))continue;const key=groupKey(e,index),rows=groups.get(key)??[];rows.push(e);groups.set(key,rows);}
+ for(const e of state.entries){if(e.archived||(!terms.has(e.location)&&e.location!=='wishlist'&&!(e.location==='unassigned'&&e.status==='planned'&&e.grade===undefined&&!e.attemptSemester&&!e.sourceSemester))||repeatRule(entryCourse(e,index)))continue;const key=groupKey(e,index),rows=groups.get(key)??[];rows.push(e);groups.set(key,rows);}
  return [...groups].filter(([,rows])=>rows.length>1).map(([key,rows])=>({key,courseId:identity(rows[0],index),location:rows[0].location,rows,existingIds:rows.map(e=>e.id),incomingIds:[]}));
 }
 const groupSignature=(rows:readonly AcademicEntry[],index:CourseIndex,terms:AttemptTerms)=>rows.map(e=>e.id+':'+meaning(e,index,terms)).sort().join('|');
@@ -23,7 +23,7 @@ export function prepareAcademicMutation(previous:AcademicState,candidate:Academi
   if(group.location!=='wishlist'&&!reviewExisting&&old&&groupSignature(old.rows,index,oldTerms)===groupSignature(group.rows,index,nextTerms))continue;
   const unchanged=(e:AcademicEntry)=>{const before=oldById.get(e.id);return !!before&&!before.archived&&before.location===e.location&&meaning(before,index,oldTerms)===meaning(e,index,nextTerms);};
   const ranked=[...group.rows.filter(unchanged),...group.rows.filter(e=>!unchanged(e))],unique:AcademicEntry[]=[];
-  for(const e of ranked){const wish=group.location==='wishlist',plain=(row:AcademicEntry)=>row.status==='planned'&&row.grade===undefined;
+  for(const e of ranked){const wish=group.location==='wishlist'||group.location==='unassigned',plain=(row:AcademicEntry)=>row.status==='planned'&&row.grade===undefined;
    const equivalent=unique.find(other=>meaning(other,index,wish?new Map():nextTerms)===meaning(e,index,wish?new Map():nextTerms));
    if(wish&&equivalent&&plain(e)&&plain(equivalent)){
     const before=oldById.get(e.id);
